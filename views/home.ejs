@@ -12,9 +12,8 @@
         <p class="eyebrow">Il catalogo completo</p>
         <h2 class="hero-catalog-title">Tutti i titoli</h2>
         <p class="hero-catalog-desc">
-          Tutti i film e le serie tv del Marvel Cinematic Universe, già usciti e in arrivo,
-          raggruppati nelle sei Fasi ufficiali. Seleziona una scheda per leggere data di uscita,
-          regia e sintesi.
+          Tutti i film e le serie tv del Marvel Cinematic Universe, già usciti e in arrivo.
+          Seleziona un ordinamento e una scheda per leggere data di uscita, regia e sintesi.
         </p>
       </div>
     </div>
@@ -32,16 +31,10 @@
               <a class="mini-card" href="/film/<%= film.id %>">
                 <span class="mini-poster" aria-hidden="true">
                   <% if (film.copertina) { %>
-                    <img
-                      src="/copertine/<%= film.nome_file_copertina %>"
-                      alt=""
-                      loading="lazy"
-                      onerror="this.remove()"
-                    >
+                    <img src="/copertine/<%= film.nome_file_copertina %>" alt="" loading="lazy" onerror="this.remove()">
                   <% } %>
                   <span class="mini-poster-mark">MCU</span>
                 </span>
-
                 <span class="mini-info">
                   <span class="mini-title"><%= film.titolo %></span>
                   <span class="mini-meta"><%= film.fase_nome %> · <%= film.anno_uscita %></span>
@@ -65,27 +58,52 @@
 
 <section class="section section--catalog" id="catalogo">
   <div class="container">
-    <% fasi.forEach((fase) => { %>
-      <section class="phase" aria-labelledby="fase-<%= fase.id %>">
+    <form method="get" action="/" class="catalog-order" style="display:flex;align-items:center;gap:12px;margin:0 0 30px;padding:14px 16px;border:1px solid var(--border-strong);border-radius:12px;background:rgba(255,255,255,.035);">
+      <label for="catalog-order" style="color:var(--text-soft);font-size:.88rem;font-weight:700;">Ordina per</label>
+      <select id="catalog-order" name="ordine" onchange="this.form.submit()" style="min-height:40px;padding:8px 36px 8px 12px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface-2);color:var(--text);font:inherit;">
+        <option value="uscita" <%= ordine === 'uscita' ? 'selected' : '' %>>Ordine di uscita</option>
+        <option value="cronologico" <%= ordine === 'cronologico' ? 'selected' : '' %>>Ordine cronologico</option>
+      </select>
+      <noscript><button type="submit" class="btn-ghost" style="margin:0;padding:8px 14px;">Applica</button></noscript>
+    </form>
+
+    <% if (ordine === 'cronologico') { %>
+      <section class="phase" aria-labelledby="ordine-cronologico">
         <div class="phase-head">
-          <span class="phase-number" aria-hidden="true"><%= String(fase.ordine).padStart(2, '0') %></span>
+          <span class="phase-number" aria-hidden="true">MCU</span>
           <div class="phase-heading">
-            <h3 class="phase-title" id="fase-<%= fase.id %>"><%= fase.nome %></h3>
-            <p class="phase-saga"><%= fase.saga %> · <%= fase.film.length %> titoli</p>
+            <h3 class="phase-title" id="ordine-cronologico">Ordine cronologico</h3>
+            <p class="phase-saga">Sequenza degli eventi secondo il documento fornito · <%= tutti.length %> titoli</p>
           </div>
         </div>
-
-        <% if (fase.film.length > 0) { %>
-          <div class="film-grid">
-            <% fase.film.forEach((film) => { %>
-              <%- include('partials/card', { film }) %>
-            <% }) %>
-          </div>
-        <% } else { %>
-          <p class="empty-state">Nessun titolo in questa fase.</p>
-        <% } %>
+        <div class="film-grid">
+          <% tutti.forEach((film) => { %>
+            <%- include('partials/card', { film }) %>
+          <% }) %>
+        </div>
       </section>
-    <% }) %>
+    <% } else { %>
+      <% fasi.forEach((fase) => { %>
+        <section class="phase" aria-labelledby="fase-<%= fase.id %>">
+          <div class="phase-head">
+            <span class="phase-number" aria-hidden="true"><%= String(fase.ordine).padStart(2, '0') %></span>
+            <div class="phase-heading">
+              <h3 class="phase-title" id="fase-<%= fase.id %>"><%= fase.nome %></h3>
+              <p class="phase-saga"><%= fase.saga %> · <%= fase.film.length %> titoli</p>
+            </div>
+          </div>
+          <% if (fase.film.length > 0) { %>
+            <div class="film-grid">
+              <% fase.film.forEach((film) => { %>
+                <%- include('partials/card', { film }) %>
+              <% }) %>
+            </div>
+          <% } else { %>
+            <p class="empty-state">Nessun titolo in questa fase.</p>
+          <% } %>
+        </section>
+      <% }) %>
+    <% } %>
   </div>
 </section>
 
