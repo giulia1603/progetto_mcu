@@ -1,0 +1,39 @@
+const express = require('express');
+const path = require('path');
+
+const filmsRouter = require('./routes/films');
+
+const app = express();
+const PORT = Number(process.env.PORT) || 3000;
+
+// Template engine e viste
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
+// File statici
+app.use(express.static(path.join(__dirname, 'public')));
+app.use('/copertine', express.static(path.join(__dirname, 'copertine')));
+
+// Rotte
+app.use(filmsRouter);
+
+// 404
+app.use((req, res) => {
+  res.status(404).render('404', {
+    pagina: 'Pagina non trovata',
+    messaggio: 'La pagina richiesta non esiste.'
+  });
+});
+
+// Gestione errori
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).render('404', {
+    pagina: 'Errore del server',
+    messaggio: 'Si è verificato un errore imprevisto. Riprova più tardi.'
+  });
+});
+
+app.listen(PORT, () => {
+  console.log(`\nMCU Hub è online su http://localhost:${PORT}\n`);
+});

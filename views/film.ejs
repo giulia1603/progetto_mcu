@@ -1,0 +1,68 @@
+<%- include('partials/header', { pagina: film.titolo }) %>
+
+<div class="container detail">
+  <a class="back-link" href="/">
+    <span aria-hidden="true">←</span> Torna alla Home
+  </a>
+
+  <article class="detail-grid">
+    <div class="detail-poster-wrap">
+      <div class="poster poster--detail">
+        <% if (film.copertina) { %>
+          <img
+            src="/copertine/<%= film.nome_file_copertina %>"
+            alt="Copertina di <%= film.titolo %>"
+            decoding="async"
+            onerror="this.remove()"
+          >
+        <% } %>
+
+        <span class="poster-placeholder">
+          <span class="placeholder-kicker"><%= film.tipo === 'serie' ? 'Marvel Television' : 'Marvel Studios' %></span>
+          <span class="placeholder-title"><%= film.titolo %></span>
+        </span>
+      </div>
+    </div>
+
+    <div class="detail-info">
+      <p class="eyebrow"><%= saga %> · <%= film.fase_nome %></p>
+      <h1 class="detail-title"><%= film.titolo %></h1>
+
+      <div class="badges">
+        <span class="badge badge--phase"><%= film.fase_nome %></span>
+        <span class="badge badge--type"><%= film.tipo === 'serie' ? 'Serie TV' : 'Film' %></span>
+        <% if (film.stato === 'uscito') { %>
+          <span class="badge badge--released">Uscito</span>
+        <% } else { %>
+          <span class="badge badge--upcoming">Prossima uscita</span>
+        <% } %>
+      </div>
+
+      <dl class="meta-list">
+        <div class="meta-row">
+          <dt><%= film.stato === 'uscito' ? 'Data di uscita' : 'Data prevista' %></dt>
+          <dd><%= film.data_uscita_formattata %></dd>
+        </div>
+        <div class="meta-row">
+          <dt><%= film.tipo === 'serie' ? 'Creazione' : 'Regia' %></dt>
+          <dd><%= film.regista %></dd>
+        </div>
+        <div class="meta-row">
+          <dt>Fase</dt>
+          <dd><%= film.fase_nome %> · <%= saga %></dd>
+        </div>
+      </dl>
+
+      <section class="sintesi-block" aria-labelledby="sintesi-titolo">
+        <h2 id="sintesi-titolo">Sintesi</h2>
+        <p><%= film.sintesi %></p>
+      </section>
+
+      <a class="btn-ghost" href="/">
+        <span aria-hidden="true">←</span> Torna a tutti i titoli
+      </a>
+    </div>
+  </article>
+</div>
+
+<%- include('partials/footer') %>

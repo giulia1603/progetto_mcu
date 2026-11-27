@@ -1,0 +1,43 @@
+<%- include('partials/header', { pagina: 'Prossime uscite' }) %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">In arrivo al cinema</p>
+    <h1 class="page-title">Prossime Uscite</h1>
+    <p class="page-desc">
+      I prossimi capitoli del Marvel Cinematic Universe. Le date indicate sono quelle
+      italiane e possono essere soggette a variazioni.
+    </p>
+  </div>
+</section>
+
+<section class="section section--catalog">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Il calendario</p>
+        <h2 class="section-title">In arrivo nelle sale</h2>
+        <p class="section-desc">
+          Questa pagina raccoglie esclusivamente i titoli ancora da distribuire, in ordine di uscita.
+        </p>
+      </div>
+      <span class="count-pill"><%= prossime.length %> in arrivo</span>
+    </div>
+
+    <% if (prossime.length > 0) { %>
+      <div class="film-grid">
+        <% prossime.forEach((film) => { %>
+          <%- include('partials/card', { film }) %>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p class="empty-state">Nessuna prossima uscita al momento.</p>
+    <% } %>
+
+    <a class="btn-ghost" href="/">
+      <span aria-hidden="true">←</span> Torna a tutti i titoli
+    </a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

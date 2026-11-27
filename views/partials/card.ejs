@@ -1,0 +1,35 @@
+<a class="film-card film-card--<%= film.stato %>" href="/film/<%= film.id %>" aria-label="<%= film.titolo %> (<%= film.anno_uscita %>)">
+  <div class="poster">
+    <% if (film.copertina) { %>
+      <img
+        src="/copertine/<%= film.nome_file_copertina %>"
+        alt="Copertina di <%= film.titolo %>"
+        loading="lazy"
+        decoding="async"
+        onerror="this.remove()"
+      >
+    <% } %>
+
+    <span class="poster-placeholder">
+      <span class="placeholder-kicker"><%= film.tipo === 'serie' ? 'Marvel Television' : 'Marvel Studios' %></span>
+      <span class="placeholder-title"><%= film.titolo %></span>
+    </span>
+
+    <% if (film.tipo === 'serie') { %>
+      <span class="badge badge--card-type">Serie TV</span>
+    <% } %>
+
+    <% if (film.stato === 'prossima_uscita') { %>
+      <span class="badge badge--upcoming badge--card">Prossimamente</span>
+    <% } %>
+  </div>
+
+  <span class="card-body">
+    <span class="card-title"><%= film.titolo %></span>
+    <span class="card-year"><%= film.anno_uscita %></span>
+    <% if (film.stato === 'prossima_uscita') { %>
+      <span class="card-date">Al cinema dal <%= film.data_uscita_formattata %></span>
+      <span class="card-phase"><%= film.fase_nome %></span>
+    <% } %>
+  </span>
+</a>

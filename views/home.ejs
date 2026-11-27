@@ -1,0 +1,92 @@
+<%- include('partials/header', { pagina: 'Tutti i titoli' }) %>
+
+<section class="hero">
+  <div class="container hero-inner hero-inner--split">
+    <div class="hero-copy">
+      <h1>L'intero universo Marvel <span>condensato in un unico spazio</span></h1>
+      <p class="hero-text">
+        Pensato sia per chi vuole addentrarsi in questo mondo che per chi ha bisogno di un rewatch.
+      </p>
+
+      <div class="hero-catalog-intro">
+        <p class="eyebrow">Il catalogo completo</p>
+        <h2 class="hero-catalog-title">Tutti i titoli</h2>
+        <p class="hero-catalog-desc">
+          Tutti i film e le serie tv del Marvel Cinematic Universe, già usciti e in arrivo,
+          raggruppati nelle sei Fasi ufficiali. Seleziona una scheda per leggere data di uscita,
+          regia e sintesi.
+        </p>
+      </div>
+    </div>
+
+    <aside class="upcoming-box" aria-labelledby="upcoming-box-title">
+      <div class="upcoming-box-head">
+        <h2 class="upcoming-box-title" id="upcoming-box-title">Prossime uscite</h2>
+        <span class="upcoming-count" aria-label="<%= prossime.length %> titoli in arrivo"><%= prossime.length %></span>
+      </div>
+
+      <% if (prossime.length > 0) { %>
+        <ul class="upcoming-list">
+          <% prossime.forEach((film) => { %>
+            <li>
+              <a class="mini-card" href="/film/<%= film.id %>">
+                <span class="mini-poster" aria-hidden="true">
+                  <% if (film.copertina) { %>
+                    <img
+                      src="/copertine/<%= film.nome_file_copertina %>"
+                      alt=""
+                      loading="lazy"
+                      onerror="this.remove()"
+                    >
+                  <% } %>
+                  <span class="mini-poster-mark">MCU</span>
+                </span>
+
+                <span class="mini-info">
+                  <span class="mini-title"><%= film.titolo %></span>
+                  <span class="mini-meta"><%= film.fase_nome %> · <%= film.anno_uscita %></span>
+                  <span class="mini-date"><%= film.data_uscita_formattata %></span>
+                </span>
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p class="upcoming-empty">Nessuna uscita in programma.</p>
+      <% } %>
+
+      <a class="upcoming-box-footer" href="/prossime-uscite">
+        <span>Tutte le prossime uscite</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--catalog" id="catalogo">
+  <div class="container">
+    <% fasi.forEach((fase) => { %>
+      <section class="phase" aria-labelledby="fase-<%= fase.id %>">
+        <div class="phase-head">
+          <span class="phase-number" aria-hidden="true"><%= String(fase.ordine).padStart(2, '0') %></span>
+          <div class="phase-heading">
+            <h3 class="phase-title" id="fase-<%= fase.id %>"><%= fase.nome %></h3>
+            <p class="phase-saga"><%= fase.saga %> · <%= fase.film.length %> titoli</p>
+          </div>
+        </div>
+
+        <% if (fase.film.length > 0) { %>
+          <div class="film-grid">
+            <% fase.film.forEach((film) => { %>
+              <%- include('partials/card', { film }) %>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <p class="empty-state">Nessun titolo in questa fase.</p>
+        <% } %>
+      </section>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

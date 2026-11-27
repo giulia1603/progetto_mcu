@@ -1,0 +1,5 @@
+node_modules/
+db/mcu.db-wal
+db/mcu.db-shm
+.DS_Store
+Thumbs.db

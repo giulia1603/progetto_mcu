@@ -1,0 +1,12 @@
+<%- include('partials/header', { pagina }) %>
+
+<div class="container error-page">
+  <p class="error-code" aria-hidden="true">404</p>
+  <h1 class="error-title"><%= pagina %></h1>
+  <p class="error-text"><%= messaggio %></p>
+  <a class="btn-ghost" href="/">
+    <span aria-hidden="true">←</span> Torna alla Home
+  </a>
+</div>
+
+<%- include('partials/footer') %>

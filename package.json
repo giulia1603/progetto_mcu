@@ -1,0 +1,29 @@
+{
+  "name": "mcu-hub",
+  "version": "1.0.0",
+  "description": "MCU Hub - Tutto sul Marvel Cinematic Universe. Progetto per l'esame di Basi di Dati.",
+  "main": "app.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "init-db": "node db/init_db.js"
+  },
+  "keywords": [
+    "marvel",
+    "mcu",
+    "express",
+    "sqlite",
+    "ejs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}
