@@ -599,7 +599,7 @@ dd {
 
 .film-card:hover,
 .film-card:focus-visible {
-  transform: translateY(-2px);
+  transform: translateY(-4px);
 }
 
 .poster {
