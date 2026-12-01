@@ -3,6 +3,7 @@
 <style>
   .home-upcoming-action { margin: 0 0 8px; }
   .home-propedeutici-trigger {
+    display: flex; align-items: center; justify-content: center;
     width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--border-strong);
     border-radius: 9px; background: rgba(230, 36, 41, .12); color: var(--text);
     font: inherit; font-size: .75rem; font-weight: 700; line-height: 1.35; text-align: center;
@@ -47,7 +48,7 @@
         <h2 class="hero-catalog-title">Tutti i titoli</h2>
         <p class="hero-catalog-desc">
           Tutti i film e le serie tv del Marvel Cinematic Universe, già usciti e in arrivo.
-          Seleziona un ordinamento e una scheda per leggere data di uscita, regia e sintesi.
+          Seleziona l'ordine che gradisci per la tua visione e consulta le singole schede per leggere tutte le info utili sui titoli.
         </p>
       </div>
     </div>
@@ -65,7 +66,7 @@
               <a class="mini-card" href="/film/<%= film.id %>">
                 <span class="mini-poster" aria-hidden="true">
                   <% if (film.copertina) { %>
-                    <img src="/copertine/<%= film.nome_file_copertina %>" alt="" loading="lazy" onerror="this.remove()">
+                    <img src="/copertine/<%= film.nome_file_copertina %>" alt="" loading="eager" fetchpriority="high" decoding="sync" onerror="this.remove()">
                   <% } %>
                   <span class="mini-poster-mark">MCU</span>
                 </span>
@@ -97,8 +98,8 @@
 
 <section class="section section--catalog" id="catalogo">
   <div class="container">
-    <form method="get" action="/" class="catalog-order" style="display:flex;align-items:center;gap:12px;margin:0 0 30px;padding:14px 16px;border:1px solid var(--border-strong);border-radius:12px;background:rgba(255,255,255,.03);">
-      <label for="catalog-order" style="color:var(--text-soft);font-size:.88rem;font-weight:700;">Ordina per</label>
+    <form method="get" action="/" class="catalog-order" style="display:flex;align-items:center;gap:12px;margin:0 0 30px;padding:14px 16px;border:1px solid var(--border-strong);border-radius:12px;background:rgba(255,255,255,.035);">
+      <label for="catalog-order" style="color:var(--text-soft);font-size:.88rem;font-weight:700;">Ordine di visione</label>
       <select id="catalog-order" name="ordine" onchange="this.form.submit()" style="min-height:40px;padding:8px 36px 8px 12px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface-2);color:var(--text);font:inherit;">
         <option value="uscita" <%= ordine === 'uscita' ? 'selected' : '' %>>Ordine di uscita</option>
         <option value="cronologico" <%= ordine === 'cronologico' ? 'selected' : '' %>>Ordine cronologico</option>
@@ -112,12 +113,12 @@
           <span class="phase-number" aria-hidden="true">MCU</span>
           <div class="phase-heading">
             <h3 class="phase-title" id="ordine-cronologico">Ordine cronologico</h3>
-            <p class="phase-saga">Sequenza degli eventi secondo il documento fornito · <%= tutti.length %> titoli</p>
+            <p class="phase-saga">SEQUENZA DEGLI EVENTI SECONDO LA LINEA TEMPORALE DEL MARVEL CINEMATIC UNIVERSE · <%= tutti.length %> titoli</p>
           </div>
         </div>
         <div class="film-grid">
           <% tutti.forEach((film) => { %>
-            <%- include('partials/card', { film }) %>
+            <%- include('partials/card', { film, pagina }) %>
           <% }) %>
         </div>
       </section>
@@ -134,7 +135,7 @@
           <% if (fase.film.length > 0) { %>
             <div class="film-grid">
               <% fase.film.forEach((film) => { %>
-                <%- include('partials/card', { film }) %>
+                <%- include('partials/card', { film, pagina }) %>
               <% }) %>
             </div>
           <% } else { %>

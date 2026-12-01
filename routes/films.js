@@ -2,10 +2,20 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const db = require('../db/database');
+const watchData = require('../data/title_watch_data.json');
 
 const router = express.Router();
 const COPERTINE_DIR = path.join(__dirname, '..', 'copertine');
 const ORDINI_AMMESSI = ['uscita', 'cronologico'];
+const ALIAS_LOGHI = { 'Amazon Prime Video': 'Amazon Video' };
+const loghiPiattaforme = Object.values(watchData.titles).reduce((loghi, titolo) => {
+  for (const piattaforma of titolo.platforms || []) {
+    if (piattaforma.logoUrl && !loghi[piattaforma.name]) {
+      loghi[piattaforma.name] = piattaforma.logoUrl;
+    }
+  }
+  return loghi;
+}, {});
 
 const MESI = [
   'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno',
@@ -18,6 +28,10 @@ function formattaData(iso) {
   const [anno, mese, giorno] = parti;
   if (parti.length !== 3 || !anno || !mese || !giorno || !MESI[mese - 1]) return iso;
   return `${giorno} ${MESI[mese - 1]} ${anno}`;
+}
+
+function formattaPrezzo(prezzo) {
+  return new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(prezzo);
 }
 
 function sagaPerFase(ordine) {
@@ -100,10 +114,30 @@ router.get('/film/:id', (req, res) => {
     });
   }
 
+  const datiVisione = watchData.titles[riga.titolo] || {};
+  const piattaforme = (datiVisione.platforms || []).map((piattaforma) => {
+    const offerta = piattaforma.offers.subscription || piattaforma.offers.rent || piattaforma.offers.buy;
+    return {
+      ...piattaforma,
+      logoUrl: piattaforma.logoUrl ||
+        loghiPiattaforme[ALIAS_LOGHI[piattaforma.name] || piattaforma.name] ||
+        null,
+      url: (offerta && offerta.url) || datiVisione.justWatchUrl
+    };
+  });
+
   res.render('film', {
     pagina: riga.titolo,
-    film: arricchisci(riga),
-    saga: sagaPerFase(riga.fase_ordine)
+    film: {
+      ...arricchisci(riga),
+      imdbRating: datiVisione.imdbRating ?? null,
+      imdbVotesLabel: datiVisione.imdbVotesLabel ?? null,
+      imdbUrl: `https://www.imdb.com/find/?q=${encodeURIComponent(riga.titolo)}`,
+      justWatchUrl: datiVisione.justWatchUrl ?? null,
+      piattaforme
+    },
+    saga: sagaPerFase(riga.fase_ordine),
+    formattaPrezzo
   });
 });
 

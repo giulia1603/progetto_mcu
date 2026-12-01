@@ -1,0 +1,4331 @@
+{
+  "meta": {
+    "country": "IT",
+    "snapshotDate": "2026-11-28",
+    "ratingSource": "IMDb, riportato da JustWatch",
+    "offersSource": "JustWatch",
+    "note": "Dati per l?Italia rilevati il 28 novembre 2026. Voti IMDb e disponibilit? per titolo riportati da JustWatch; prezzi mensili dei piani verificati su JustWatch o sulle pagine ufficiali indicate. Le offerte possono cambiare dopo la data di rilevazione.",
+    "planPriceSources": {
+      "Disney Plus": {
+        "price": 4.99,
+        "url": "https://www.justwatch.com/it/serie-tv/wandavision"
+      },
+      "Timvision": {
+        "price": 7.99,
+        "url": "https://www.justwatch.com/it/serie-tv/wandavision"
+      },
+      "Amazon Prime Video": {
+        "price": 4.99,
+        "url": "https://www.justwatch.com/it/serie-tv/wandavision"
+      },
+      "Netflix": {
+        "price": 7.99,
+        "url": "https://help.netflix.com/it/node/24926"
+      },
+      "Apple TV": {
+        "price": 9.99,
+        "url": "https://www.apple.com/it/apple-tv/"
+      },
+      "Apple TV Amazon Channel": {
+        "price": 9.99,
+        "url": "https://www.apple.com/it/apple-tv/"
+      },
+      "HBO Max": {
+        "price": 5.99,
+        "url": "https://www.justwatch.com/it/serie-tv/the-last-of-us"
+      },
+      "HBO Max Amazon Channel": {
+        "price": 5.99,
+        "url": "https://www.justwatch.com/it/serie-tv/the-last-of-us"
+      }
+    }
+  },
+  "titles": {
+    "Iron Man": {
+      "title": "Iron Man",
+      "justWatchUrl": "https://www.justwatch.com/it/film/iron-man",
+      "imdbRating": 7.9,
+      "imdbVotesLabel": "1m",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-0c520152-b81f-4c20-9310-003debd1947e",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/iron-man/umc.cmc.219lnb4s678o8roez3o905h7r?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A776715885",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/iron-man/umc.cmc.219lnb4s678o8roez3o905h7r?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A776715885",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD103385_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/iron-man-2008",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/iron-man-2008",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.94a9f7c1-cbcf-da56-dc31-8e00a4f14a63",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.94a9f7c1-cbcf-da56-dc31-8e00a4f14a63",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "L'incredibile Hulk": {
+      "title": "L'incredibile Hulk",
+      "justWatchUrl": "https://www.justwatch.com/it/film/the-incredible-hulk",
+      "imdbRating": 6.6,
+      "imdbVotesLabel": "583k",
+      "platforms": [
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/lincredibile-hulk/umc.cmc.1uldcoh87etoxgugkmqur4pvp?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1729688043",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/lincredibile-hulk/umc.cmc.1uldcoh87etoxgugkmqur4pvp?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1729688043",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.f2a9f697-0c0b-5bcd-0b3c-e9bd1d12389c",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.f2a9f697-0c0b-5bcd-0b3c-e9bd1d12389c",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Iron Man 2": {
+      "title": "Iron Man 2",
+      "justWatchUrl": "https://www.justwatch.com/it/film/iron-man-2",
+      "imdbRating": 6.9,
+      "imdbVotesLabel": "966k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-85c5529d-c053-4fa4-9957-4906eb5aedc6",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/iron-man-2/umc.cmc.1y2bgb9s3j4an0b1bra6ekv3s?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A773896126",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/iron-man-2/umc.cmc.1y2bgb9s3j4an0b1bra6ekv3s?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A773896126",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD103389_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/iron-man-2",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/iron-man-2",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.60ba4cc7-ef3a-4b11-f14f-7f3a05ea9ef2",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.60ba4cc7-ef3a-4b11-f14f-7f3a05ea9ef2",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Thor": {
+      "title": "Thor",
+      "justWatchUrl": "https://www.justwatch.com/it/film/thor",
+      "imdbRating": 7,
+      "imdbVotesLabel": "992k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-479d41e3-8438-4ba4-b93d-8223220e069c",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/thor/umc.cmc.hgkuacmdh6wxtlwtwpuju43?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A776653919",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/thor/umc.cmc.hgkuacmdh6wxtlwtwpuju43?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A776653919",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD89941_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/thor",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/thor",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.48a9f6e0-cb75-30d2-9593-c4a52d923182",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.48a9f6e0-cb75-30d2-9593-c4a52d923182",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Captain America: Il primo Vendicatore": {
+      "title": "Captain America: Il primo Vendicatore",
+      "justWatchUrl": "https://www.justwatch.com/it/film/captain-america-the-first-avenger",
+      "imdbRating": 6.9,
+      "imdbVotesLabel": "996k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-8e68c43a-117c-4f4d-b217-0db106a1a614",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/captain-america-il-primo-vendicatore/umc.cmc.621ts42h8b35wrzkmdlqiozsw?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A777830975",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/captain-america-il-primo-vendicatore/umc.cmc.621ts42h8b35wrzkmdlqiozsw?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A777830975",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD90007_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/captain-america-il-primo-vendicatore",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/captain-america-il-primo-vendicatore",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.54ba2afc-b5cb-240c-b7cd-905d4ac1daf2",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.54ba2afc-b5cb-240c-b7cd-905d4ac1daf2",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "The Avengers": {
+      "title": "The Avengers",
+      "justWatchUrl": "https://www.justwatch.com/it/film/the-avengers",
+      "imdbRating": 8,
+      "imdbVotesLabel": "2m",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-d2ab699b-67da-4906-a7a4-5bc542c953cf",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/the-avengers/umc.cmc.7i757ymuvffa02onn3uva0emx?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A533654020",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/the-avengers/umc.cmc.7i757ymuvffa02onn3uva0emx?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A533654020",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD224988_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/avengers",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/avengers",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.6aa9f7bd-d3b2-16e5-2962-a2a8f96c535e",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.6aa9f7bd-d3b2-16e5-2962-a2a8f96c535e",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Iron Man 3": {
+      "title": "Iron Man 3",
+      "justWatchUrl": "https://www.justwatch.com/it/film/iron-man-3",
+      "imdbRating": 7.1,
+      "imdbVotesLabel": "992k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-e8569c2d-85ec-42a4-8811-b2618d494a40",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/iron-man-3/umc.cmc.330w7tm79l0jupdtwihclt1rh?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A668449306",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/iron-man-3/umc.cmc.330w7tm79l0jupdtwihclt1rh?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A668449306",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD103390_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/iron-man-3",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/iron-man-3",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.beba2b2b-7c27-1e34-12ff-b96635c7849f",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.beba2b2b-7c27-1e34-12ff-b96635c7849f",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Thor: The Dark World": {
+      "title": "Thor: The Dark World",
+      "justWatchUrl": "https://www.justwatch.com/it/film/thor-the-dark-world",
+      "imdbRating": 6.7,
+      "imdbVotesLabel": "799k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-7c4f4e28-4152-4f64-90ec-8b7f682c33d4",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/thor-the-dark-world/umc.cmc.4g07e0agi9p1c2puo15jz89zo?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A787006035",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/thor-the-dark-world/umc.cmc.4g07e0agi9p1c2puo15jz89zo?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A787006035",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD89825_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/thor-the-dark-world",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/thor-the-dark-world",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.64ba2be1-b4cb-c69c-bb25-2e50cecdbe5b",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.64ba2be1-b4cb-c69c-bb25-2e50cecdbe5b",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Captain America: The Winter Soldier": {
+      "title": "Captain America: The Winter Soldier",
+      "justWatchUrl": "https://www.justwatch.com/it/film/captain-america-the-winter-soldier",
+      "imdbRating": 7.7,
+      "imdbVotesLabel": "998k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-ef333a5c-b855-4d3e-a7d9-d9e142b6dc7d",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/captain-america-the-winter-soldier/umc.cmc.5nqu67oqx22vpun5h4zc2w2lu?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A843248025",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/captain-america-the-winter-soldier/umc.cmc.5nqu67oqx22vpun5h4zc2w2lu?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A843248025",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD91900_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/captain-america-the-winter-soldier",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/captain-america-the-winter-soldier",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.94ba2a94-5239-67ef-fcfd-970babc1fdbf",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.94ba2a94-5239-67ef-fcfd-970babc1fdbf",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Guardiani della Galassia": {
+      "title": "Guardiani della Galassia",
+      "justWatchUrl": "https://www.justwatch.com/it/film/guardians-of-the-galaxy",
+      "imdbRating": 8,
+      "imdbVotesLabel": "1m",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-c9ee959b-7249-4a4c-9708-9ffd1ddb00f1",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/guardiani-della-galassia/umc.cmc.71igdwen6ko2dlhwaw12vbdh?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A927222210",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/guardiani-della-galassia/umc.cmc.71igdwen6ko2dlhwaw12vbdh?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A927222210",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD91633_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/guardiani-della-galassia",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/guardiani-della-galassia",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.cea9f7ad-a767-ef1d-c9c3-85add3cb98e5",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.cea9f7ad-a767-ef1d-c9c3-85add3cb98e5",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Avengers: Age of Ultron": {
+      "title": "Avengers: Age of Ultron",
+      "justWatchUrl": "https://www.justwatch.com/it/film/avengers-age-of-ultron",
+      "imdbRating": 7.3,
+      "imdbVotesLabel": "1m",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-42329b99-0953-4f1a-9420-a0dbf7733e95",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/avengers-age-of-ultron/umc.cmc.scq1juwtw6cfpo92aot2c5qx?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A984346714",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD224985_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/avengers-age-of-ultron",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/avengers-age-of-ultron",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.0ea9f797-79b6-892f-c4f6-6ee0eff39f43",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.0ea9f797-79b6-892f-c4f6-6ee0eff39f43",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Ant-Man": {
+      "title": "Ant-Man",
+      "justWatchUrl": "https://www.justwatch.com/it/film/ant-man",
+      "imdbRating": 7.2,
+      "imdbVotesLabel": "802k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-af42798c-b9db-457f-b748-5e1f029c1ece",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/ant-man/umc.cmc.5v0c1mtw53zkyw8a0hf8xglwm?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1023943958",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/ant-man/umc.cmc.5v0c1mtw53zkyw8a0hf8xglwm?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1023943958",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD91402_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/ant-man",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/ant-man",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.a0b738d2-9afd-56c2-9cb6-f876b66ba09d",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.a0b738d2-9afd-56c2-9cb6-f876b66ba09d",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Captain America: Civil War": {
+      "title": "Captain America: Civil War",
+      "justWatchUrl": "https://www.justwatch.com/it/film/captain-america-civil-war",
+      "imdbRating": 7.8,
+      "imdbVotesLabel": "959k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-2bd19267-1387-4b51-98e6-5189ff28e9c9",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/captain-america-civil-war/umc.cmc.6gq2ehunu5q6zvh9up3cw2i0d?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1105168533",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/captain-america-civil-war/umc.cmc.6gq2ehunu5q6zvh9up3cw2i0d?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1105168533",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD216887_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/captain-america-civil-war",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/captain-america-civil-war",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.18b84201-fe67-9910-2b6d-98c603f8d09f",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.18b84201-fe67-9910-2b6d-98c603f8d09f",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Doctor Strange": {
+      "title": "Doctor Strange",
+      "justWatchUrl": "https://www.justwatch.com/it/film/doctor-strange-2016",
+      "imdbRating": 7.5,
+      "imdbVotesLabel": "906k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-43a741e8-2369-4577-9bec-ef94f4aaae0b",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/doctor-strange/umc.cmc.1pr69aixggljcme3mjh826zj6?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1164308569",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/doctor-strange/umc.cmc.1pr69aixggljcme3mjh826zj6?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1164308569",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD90621_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/doctor-strange",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/doctor-strange",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.a4abfbde-f2ce-c858-be9c-4ecc5612558c",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.a4abfbde-f2ce-c858-be9c-4ecc5612558c",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Guardiani della Galassia Vol. 2": {
+      "title": "Guardiani della Galassia Vol. 2",
+      "justWatchUrl": "https://www.justwatch.com/it/film/guardiani-della-galassia-vol-2",
+      "imdbRating": 7.6,
+      "imdbVotesLabel": "855k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-9fcd7087-c151-49dc-aeb9-b2f9943fd4e6",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/guardiani-della-galassia-vol-2/umc.cmc.7g0gtypmo4kimdjqo0x078kuk?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1225842329",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/guardiani-della-galassia-vol-2/umc.cmc.7g0gtypmo4kimdjqo0x078kuk?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1225842329",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD91296_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/guardiani-della-galassia-vol-2",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/guardiani-della-galassia-vol-2",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.82b841af-9ff6-bb78-539a-075c566ecc73",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.82b841af-9ff6-bb78-539a-075c566ecc73",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Spider-Man: Homecoming": {
+      "title": "Spider-Man: Homecoming",
+      "justWatchUrl": "https://www.justwatch.com/it/film/spider-man-2017",
+      "imdbRating": 7.4,
+      "imdbVotesLabel": "734k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-d285316b-e1ea-4b50-933a-bb5fd13549c1",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/spider-man-homecoming/umc.cmc.2sbgqu6gpbevxnjjhfd4ahuvn?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1243195844",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 4.99,
+              "url": "https://tv.apple.com/it/movie/spider-man-homecoming/umc.cmc.2sbgqu6gpbevxnjjhfd4ahuvn?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1243195844",
+              "label": "4,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD203341_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "HBO Max Amazon Channel",
+          "logoUrl": "https://images.justwatch.com/icon/343788557/s100/amazonhbomax.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 5.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.b8ae7ac5-df1a-918c-02be-56fea135a055",
+              "label": "Flat HD",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/the-last-of-us"
+            }
+          }
+        },
+        {
+          "name": "HBO Max",
+          "logoUrl": "https://images.justwatch.com/icon/332884837/s100/max.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 5.99,
+              "url": "https://www.hbomax.com/it/en/movie/7f004664-80b9-4a8c-a4f1-5405ff9c67a5",
+              "label": "Flat HD",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/the-last-of-us"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/spider-man-homecoming",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 9.99,
+              "url": "https://www.rakuten.tv/it/movies/spider-man-homecoming",
+              "label": "9,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.b8ae7ac5-df1a-918c-02be-56fea135a055",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 9.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.b8ae7ac5-df1a-918c-02be-56fea135a055",
+              "label": "9,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Thor: Ragnarok": {
+      "title": "Thor: Ragnarok",
+      "justWatchUrl": "https://www.justwatch.com/it/film/thor-ragnarok",
+      "imdbRating": 7.9,
+      "imdbVotesLabel": "922k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-766280de-0c00-4781-a388-2c85c5b4e259",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/thor-ragnarok/umc.cmc.5f4fq6k3njmustywcg5jld7im?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1294942687",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/thor-ragnarok/umc.cmc.5f4fq6k3njmustywcg5jld7im?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1294942687",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD89988_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/thor-ragnarok",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/thor-ragnarok",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.2cb82d10-673e-80c9-5ea2-2cd5a4dcfaa9",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.2cb82d10-673e-80c9-5ea2-2cd5a4dcfaa9",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Black Panther": {
+      "title": "Black Panther",
+      "justWatchUrl": "https://www.justwatch.com/it/film/black-panther",
+      "imdbRating": 7.3,
+      "imdbVotesLabel": "851k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-8904b1b5-da2c-4ff1-b389-dc81825559fd",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/black-panther/umc.cmc.53u1tdqk891nlpuvdh8ne00pb?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1342063829",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/black-panther/umc.cmc.53u1tdqk891nlpuvdh8ne00pb?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1342063829",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD103387_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/black-panther",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/black-panther",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.08b68101-3f1c-2658-0676-c9c1600c880c",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.08b68101-3f1c-2658-0676-c9c1600c880c",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Avengers: Infinity War": {
+      "title": "Avengers: Infinity War",
+      "justWatchUrl": "https://www.justwatch.com/it/film/avengers-infinity-war",
+      "imdbRating": 8.4,
+      "imdbVotesLabel": "1m",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-9a136e06-852a-41bf-b71d-fa061cb43225",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/avengers-infinity-war/umc.cmc.2do0xuo1u4tjmqbfz1p42a0p9?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1370247448",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/avengers-infinity-war/umc.cmc.2do0xuo1u4tjmqbfz1p42a0p9?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1370247448",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD91244_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/avengers-infinity-war-c662cb0b-0869-4a97-95d4-ded187af013f",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/avengers-infinity-war-c662cb0b-0869-4a97-95d4-ded187af013f",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4eb68101-2b5a-bd28-b375-e926f4b5a8be",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4eb68101-2b5a-bd28-b375-e926f4b5a8be",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Ant-Man and the Wasp": {
+      "title": "Ant-Man and the Wasp",
+      "justWatchUrl": "https://www.justwatch.com/it/film/ant-man-and-the-wasp",
+      "imdbRating": 7,
+      "imdbVotesLabel": "512k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-3533ca7b-e187-4bf5-a65c-7c903cd2d4ad",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/ant-man-and-the-wasp/umc.cmc.14uirj9rqpjg8prk3joqzfaif?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1405388553",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/ant-man-and-the-wasp/umc.cmc.14uirj9rqpjg8prk3joqzfaif?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1405388553",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD90400_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/ant-man-and-the-wasp",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/ant-man-and-the-wasp",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.92b71e69-2502-ab3b-2b39-a0b110635c0f",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.92b71e69-2502-ab3b-2b39-a0b110635c0f",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Captain Marvel": {
+      "title": "Captain Marvel",
+      "justWatchUrl": "https://www.justwatch.com/it/film/captain-marvel",
+      "imdbRating": 6.8,
+      "imdbVotesLabel": "621k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-1e383a14-1ea6-4345-9ab8-fd37618669af",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/marvel-studios-captain-marvel/umc.cmc.3o1o52plk3pxcpvhfhdrzrsun?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1454078253",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 13.99,
+              "url": "https://tv.apple.com/it/movie/marvel-studios-captain-marvel/umc.cmc.3o1o52plk3pxcpvhfhdrzrsun?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1454078253",
+              "label": "13,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD90456_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/captain-marvel",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 13.99,
+              "url": "https://www.rakuten.tv/it/movies/captain-marvel",
+              "label": "13,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4eb8df68-25d1-7efd-94fd-3ff329f28d92",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 7.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4eb8df68-25d1-7efd-94fd-3ff329f28d92",
+              "label": "7,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Avengers: Endgame": {
+      "title": "Avengers: Endgame",
+      "justWatchUrl": "https://www.justwatch.com/it/film/avengers-endgame",
+      "imdbRating": 8.4,
+      "imdbVotesLabel": "1m",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-b39aa962-be56-4b09-a536-98617031717f",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/avengers-endgame/umc.cmc.4ao9tm6b6rz4sy7yj5v13ltf8?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1459466643",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/avengers-endgame/umc.cmc.4ao9tm6b6rz4sy7yj5v13ltf8?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1459466643",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD91439_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/avengers-endgame",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/avengers-endgame",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.a8b52476-383e-ee5b-230a-7f2fd14935a3",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.a8b52476-383e-ee5b-230a-7f2fd14935a3",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Spider-Man: Far From Home": {
+      "title": "Spider-Man: Far From Home",
+      "justWatchUrl": "https://www.justwatch.com/it/film/spider-man-far-from-home",
+      "imdbRating": 7.3,
+      "imdbVotesLabel": "686k",
+      "platforms": [
+        {
+          "name": "Apple TV",
+          "logoUrl": "https://images.justwatch.com/icon/357333613/s100/appletvplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 9.99,
+              "url": "https://tv.apple.com/it/movie/spider-man-far-from-home/umc.cmc.1xnsjqmhn8a93iy2vgj36w3d1?at=1000l3V2&ct=app_tvplus&itscg=30200&itsct=justwatch_tv",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.apple.com/it/apple-tv/"
+            }
+          }
+        },
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-6e497c43-d4da-4e12-b100-d4d38dc2a7ff",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Netflix",
+          "logoUrl": "https://images.justwatch.com/icon/207360008/s100/netflix.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.netflix.com/title/81055822",
+              "label": "Flat HD",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://help.netflix.com/it/node/24926"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD249193_92900016?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Amazon Channel",
+          "logoUrl": "https://images.justwatch.com/icon/357346019/s100/amazonappletvplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 9.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.bab5dba3-e2d0-4ce8-d520-961b4db0be7a",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.apple.com/it/apple-tv/"
+            }
+          }
+        },
+        {
+          "name": "HBO Max Amazon Channel",
+          "logoUrl": "https://images.justwatch.com/icon/343788557/s100/amazonhbomax.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 5.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.bab5dba3-e2d0-4ce8-d520-961b4db0be7a",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/the-last-of-us"
+            }
+          }
+        },
+        {
+          "name": "HBO Max",
+          "logoUrl": "https://images.justwatch.com/icon/332884837/s100/max.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 5.99,
+              "url": "https://www.hbomax.com/it/en/movie/18c1a678-2056-4667-b872-f7465f60cb31",
+              "label": "Flat HD",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/the-last-of-us"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/spider-man-far-from-home",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 9.99,
+              "url": "https://www.rakuten.tv/it/movies/spider-man-far-from-home",
+              "label": "9,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.bab5dba3-e2d0-4ce8-d520-961b4db0be7a",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 7.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.bab5dba3-e2d0-4ce8-d520-961b4db0be7a",
+              "label": "7,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "WandaVision": {
+      "title": "WandaVision",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/wandavision",
+      "imdbRating": 7.9,
+      "imdbVotesLabel": "433k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-90affd1f-0851-48bc-9cab-c142d5c9c20c",
+              "label": "4,99€ / mese CC 4K VM12 1 Stagione - 36min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Francese (Canada), Ungherese, Giapponese, Coreano, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD104779_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC VM12 1 Stagione - 36min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "The Falcon and the Winter Soldier": {
+      "title": "The Falcon and the Winter Soldier",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/the-falcon-and-the-winter-soldier",
+      "imdbRating": 7.1,
+      "imdbVotesLabel": "290k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-3c08a31a-2350-4aaf-90d0-88def4c551bf",
+              "label": "4,99€ / mese CC 4K VM12 1 Stagione - 50min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Francese (Canada), Ungherese, Giapponese, Coreano, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD104482_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC VM12 1 Stagione - 50min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Loki (Stagione 1)": {
+      "title": "Loki (Stagione 1)",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/loki",
+      "imdbRating": 8.2,
+      "imdbVotesLabel": "499k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-8f8c5cbb-e5ba-4285-9e2c-86abcac9fd50",
+              "label": "4,99€ / mese CC 4K VM12 2 Stagioni - 49min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Francese (Canada), Ungherese, Giapponese, Coreano, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD104775_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC VM12 2 Stagioni - 49min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Black Widow": {
+      "title": "Black Widow",
+      "justWatchUrl": "https://www.justwatch.com/it/film/black-widow-2021",
+      "imdbRating": 6.6,
+      "imdbVotesLabel": "436k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-d9cd6bd1-bcf8-4a3b-8f92-0fdd4f79ac08",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/black-widow/umc.cmc.3tfe3lm0qa0b29a6r84hc8jjy?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1576626521",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/black-widow/umc.cmc.3tfe3lm0qa0b29a6r84hc8jjy?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1576626521",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD91744_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/black-widow",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/black-widow",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.46e2b9b1-0e67-4be0-a677-7a12b82a1489",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.46e2b9b1-0e67-4be0-a677-7a12b82a1489",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "What If...? (Stagione 1)": {
+      "title": "What If...? (Stagione 1)",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/what-if-2021",
+      "imdbRating": 7.3,
+      "imdbVotesLabel": "165k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-fc588cfe-ff2b-4a44-abbd-d76359ce778f",
+              "label": "4,99€ / mese CC 4K VM12 3 Stagioni - 31min - Italiano, Arabo, Ceco, Danese, Tedesco, Greco, Inglese, Spagnolo, Spagnolo (America Latina), Finlandese, Francese, Francese (Canada), Ebraico, Ungherese, Giapponese, Coreano, Olandese, Norvegese, Polacco, Portoghese, Portoghese (Brasile), Rumeno, Slovacco, Svedese, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD105142_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=2",
+              "label": "7,99€ / mese CC VM12 3 Stagioni - 31min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Shang-Chi e la leggenda dei Dieci Anelli": {
+      "title": "Shang-Chi e la leggenda dei Dieci Anelli",
+      "justWatchUrl": "https://www.justwatch.com/it/film/shang-chi-and-the-legend-of-the-ten-rings",
+      "imdbRating": 7.4,
+      "imdbVotesLabel": "446k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-92243dd0-bcfe-4365-ae76-1fa3cf1a2ab9",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/shang-chi-e-la-leggenda-dei-dieci-anelli/umc.cmc.1r6h2ku90p1e6jaznhnk0m5hd?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1590258690",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/shang-chi-e-la-leggenda-dei-dieci-anelli/umc.cmc.1r6h2ku90p1e6jaznhnk0m5hd?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1590258690",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD91197_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/shang-chi-e-la-leggenda-dei-dieci-anelli",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/shang-chi-e-la-leggenda-dei-dieci-anelli",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.6b462973-1d66-4ef1-9796-4289aee79d3b",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.6b462973-1d66-4ef1-9796-4289aee79d3b",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Eternals": {
+      "title": "Eternals",
+      "justWatchUrl": "https://www.justwatch.com/it/film/gli-eterni",
+      "imdbRating": 6.2,
+      "imdbVotesLabel": "442k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-b042efa2-6650-48fd-bf35-ea285a5a5649",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/eternals/umc.cmc.7gst8rnk6n9w3ac567v4mm687?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1601856966",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/eternals/umc.cmc.7gst8rnk6n9w3ac567v4mm687?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1601856966",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD89642_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/eternals",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/eternals",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4a4e5262-3a59-4363-8610-1705702eadf7",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4a4e5262-3a59-4363-8610-1705702eadf7",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Hawkeye": {
+      "title": "Hawkeye",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/hawkeye-2021",
+      "imdbRating": 7.4,
+      "imdbVotesLabel": "253k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-128482e8-a9bc-4289-9c0d-83a975d823f3",
+              "label": "4,99€ / mese CC 4K VM12 1 Stagione - 47min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Francese (Canada), Ungherese, Giapponese, Coreano, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD104348_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC VM12 1 Stagione - 47min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Spider-Man: No Way Home": {
+      "title": "Spider-Man: No Way Home",
+      "justWatchUrl": "https://www.justwatch.com/it/film/spider-man-no-way-home",
+      "imdbRating": 8.1,
+      "imdbVotesLabel": "1m",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-295fb45a-c8bb-477e-816f-b0706b4d9984",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/spider-man-no-way-home/umc.cmc.2qf7xc5hds0m5jgx4roago580?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1598961641",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 4.99,
+              "url": "https://tv.apple.com/it/movie/spider-man-no-way-home/umc.cmc.2qf7xc5hds0m5jgx4roago580?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1648448746",
+              "label": "4,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD227286_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "HBO Max Amazon Channel",
+          "logoUrl": "https://images.justwatch.com/icon/343788557/s100/amazonhbomax.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 5.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.53065791-4335-46ce-bc1b-5c5ebbb21073",
+              "label": "Flat HD",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/the-last-of-us"
+            }
+          }
+        },
+        {
+          "name": "HBO Max",
+          "logoUrl": "https://images.justwatch.com/icon/332884837/s100/max.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 5.99,
+              "url": "https://www.hbomax.com/it/en/movie/3caca27a-ae28-478f-8da5-d8f328986cae",
+              "label": "Flat HD",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/the-last-of-us"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/spider-man-no-way-home",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 9.99,
+              "url": "https://www.rakuten.tv/it/movies/spider-man-no-way-home",
+              "label": "9,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.53065791-4335-46ce-bc1b-5c5ebbb21073",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 9.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.53065791-4335-46ce-bc1b-5c5ebbb21073",
+              "label": "9,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Moon Knight": {
+      "title": "Moon Knight",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/moon-knight",
+      "imdbRating": 7.3,
+      "imdbVotesLabel": "278k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-330062c7-20c5-45e1-b6c5-e1e096055d75",
+              "label": "4,99€ / mese CC 4K 1 Stagione - 48min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Francese (Canada), Ungherese, Giapponese, Coreano, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD104446_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC 1 Stagione - 48min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Doctor Strange nel Multiverso della Follia": {
+      "title": "Doctor Strange nel Multiverso della Follia",
+      "justWatchUrl": "https://www.justwatch.com/it/film/doctor-strange-nel-multiverso-della-pazzia",
+      "imdbRating": 6.8,
+      "imdbVotesLabel": "569k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-6fe6062c-2499-4f44-a48a-fc93f59cb504",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/doctor-strange-nel-multiverso-della-follia/umc.cmc.5f0mydwzevgd47pqxidz6sjf9?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1627364108",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/doctor-strange-nel-multiverso-della-follia/umc.cmc.5f0mydwzevgd47pqxidz6sjf9?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1627364108",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD91304_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/doctor-strange-nel-multiverso-della-follia",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/doctor-strange-nel-multiverso-della-follia",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.0e58461a-3cc1-4702-b4d1-59a5fe7644f7",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.0e58461a-3cc1-4702-b4d1-59a5fe7644f7",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Ms. Marvel": {
+      "title": "Ms. Marvel",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/ms-marvel",
+      "imdbRating": 6.2,
+      "imdbVotesLabel": "136k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-7bf8d7e6-9739-4fee-86c0-f4afc48b152c",
+              "label": "4,99€ / mese CC 4K VM12 1 Stagione - 45min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Francese (Canada), Ungherese, Giapponese, Coreano, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD104720_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC VM12 1 Stagione - 45min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Thor: Love and Thunder": {
+      "title": "Thor: Love and Thunder",
+      "justWatchUrl": "https://www.justwatch.com/it/film/thor-love-and-thunder",
+      "imdbRating": 6.1,
+      "imdbVotesLabel": "481k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-0007d7a0-2515-411e-9294-2de6a7b8d00e",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/thor-love-and-thunder/umc.cmc.3pqhs9la0chxz6ap14b10gvul?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1640812324",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/thor-love-and-thunder/umc.cmc.3pqhs9la0chxz6ap14b10gvul?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1640812324",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD90408_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/thor-love-and-thunder",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/thor-love-and-thunder",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.8c7e7169-da44-4779-ada3-aeb801006c52",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "She-Hulk: Attorney at Law": {
+      "title": "She-Hulk: Attorney at Law",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/she-hulk",
+      "imdbRating": 5.2,
+      "imdbVotesLabel": "216k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-b1c3c897-b925-4236-88e4-1ceed3623a46",
+              "label": "4,99€ / mese CC 4K VM12 1 Stagione - 32min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Francese (Canada), Ungherese, Giapponese, Coreano, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD104881_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC VM12 1 Stagione - 32min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Black Panther: Wakanda Forever": {
+      "title": "Black Panther: Wakanda Forever",
+      "justWatchUrl": "https://www.justwatch.com/it/film/black-panther-ii",
+      "imdbRating": 6.6,
+      "imdbVotesLabel": "408k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-86e14fdb-3841-4282-ad38-07c8c4aab4b6",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/black-panther-wakanda-forever/umc.cmc.59vx3z5d5qah7pmcofi1tmss8?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1665289842",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/black-panther-wakanda-forever/umc.cmc.59vx3z5d5qah7pmcofi1tmss8?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1665289842",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD103859_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/black-panther-wakanda-forever",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/black-panther-wakanda-forever",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.2b1cdc40-1a89-4ab1-86cf-e194f7aa673c",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.2b1cdc40-1a89-4ab1-86cf-e194f7aa673c",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Ant-Man and the Wasp: Quantumania": {
+      "title": "Ant-Man and the Wasp: Quantumania",
+      "justWatchUrl": "https://www.justwatch.com/it/film/ant-man-3",
+      "imdbRating": 6,
+      "imdbVotesLabel": "284k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-eb1453f3-48aa-4af0-85f5-8ca4916c7415",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/ant-man-and-the-wasp-quantumania/umc.cmc.64gkwz80kz6wdkia7ihkg5h7h?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1678900817",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/ant-man-and-the-wasp-quantumania/umc.cmc.64gkwz80kz6wdkia7ihkg5h7h?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1678900817",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD91867_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/ant-man-and-the-wasp-quantumania",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/ant-man-and-the-wasp-quantumania",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.d61aac59-6d21-4ce4-a13c-d542968124d7",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.d61aac59-6d21-4ce4-a13c-d542968124d7",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Guardiani della Galassia Vol. 3": {
+      "title": "Guardiani della Galassia Vol. 3",
+      "justWatchUrl": "https://www.justwatch.com/it/film/guardiani-della-galassia-vol-3",
+      "imdbRating": 7.9,
+      "imdbVotesLabel": "495k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-820f0ded-3254-42c5-a7e4-7c044ff6dd65",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/guardiani-della-galassia-vol3/umc.cmc.4sfw9bhw8bx6dnyfysc8829rt?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1690703428",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/guardiani-della-galassia-vol3/umc.cmc.4sfw9bhw8bx6dnyfysc8829rt?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1690703428",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD91065_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/guardiani-della-galassia-vol-3",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/guardiani-della-galassia-vol-3",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4d9338f7-4df0-4eb4-ac7a-9ee9f067b70a",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4d9338f7-4df0-4eb4-ac7a-9ee9f067b70a",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Secret Invasion": {
+      "title": "Secret Invasion",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/secret-invasion",
+      "imdbRating": 5.8,
+      "imdbVotesLabel": "95k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-4cfe6313-7f5e-4544-af84-d31bf718f65a",
+              "label": "4,99€ / mese CC 4K 1 Stagione - 44min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Francese (Canada), Ungherese, Giapponese, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD104552_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC 1 Stagione - 44min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Loki (Stagione 2)": {
+      "title": "Loki (Stagione 2)",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/loki",
+      "imdbRating": 8.2,
+      "imdbVotesLabel": "499k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-8f8c5cbb-e5ba-4285-9e2c-86abcac9fd50",
+              "label": "4,99€ / mese CC 4K VM12 2 Stagioni - 49min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Francese (Canada), Ungherese, Giapponese, Coreano, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD104775_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC VM12 2 Stagioni - 49min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "The Marvels": {
+      "title": "The Marvels",
+      "justWatchUrl": "https://www.justwatch.com/it/film/captain-marvel-2",
+      "imdbRating": 5.5,
+      "imdbVotesLabel": "137k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-75c90eca-8969-4edb-ac1a-7165cff2671c",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/the-marvels/umc.cmc.6nb1ii3n99o7rewjyq8whcsuu?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1721276151",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/the-marvels/umc.cmc.6nb1ii3n99o7rewjyq8whcsuu?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1721276151",
+              "label": "11,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD90975_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/the-marvels",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/the-marvels",
+              "label": "11,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.2407dd5f-b67a-4f1e-b7a6-b27772ab0841",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.2407dd5f-b67a-4f1e-b7a6-b27772ab0841",
+              "label": "11,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "What If...? (Stagione 2)": {
+      "title": "What If...? (Stagione 2)",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/what-if-2021",
+      "imdbRating": 7.3,
+      "imdbVotesLabel": "165k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-fc588cfe-ff2b-4a44-abbd-d76359ce778f",
+              "label": "4,99€ / mese CC 4K VM12 3 Stagioni - 31min - Italiano, Arabo, Ceco, Danese, Tedesco, Greco, Inglese, Spagnolo, Spagnolo (America Latina), Finlandese, Francese, Francese (Canada), Ebraico, Ungherese, Giapponese, Coreano, Olandese, Norvegese, Polacco, Portoghese, Portoghese (Brasile), Rumeno, Slovacco, Svedese, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD105142_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=2",
+              "label": "7,99€ / mese CC VM12 3 Stagioni - 31min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Echo": {
+      "title": "Echo",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/echo",
+      "imdbRating": 5.9,
+      "imdbVotesLabel": "52k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-3c9aa47d-88c2-455b-a63b-4be76b666a55",
+              "label": "4,99€ / mese CC 4K 1 Stagione - 42min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Ungherese, Giapponese, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD104485_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC 1 Stagione - 42min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Deadpool & Wolverine": {
+      "title": "Deadpool & Wolverine",
+      "justWatchUrl": "https://www.justwatch.com/it/film/deadpool-e-wolverine",
+      "imdbRating": 7.5,
+      "imdbVotesLabel": "604k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-120ae1e6-2240-4924-a4ce-f8de6e28b0b1",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://tv.apple.com/it/movie/deadpool--wolverine/umc.cmc.4yuxbneekp3cxnpahxz05qdjz?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1766771580",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 13.99,
+              "url": "https://tv.apple.com/it/movie/deadpool--wolverine/umc.cmc.4yuxbneekp3cxnpahxz05qdjz?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1766771580",
+              "label": "13,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/deadpool-wolverine",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 13.99,
+              "url": "https://www.rakuten.tv/it/movies/deadpool-wolverine",
+              "label": "13,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.23706ed8-6289-4820-839f-a03c8cd9a2d0",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 13.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.23706ed8-6289-4820-839f-a03c8cd9a2d0",
+              "label": "13,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Agatha All Along": {
+      "title": "Agatha All Along",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/untitled-wandavision-spinoff",
+      "imdbRating": 7.2,
+      "imdbVotesLabel": "98k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-5e474669-a4a2-4b90-a928-5ae7f845090c",
+              "label": "4,99€ / mese CC 4K VM14 1 Stagione - 40min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Ungherese, Giapponese, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD104611_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC VM14 1 Stagione - 40min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "What If...? (Stagione 3)": {
+      "title": "What If...? (Stagione 3)",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/what-if-2021",
+      "imdbRating": 7.3,
+      "imdbVotesLabel": "165k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-fc588cfe-ff2b-4a44-abbd-d76359ce778f",
+              "label": "4,99€ / mese CC 4K VM12 3 Stagioni - 31min - Italiano, Arabo, Ceco, Danese, Tedesco, Greco, Inglese, Spagnolo, Spagnolo (America Latina), Finlandese, Francese, Francese (Canada), Ebraico, Ungherese, Giapponese, Coreano, Olandese, Norvegese, Polacco, Portoghese, Portoghese (Brasile), Rumeno, Slovacco, Svedese, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD105142_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=2",
+              "label": "7,99€ / mese CC VM12 3 Stagioni - 31min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Il vostro amichevole Spider-Man di quartiere (Stagione 1)": {
+      "title": "Il vostro amichevole Spider-Man di quartiere (Stagione 1)",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/spider-man-freshman-year",
+      "imdbRating": 7.5,
+      "imdbVotesLabel": "21k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-b1417e49-48ad-4827-bfd6-94580ecbecd7",
+              "label": "4,99€ / mese CC 4K VM12 1 Stagione - 31min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Ungherese, Giapponese, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD104879_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC VM12 1 Stagione - 31min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Captain America: Brave New World": {
+      "title": "Captain America: Brave New World",
+      "justWatchUrl": "https://www.justwatch.com/it/film/captain-america-new-world-order",
+      "imdbRating": 5.6,
+      "imdbVotesLabel": "199k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-3064ac7f-ef4d-4f89-b92f-b5524da92a72",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 4.99,
+              "url": "https://tv.apple.com/it/movie/captain-america-brave-new-world/umc.cmc.3nc4irsrl9u6jk87kytlbvqu2?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1803471994",
+              "label": "4,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/captain-america-brave-new-world/umc.cmc.3nc4irsrl9u6jk87kytlbvqu2?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1803471994",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD93583_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/captain-america-brave-new-world",
+              "label": "3,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/captain-america-brave-new-world",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.b2e89338-67ea-4541-a909-4e377609740b",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.b2e89338-67ea-4541-a909-4e377609740b",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Daredevil: Born Again (Stagione 1)": {
+      "title": "Daredevil: Born Again (Stagione 1)",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/daredevil-born-again",
+      "imdbRating": 8.1,
+      "imdbVotesLabel": "120k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-85e7a914-c8e6-41db-95df-c740dc2cf1b7",
+              "label": "4,99€ / mese CC 4K VM18 2 Stagioni - 49min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Ungherese, Giapponese, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD104743_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC VM18 2 Stagioni - 49min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Thunderbolts": {
+      "title": "Thunderbolts",
+      "justWatchUrl": "https://www.justwatch.com/it/film/thunderbolts",
+      "imdbRating": 7.1,
+      "imdbVotesLabel": "316k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-f51dce23-7d8f-490a-9f0c-be1b5432c2a9",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 4.99,
+              "url": "https://tv.apple.com/it/movie/thunderbolts/umc.cmc.67bgkyn0fzr8n7ngw0v4mi2df?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1819602777",
+              "label": "4,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/thunderbolts/umc.cmc.67bgkyn0fzr8n7ngw0v4mi2df?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1819602777",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD145783_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/thunderbolts",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/thunderbolts",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.8cad28f5-b201-468a-b36c-aff7c4aa2705",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.8cad28f5-b201-468a-b36c-aff7c4aa2705",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Ironheart": {
+      "title": "Ironheart",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/ironheart",
+      "imdbRating": 4.5,
+      "imdbVotesLabel": "72k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-b2b50b9a-a055-4b31-a609-8ec46f3add98",
+              "label": "4,99€ / mese CC 4K VM12 1 Stagione - 49min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Ungherese, Giapponese, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD134646_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC VM12 1 Stagione - 49min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "I Fantastici Quattro: Gli Inizi": {
+      "title": "I Fantastici Quattro: Gli Inizi",
+      "justWatchUrl": "https://www.justwatch.com/it/film/the-fantastic-four",
+      "imdbRating": 6.8,
+      "imdbVotesLabel": "302k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "logoUrl": "https://images.justwatch.com/icon/313118777/s100/disneyplus.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-2142a7a9-4c49-438d-a492-296c4e08b714",
+              "label": "Flat 4K",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 4.99,
+              "url": "https://tv.apple.com/it/movie/i-fantastici-4-gli-inizi/umc.cmc.i8en6ccbtt7tcb61g7psc3zz?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1835076494",
+              "label": "4,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://tv.apple.com/it/movie/i-fantastici-4-gli-inizi/umc.cmc.i8en6ccbtt7tcb61g7psc3zz?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1835076494",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "logoUrl": "https://images.justwatch.com/icon/344848278/s100/timvision.jpeg",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD154450_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app",
+              "label": "Flat",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://www.rakuten.tv/it/movies/i-fantastici-4-gli-inizi",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://www.rakuten.tv/it/movies/i-fantastici-4-gli-inizi",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 3.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.6e2b20c9-b8d9-484a-aa72-09ca50debbf6",
+              "label": "3,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 11.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.6e2b20c9-b8d9-484a-aa72-09ca50debbf6",
+              "label": "11,99€",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "Eyes of Wakanda": {
+      "title": "Eyes of Wakanda",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/eyes-of-wakanda",
+      "imdbRating": 6.2,
+      "imdbVotesLabel": "12k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-8d16eb3d-b7e5-4c43-abda-a281be4d284a",
+              "label": "4,99€ / mese CC 4K VM12 1 Stagione - 30min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Ungherese, Giapponese, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD143856_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC VM12 1 Stagione - 30min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Marvel Zombies": {
+      "title": "Marvel Zombies",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/marvel-zombies",
+      "imdbRating": 7,
+      "imdbVotesLabel": "28k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-d274138a-7c29-4ddf-9ea2-2f9d3c1a24a0",
+              "label": "4,99€ / mese CC 4K 1 Stagione - 31min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Ungherese, Giapponese, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD149948_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC 1 Stagione - 31min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Wonder Man": {
+      "title": "Wonder Man",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/wonder-man-0",
+      "imdbRating": 7.4,
+      "imdbVotesLabel": "42k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-25ee768f-06e3-491c-ad8f-876b4c87ac42",
+              "label": "4,99€ / mese CC 4K VM12 1 Stagione - 32min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Ungherese, Giapponese, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD212776_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC VM12 1 Stagione - 32min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Spider-Man: Brand New Day": {
+      "title": "Spider-Man: Brand New Day",
+      "justWatchUrl": "https://www.justwatch.com/it/film/spider-man-4",
+      "imdbRating": 7.9,
+      "imdbVotesLabel": "397k",
+      "platforms": [
+        {
+          "name": "Apple TV Store",
+          "logoUrl": "https://images.justwatch.com/icon/338253243/s100/itunes.jpeg",
+          "offers": {
+            "rent": {
+              "price": 4.99,
+              "url": "https://tv.apple.com/it/movie/spider-man-brand-new-day/umc.cmc.j7nnkr546ksfwf7f9aaihqsr?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A6793590242",
+              "label": "4,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 9.99,
+              "url": "https://tv.apple.com/it/movie/spider-man-brand-new-day/umc.cmc.j7nnkr546ksfwf7f9aaihqsr?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A6793590242",
+              "label": "9,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Rakuten TV",
+          "logoUrl": "https://images.justwatch.com/icon/128599720/s100/wuaki.jpeg",
+          "offers": {
+            "rent": {
+              "price": 4.99,
+              "url": "https://www.rakuten.tv/it/movies/spider-man-brand-new-day",
+              "label": "4,99€ HD",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 13.99,
+              "url": "https://www.rakuten.tv/it/movies/spider-man-brand-new-day",
+              "label": "13,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        },
+        {
+          "name": "Amazon Video",
+          "logoUrl": "https://images.justwatch.com/icon/340823436/s100/amazon.jpeg",
+          "offers": {
+            "rent": {
+              "price": 4.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.7bb04e11-fe7f-4528-bd0e-84d1312f15c5",
+              "label": "4,99€ 4K",
+              "planPriceInferred": false
+            },
+            "buy": {
+              "price": 9.99,
+              "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.7bb04e11-fe7f-4528-bd0e-84d1312f15c5",
+              "label": "9,99€ 4K",
+              "planPriceInferred": false
+            }
+          }
+        }
+      ]
+    },
+    "VisionQuest": {
+      "title": "VisionQuest",
+      "justWatchUrl": "https://www.justwatch.com/it/serie-tv/visionquest-1",
+      "imdbRating": 7.7,
+      "imdbVotesLabel": "40k",
+      "platforms": [
+        {
+          "name": "Disney Plus",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://www.disneyplus.com/browse/entity-8744ec55-8d14-4631-99b4-c889a2d6013f",
+              "label": "4,99€ / mese CC 4K 1 Stagione - 54min - Italiano, Ceco, Tedesco, Inglese, Spagnolo, Spagnolo (America Latina), Francese, Ungherese, Giapponese, Polacco, Portoghese (Brasile), Rumeno, Slovacco, Turco Abbonamento 4,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Timvision",
+          "offers": {
+            "subscription": {
+              "price": 7.99,
+              "url": "https://www.timvision.it/h/pSVOD254759_92900010?autoplay=true&utm_source=googleAssistant&utm_medium=app-to-app&season=1&episode=1",
+              "label": "7,99€ / mese CC 1 Stagione - 54min Abbonamento 7,99€ / mese Guarda ora",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        },
+        {
+          "name": "Amazon Prime Video",
+          "offers": {
+            "subscription": {
+              "price": 4.99,
+              "url": "https://primevideo-eu.pxf.io/1rKvQm?subId3=amazon-it-ft",
+              "label": "Poi, 4,99€ / mese Guarda altre serie TV gratis su Amazon Prime Video Guarda altre serie TV con oltre il 50% di sconto Guarda serie TV simili su Amazon Prime Video gratuitamente Gratis per 30 giorni Poi, 4,99€ / mese Guarda gratis IN PROMOZIONE",
+              "planPriceInferred": true,
+              "priceSourceUrl": "https://www.justwatch.com/it/serie-tv/wandavision"
+            }
+          }
+        }
+      ]
+    },
+    "Avengers: Doomsday": {
+      "title": "Avengers: Doomsday",
+      "justWatchUrl": "https://www.justwatch.com/it/film/avengers-the-kang-dynasty",
+      "imdbRating": null,
+      "imdbVotesLabel": null,
+      "platforms": []
+    },
+    "Avengers: Secret Wars": {
+      "title": "Avengers: Secret Wars",
+      "justWatchUrl": "https://www.justwatch.com/it/film/avengers-secret-wars",
+      "imdbRating": null,
+      "imdbVotesLabel": null,
+      "platforms": []
+    }
+  }
+}

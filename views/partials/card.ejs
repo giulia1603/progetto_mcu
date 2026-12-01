@@ -7,8 +7,9 @@
       <img
         src="/copertine/<%= film.nome_file_copertina %>"
         alt="Copertina di <%= film.titolo %>"
-        loading="lazy"
-        decoding="async"
+        loading="eager"
+        fetchpriority="high"
+        decoding="sync"
         onerror="this.remove()"
       >
     <% } %>
@@ -37,8 +38,8 @@
   </span>
 </a>
 <% if (film.stato === 'prossima_uscita' && pagina === 'Tutti i titoli') { %>
-    <button class="home-propedeutici-trigger" type="button" data-propedeutici="<%= film.titolo %>">
-      Titoli propedeutici (per mettersi in pari)
-    </button>
+  <button class="home-propedeutici-trigger" type="button" data-propedeutici="<%= film.titolo %>">
+    Titoli propedeutici<br>(per mettersi in pari)
+  </button>
   </div>
 <% } %>
