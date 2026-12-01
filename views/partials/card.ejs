@@ -1,3 +1,6 @@
+<% if (film.stato === 'prossima_uscita') { %>
+  <div class="upcoming-film-card">
+<% } %>
 <a class="film-card film-card--<%= film.stato %>" href="/film/<%= film.id %>" aria-label="<%= film.titolo %> (<%= film.anno_uscita %>)">
   <div class="poster">
     <% if (film.copertina) { %>
@@ -33,3 +36,9 @@
     <% } %>
   </span>
 </a>
+<% if (film.stato === 'prossima_uscita') { %>
+    <button class="home-propedeutici-trigger" type="button" data-propedeutici="<%= film.titolo %>">
+      Titoli propedeutici (per mettersi in pari)
+    </button>
+  </div>
+<% } %>
