@@ -36,7 +36,7 @@
     { title: 'Il vostro amichevole Spider-Man di quartiere (Stagione 1)', format: 'Serie animata', phase: 'Fase 5', date: 'Gennaio 2025', importance: 'Consigliato', link: 'Racconta una realtà alternativa, ma non è indispensabile per la continuità principale.' },
     { title: 'Captain America: Brave New World', format: 'Film', phase: 'Fase 5', date: 'Febbraio 2025', importance: 'Fondamentale', link: 'Consolida Sam Wilson come Captain America e il contesto della nuova squadra.' },
     { title: 'Daredevil: Born Again (Stagione 1)', format: 'Serie TV', phase: 'Fase 5', date: 'Marzo 2025', importance: 'Consigliato', link: 'Prosegue il filone urbano e i personaggi legati a New York.' },
-    { title: 'Thunderbolts*', format: 'Film', phase: 'Fase 5', date: 'Maggio 2025', importance: 'Fondamentale', link: 'Presenta una squadra centrale per la direzione dei Nuovi Avengers.' },
+    { title: 'Thunderbolts', format: 'Film', phase: 'Fase 5', date: 'Maggio 2025', importance: 'Fondamentale', link: 'Presenta una squadra centrale per la direzione dei Nuovi Avengers.' },
     { title: 'Ironheart', format: 'Serie TV', phase: 'Fase 5', date: 'Giugno 2025', importance: 'Consigliato', link: 'Introduce Riri Williams e sviluppa il versante tecnologico e i giovani eroi.' },
     { title: 'I Fantastici Quattro: Gli Inizi', format: 'Film', phase: 'Fase 6', date: 'Luglio 2025', importance: 'Essenziale', link: 'Introduce i Fantastici Quattro e una realtà alternativa, elementi cruciali per Doomsday e Secret Wars.' },
     { title: 'Eyes of Wakanda', format: 'Serie animata', phase: 'Fase 6', date: 'Agosto 2025', importance: 'Consigliato', link: 'Antologia storica sul Wakanda; collegamento indiretto alla trama multiversale.' },

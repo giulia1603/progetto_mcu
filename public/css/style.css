@@ -596,6 +596,18 @@ dd {
   text-decoration: none;
 }
 
+@keyframes card-bounce {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-5px); }
+  70% { transform: translateY(0); }
+  85% { transform: translateY(-2px); }
+}
+
+.film-card:hover,
+.film-card:focus-visible {
+  animation: card-bounce 0.45s ease-out;
+}
+
 .poster {
   position: relative;
   aspect-ratio: 2 / 3;
@@ -605,6 +617,15 @@ dd {
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
   overflow: hidden;
   isolation: isolate;
+}
+
+.film-card:hover .poster,
+.film-card:focus-visible .poster {
+  border-color: rgba(230, 36, 41, 0.9);
+  box-shadow:
+    0 0 6px rgba(230, 36, 41, 0.75),
+    0 0 18px rgba(230, 36, 41, 0.45),
+    0 0 30px rgba(230, 36, 41, 0.2);
 }
 
 .poster img {
