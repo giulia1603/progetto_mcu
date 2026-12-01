@@ -12,6 +12,8 @@
           <img
             src="/copertine/<%= film.nome_file_copertina %>"
             alt="Copertina di <%= film.titolo %>"
+            loading="eager"
+            fetchpriority="high"
             decoding="async"
             onerror="this.remove()"
           >
@@ -26,7 +28,15 @@
 
     <div class="detail-info">
       <p class="eyebrow"><%= saga %> · <%= film.fase_nome %></p>
-      <h1 class="detail-title"><%= film.titolo %></h1>
+      <h1 class="detail-title">
+        <span><%= film.titolo %></span>
+        <% if (film.stato === 'uscito' && film.imdbRating !== null) { %>
+          <span class="title-rating">
+            <span class="title-rating-logo" aria-hidden="true">IMDb</span>
+            <strong><%= film.imdbRating %>/10</strong>
+          </span>
+        <% } %>
+      </h1>
 
       <div class="badges">
         <span class="badge badge--phase"><%= film.fase_nome %></span>
@@ -57,6 +67,61 @@
         <h2 id="sintesi-titolo">Sintesi</h2>
         <p><%= film.sintesi %></p>
       </section>
+
+      <% if (film.stato === 'uscito') { %>
+      <section class="watch-section" aria-labelledby="watch-section-title">
+        <div class="watch-panel watch-platforms-panel">
+          <div class="watch-heading">
+            <h2 id="watch-section-title">Dove vederlo</h2>
+          </div>
+            <% if (film.piattaforme.length > 0) { %>
+              <div class="watch-platform-grid">
+                <% film.piattaforme.forEach((piattaforma) => { %>
+                  <article class="watch-platform-card">
+                    <a class="watch-platform-link" href="<%= piattaforma.url %>" target="_blank" rel="noopener noreferrer">
+                      <% if (piattaforma.logoUrl) { %>
+                        <img class="watch-platform-logo" src="<%= piattaforma.logoUrl %>" alt="" loading="lazy" decoding="async">
+                      <% } %>
+                      <span><%= piattaforma.name %></span>
+                      <span class="watch-platform-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <ul class="watch-offer-list">
+                      <% if (piattaforma.offers.subscription) { %>
+                        <li>
+                          <span>Abbonamento</span>
+                          <strong>
+                            <% if (piattaforma.offers.subscription.price !== null) { %>
+                              da <%= formattaPrezzo(piattaforma.offers.subscription.price) %>/mese
+                            <% } else { %>
+                              Prezzo non rilevato
+                            <% } %>
+                          </strong>
+                        </li>
+                      <% } %>
+                      <% if (piattaforma.offers.rent) { %>
+                        <li>
+                          <span>Noleggio</span>
+                          <strong><%= piattaforma.offers.rent.price !== null ? formattaPrezzo(piattaforma.offers.rent.price) : 'Prezzo non rilevato' %></strong>
+                        </li>
+                      <% } %>
+                      <% if (piattaforma.offers.buy) { %>
+                        <li>
+                          <span>Acquisto</span>
+                          <strong><%= piattaforma.offers.buy.price !== null ? formattaPrezzo(piattaforma.offers.buy.price) : 'Prezzo non rilevato' %></strong>
+                        </li>
+                      <% } %>
+                    </ul>
+                  </article>
+                <% }) %>
+              </div>
+            <% } else { %>
+              <p class="watch-empty">Al momento non risultano opzioni di visione per questo titolo in Italia.</p>
+            <% } %>
+        </div>
+
+        <p class="watch-source-note">Prezzi e disponibilità possono variare.</p>
+      </section>
+      <% } %>
 
       <a class="btn-ghost" href="/">
         <span aria-hidden="true">←</span> Torna a tutti i titoli
