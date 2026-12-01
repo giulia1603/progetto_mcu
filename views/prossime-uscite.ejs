@@ -1,5 +1,44 @@
 <%- include('partials/header', { pagina: 'Prossime uscite' }) %>
 
+<style>
+  .upcoming-card { display: flex; flex-direction: column; min-width: 0; gap: 12px; }
+  .upcoming-card .film-card { height: 100%; }
+  .propedeutici-trigger {
+    width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--border-strong);
+    border-radius: 10px; background: linear-gradient(135deg, rgba(230,36,41,.16), rgba(255,255,255,.04));
+    color: var(--text); font: inherit; font-size: .78rem; font-weight: 700; line-height: 1.35;
+    text-align: center; cursor: pointer; transition: border-color .2s ease, background .2s ease, transform .2s ease;
+  }
+  .propedeutici-trigger:hover { border-color: rgba(230,36,41,.7); background: rgba(230,36,41,.2); transform: translateY(-2px); }
+  .propedeutici-dialog { width: min(1000px, calc(100% - 28px)); max-width: none; max-height: min(88vh, 900px); padding: 0; border: 1px solid var(--border-strong); border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+  .propedeutici-dialog::backdrop { background: rgba(0,0,0,.78); backdrop-filter: blur(5px); }
+  .propedeutici-content { padding: clamp(18px, 4vw, 34px); }
+  .propedeutici-header { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; padding-bottom:18px; border-bottom:1px solid var(--border); }
+  .propedeutici-header h2 { margin-top:6px; font-size:clamp(1.35rem,3vw,2rem); line-height:1.15; }
+  .propedeutici-intro { margin-top:10px; color:var(--muted); font-size:.9rem; }
+  .propedeutici-close { flex:0 0 auto; width:42px; height:42px; border:1px solid var(--border-strong); border-radius:10px; background:rgba(255,255,255,.05); color:var(--text); font-size:1.5rem; cursor:pointer; }
+  .propedeutici-controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:18px 0; }
+  .propedeutici-filter { min-height:42px; padding:8px 12px; border:1px solid var(--border-strong); border-radius:9px; background:var(--surface-2); color:var(--text); font:inherit; }
+  .propedeutici-count { color:var(--muted); font-size:.82rem; }
+  .propedeutici-table-wrap { max-height:48vh; overflow:auto; border:1px solid var(--border); border-radius:12px; }
+  .propedeutici-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+  .propedeutici-table th, .propedeutici-table td { padding:11px 12px; border-bottom:1px solid var(--border); vertical-align:top; text-align:left; }
+  .propedeutici-table th { position:sticky; top:0; z-index:1; background:var(--surface-2); color:#ffb3b5; font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; }
+  .propedeutici-table tbody tr:last-child td { border-bottom:0; }
+  .propedeutici-table td:first-child { color:var(--gold); font-weight:800; white-space:nowrap; }
+  .propedeutici-table td:nth-child(2) { min-width:150px; font-weight:700; }
+  .propedeutici-table td:nth-child(3), .propedeutici-table td:nth-child(4), .propedeutici-table td:nth-child(5) { white-space:nowrap; }
+  .propedeutici-importance { display:inline-block; padding:3px 8px; border:1px solid var(--border-strong); border-radius:999px; color:#ffd0d1; font-size:.7rem; font-weight:800; white-space:nowrap; }
+  .propedeutici-xmen { margin-top:20px; padding:16px; border:1px solid rgba(231,183,95,.3); border-radius:12px; background:rgba(231,183,95,.06); }
+  .propedeutici-xmen h3 { color:var(--gold); font-size:.9rem; }
+  .propedeutici-xmen p { margin-top:7px; color:var(--text-soft); font-size:.84rem; }
+  @media (max-width:700px) {
+    .propedeutici-table-wrap { overflow-x:auto; }
+    .propedeutici-table { min-width:760px; }
+    .propedeutici-trigger { font-size:.72rem; }
+  }
+</style>
+
 <section class="page-hero">
   <div class="container">
     <p class="eyebrow">In arrivo al cinema</p>
@@ -19,6 +58,7 @@
         <h2 class="section-title">In arrivo nelle sale</h2>
         <p class="section-desc">
           Questa pagina raccoglie esclusivamente i titoli ancora da distribuire, in ordine di uscita.
+          Usa il pulsante sotto una scheda per consultare i titoli propedeutici.
         </p>
       </div>
       <span class="count-pill"><%= prossime.length %> in arrivo</span>
@@ -27,7 +67,12 @@
     <% if (prossime.length > 0) { %>
       <div class="film-grid">
         <% prossime.forEach((film) => { %>
-          <%- include('partials/card', { film }) %>
+          <div class="upcoming-card">
+            <%- include('partials/card', { film }) %>
+            <button class="propedeutici-trigger" type="button" data-propedeutici="<%= film.titolo %>">
+              Titoli propedeutici (da vedere per mettersi in pari con le prossime uscite)
+            </button>
+          </div>
         <% }) %>
       </div>
     <% } else { %>
@@ -40,4 +85,36 @@
   </div>
 </section>
 
+<dialog class="propedeutici-dialog" aria-labelledby="propedeutici-title" aria-describedby="propedeutici-intro">
+  <div class="propedeutici-content">
+    <div class="propedeutici-header">
+      <div>
+        <p class="eyebrow">Guida alla visione · Fasi 4, 5 e 6</p>
+        <h2 id="propedeutici-title">Titoli propedeutici</h2>
+        <p class="propedeutici-intro" id="propedeutici-intro">Sequenza in ordine di uscita. Le classificazioni sono una guida editoriale al recupero della trama multiversale.</p>
+      </div>
+      <button class="propedeutici-close" type="button" aria-label="Chiudi la guida">×</button>
+    </div>
+    <div class="propedeutici-controls">
+      <label for="propedeutici-filter">Mostra</label>
+      <select class="propedeutici-filter" id="propedeutici-filter">
+        <option value="essential">Solo Essenziali/Fondamentali</option>
+        <option value="all">Tutti i titoli</option>
+      </select>
+      <span class="propedeutici-count" aria-live="polite"></span>
+    </div>
+    <div class="propedeutici-table-wrap">
+      <table class="propedeutici-table">
+        <thead><tr><th>Ordine</th><th>Titolo</th><th>Formato</th><th>Fase</th><th>Uscita</th><th>Importanza</th><th>Legame con la trama</th></tr></thead>
+        <tbody class="propedeutici-rows"></tbody>
+      </table>
+    </div>
+    <aside class="propedeutici-xmen">
+      <h3>Contesto multiversale · saga classica degli X-Men (20th Century Fox)</h3>
+      <p>Per familiarizzare con le varianti e le linee temporali mutanti: <strong>X-Men</strong> (2000), <strong>X2</strong> (2003), <strong>X-Men: Conflitto finale</strong> (2006), <strong>X-Men - L'inizio</strong> (2011), <strong>Giorni di un futuro passato</strong> (2014) e <strong>Logan</strong> (2017). Per il collegamento diretto con il multiverso MCU, sono particolarmente utili <strong>Deadpool</strong> (2016), <strong>Deadpool 2</strong> (2018) e <strong>Logan</strong>.</p>
+    </aside>
+  </div>
+</dialog>
+
+<script src="/js/propedeutici.js" defer></script>
 <%- include('partials/footer') %>
