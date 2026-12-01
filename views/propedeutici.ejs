@@ -1,0 +1,80 @@
+<%- include('partials/header', { pagina }) %>
+
+<style>
+  .propedeutici-page .container { width: min(1480px, calc(100% - 40px)); }
+  .propedeutici-page-hero { padding-bottom: 30px; }
+  .propedeutici-page-hero .page-desc { max-width: 860px; }
+  .propedeutici-page-nav { margin-top: 22px; }
+  .propedeutici-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 14px; margin-bottom: 18px;
+  }
+  .propedeutici-filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .propedeutici-filter { min-height: 42px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--surface-2); color: var(--text); font: inherit; }
+  .propedeutici-count { color: var(--muted); font-size: .88rem; }
+  .propedeutici-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+  .propedeutici-table { width: 100%; min-width: 940px; border-collapse: collapse; font-size: .9rem; }
+  .propedeutici-table th, .propedeutici-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: top; text-align: left; }
+  .propedeutici-table th { position: sticky; top: 82px; z-index: 2; background: var(--surface-2); color: #ffb3b5; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
+  .propedeutici-table tbody tr:last-child td { border-bottom: 0; }
+  .propedeutici-table tbody tr:hover { background: rgba(255,255,255,.035); }
+  .propedeutici-table td:first-child { color: var(--gold); font-weight: 800; white-space: nowrap; }
+  .propedeutici-table td:nth-child(2) { min-width: 190px; font-weight: 700; }
+  .propedeutici-table td:nth-child(3), .propedeutici-table td:nth-child(4), .propedeutici-table td:nth-child(5) { white-space: nowrap; }
+  .propedeutici-table td:last-child { min-width: 330px; line-height: 1.55; color: var(--text-soft); }
+  .propedeutici-importance { display: inline-block; padding: 4px 9px; border: 1px solid var(--border-strong); border-radius: 999px; color: #ffd0d1; font-size: .72rem; font-weight: 800; white-space: nowrap; }
+  .propedeutici-xmen { margin-top: 24px; padding: 20px; border: 1px solid rgba(231,183,95,.3); border-radius: 14px; background: rgba(231,183,95,.06); }
+  .propedeutici-xmen h2 { color: var(--gold); font-size: 1rem; }
+  .propedeutici-xmen p { margin-top: 9px; color: var(--text-soft); line-height: 1.6; }
+  @media (max-width: 700px) {
+    .propedeutici-page .container { width: min(100% - 28px, 1480px); }
+    .propedeutici-table { min-width: 900px; }
+  }
+</style>
+
+<section class="page-hero propedeutici-page-hero">
+  <div class="container">
+    <p class="eyebrow">Guida alla visione · Fasi 4, 5 e 6</p>
+    <h1 class="page-title"><%= titolo ? `Cosa vedere prima di ${titolo}` : 'Titoli propedeutici' %></h1>
+    <p class="page-desc">
+      Sequenza in ordine di uscita. Consulta i collegamenti con la trama e scegli se mostrare
+      solo i titoli essenziali o l'intero percorso.
+    </p>
+    <div class="propedeutici-page-nav">
+      <a class="btn-ghost" href="<%= returnUrl %>"><span aria-hidden="true">←</span> <%= returnLabel %></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--catalog propedeutici-page" data-propedeutici-page>
+  <div class="container">
+    <div class="propedeutici-toolbar">
+      <div class="propedeutici-filter-group">
+        <label for="propedeutici-filter">Mostra</label>
+        <select class="propedeutici-filter" id="propedeutici-filter">
+          <option value="essential">Solo Essenziali/Fondamentali</option>
+          <option value="all">Tutti i titoli</option>
+        </select>
+      </div>
+      <span class="propedeutici-count" aria-live="polite"></span>
+    </div>
+    <div class="propedeutici-table-wrap">
+      <table class="propedeutici-table">
+        <thead>
+          <tr><th>Ordine</th><th>Titolo</th><th>Formato</th><th>Fase</th><th>Uscita</th><th>Importanza</th><th>Legame con la trama</th></tr>
+        </thead>
+        <tbody class="propedeutici-rows"></tbody>
+      </table>
+    </div>
+    <aside class="propedeutici-xmen">
+      <h2>Contesto multiversale · saga classica degli X-Men</h2>
+      <p>Per familiarizzare con le varianti e le linee temporali mutanti: <strong>X-Men</strong> (2000), <strong>X2</strong> (2003), <strong>X-Men: Conflitto finale</strong> (2006), <strong>X-Men - L'inizio</strong> (2011), <strong>Giorni di un futuro passato</strong> (2014) e <strong>Logan</strong> (2017). Per il collegamento diretto con il multiverso MCU, sono particolarmente utili <strong>Deadpool</strong> (2016), <strong>Deadpool 2</strong> (2018) e <strong>Logan</strong>.</p>
+    </aside>
+    <div class="propedeutici-page-nav">
+      <a class="btn-ghost" href="<%= returnUrl %>"><span aria-hidden="true">←</span> <%= returnLabel %></a>
+    </div>
+  </div>
+</section>
+
+<script src="/js/propedeutici.js" defer></script>
+<%- include('partials/footer') %>

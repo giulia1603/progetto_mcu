@@ -48,14 +48,12 @@
     { title: 'Avengers: Doomsday', format: 'Film', phase: 'Fase 6', date: 'Dicembre 2026', importance: 'Essenziale', link: 'Evento corale con i Fantastici Quattro e gli Avengers; prepara il conflitto multiversale di Secret Wars.' }
   ];
 
-  const dialog = document.querySelector('.propedeutici-dialog');
-  if (!dialog) return;
+  const page = document.querySelector('[data-propedeutici-page]');
+  if (!page) return;
 
-  const titleHeading = dialog.querySelector('#propedeutici-title');
-  const rows = dialog.querySelector('.propedeutici-rows');
-  const filter = dialog.querySelector('.propedeutici-filter');
-  const count = dialog.querySelector('.propedeutici-count');
-  const closeButton = dialog.querySelector('.propedeutici-close');
+  const rows = page.querySelector('.propedeutici-rows');
+  const filter = page.querySelector('.propedeutici-filter');
+  const count = page.querySelector('.propedeutici-count');
 
   function render() {
     const visible = filter.value === 'all'
@@ -81,24 +79,6 @@
     count.textContent = `${visible.length} titoli mostrati · ordine di uscita`;
   }
 
-  document.querySelectorAll('[data-propedeutici]').forEach((button) => {
-    button.addEventListener('click', () => {
-      titleHeading.textContent = `Da vedere prima di ${button.dataset.propedeutici}`;
-      filter.value = 'essential';
-      render();
-      dialog.showModal();
-      closeButton.focus();
-    });
-  });
-
   filter.addEventListener('change', render);
-  closeButton.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-  dialog.addEventListener('close', () => {
-    const lastTrigger = document.querySelector(`[data-propedeutici="${CSS.escape(titleHeading.textContent.replace('Da vedere prima di ', ''))}"]`);
-    if (lastTrigger) lastTrigger.focus();
-  });
   render();
 })();
