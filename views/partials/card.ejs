@@ -1,4 +1,4 @@
-<% if (film.stato === 'prossima_uscita') { %>
+<% if (film.stato === 'prossima_uscita' && pagina === 'Tutti i titoli') { %>
   <div class="upcoming-film-card">
 <% } %>
 <a class="film-card film-card--<%= film.stato %>" href="/film/<%= film.id %>" aria-label="<%= film.titolo %> (<%= film.anno_uscita %>)">
@@ -36,7 +36,7 @@
     <% } %>
   </span>
 </a>
-<% if (film.stato === 'prossima_uscita') { %>
+<% if (film.stato === 'prossima_uscita' && pagina === 'Tutti i titoli') { %>
     <button class="home-propedeutici-trigger" type="button" data-propedeutici="<%= film.titolo %>">
       Titoli propedeutici (per mettersi in pari)
     </button>
