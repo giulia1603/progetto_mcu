@@ -97,6 +97,17 @@ router.get('/prossime-uscite', (req, res) => {
   res.render('prossime-uscite', { pagina: 'Prossime uscite', prossime });
 });
 
+router.get('/titoli-propedeutici', (req, res) => {
+  const titolo = typeof req.query.titolo === 'string' ? req.query.titolo.trim() : '';
+  const daProssimeUscite = req.query.da === 'prossime-uscite';
+  res.render('propedeutici', {
+    pagina: 'Titoli propedeutici',
+    titolo,
+    returnUrl: daProssimeUscite ? '/prossime-uscite' : '/',
+    returnLabel: daProssimeUscite ? 'Torna alle prossime uscite' : 'Torna a tutti i titoli'
+  });
+});
+
 router.get('/film/:id', (req, res) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id <= 0) {

@@ -38,8 +38,8 @@
   </span>
 </a>
 <% if (film.stato === 'prossima_uscita' && pagina === 'Tutti i titoli') { %>
-  <button class="home-propedeutici-trigger" type="button" data-propedeutici="<%= film.titolo %>">
+  <a class="home-propedeutici-trigger" href="/titoli-propedeutici?titolo=<%= encodeURIComponent(film.titolo) %>">
     Titoli propedeutici<br>(per mettersi in pari)
-  </button>
+  </a>
   </div>
 <% } %>
