@@ -46,7 +46,15 @@
         <% } else { %>
           <span class="badge badge--upcoming">Prossima uscita</span>
         <% } %>
+        <% if (!journalEntry) { %>
+          <a class="badge badge--watchlist" href="/journal?film=<%= film.id %>">Aggiungi alla mia watchlist</a>
+        <% } %>
       </div>
+      <% if (journalEntry) { %>
+        <p class="watchlist-hint">
+          Già nel tuo diario<%= journalEntry.visto ? ' · segnato come visto' : '' %>.
+        </p>
+      <% } %>
 
       <dl class="meta-list">
         <div class="meta-row">

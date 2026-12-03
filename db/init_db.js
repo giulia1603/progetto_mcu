@@ -2,6 +2,8 @@ const fs = require('fs');
 const path = require('path');
 const Database = require('better-sqlite3');
 const applyTitleOrders = require('./apply_title_orders');
+const ensureJournalSchema = require('./migrate_journal');
+const { doodleForTitle } = require('./doodles');
 
 const ROOT = path.join(__dirname, '..');
 const SEED_PATH = path.join(ROOT, 'seed_data.json');
@@ -36,6 +38,7 @@ function main() {
       fase_id INTEGER,
       ordine_uscita INTEGER,
       ordine_cronologico INTEGER,
+      doodle_svg TEXT,
       FOREIGN KEY (fase_id) REFERENCES fasi(id)
     );
     CREATE INDEX IF NOT EXISTS idx_film_fase ON film(fase_id);
@@ -46,12 +49,13 @@ function main() {
   const columns = new Set(db.prepare('PRAGMA table_info(film)').all().map((column) => column.name));
   if (!columns.has('ordine_uscita')) db.exec('ALTER TABLE film ADD COLUMN ordine_uscita INTEGER');
   if (!columns.has('ordine_cronologico')) db.exec('ALTER TABLE film ADD COLUMN ordine_cronologico INTEGER');
+  ensureJournalSchema(db);
 
   const insertFase = db.prepare('INSERT OR IGNORE INTO fasi (id, nome, ordine) VALUES (@id, @nome, @ordine)');
   const insertFilmIfMissing = db.prepare(`
     INSERT INTO film
-      (titolo, tipo, anno_uscita, data_uscita, sintesi, regista, stato, nome_file_copertina, fase_id)
-    SELECT @titolo, @tipo, @anno_uscita, @data_uscita, @sintesi, @regista, @stato, @nome_file_copertina, @fase_id
+      (titolo, tipo, anno_uscita, data_uscita, sintesi, regista, stato, nome_file_copertina, fase_id, doodle_svg)
+    SELECT @titolo, @tipo, @anno_uscita, @data_uscita, @sintesi, @regista, @stato, @nome_file_copertina, @fase_id, @doodle_svg
     WHERE NOT EXISTS (SELECT 1 FROM film WHERE titolo = @titolo COLLATE NOCASE)
   `);
   const seedDatabase = db.transaction((data) => {
@@ -66,7 +70,8 @@ function main() {
         regista: film.regista,
         stato: film.stato,
         nome_file_copertina: film.nome_file_copertina,
-        fase_id: film.fase_id
+        fase_id: film.fase_id,
+        doodle_svg: doodleForTitle(film.titolo)
       });
     }
   });
@@ -85,12 +90,16 @@ function main() {
   const covers = db.prepare('SELECT nome_file_copertina FROM film').all().filter((film) =>
     film.nome_file_copertina && fs.existsSync(path.join(COPERTINE_DIR, film.nome_file_copertina))
   ).length;
+  const doodles = db.prepare("SELECT COUNT(doodle_svg) AS disegni FROM film").get();
+  const journal = db.prepare('SELECT COUNT(*) AS pagine, SUM(CASE WHEN visto = 1 THEN 1 ELSE 0 END) AS visti FROM journal').get();
   db.close();
 
   console.log('\nDatabase aggiornato senza rimuovere i dati esistenti.');
   console.log(`  Titoli: ${totals.titoli} (${totals.film} film, ${totals.serie} serie TV)`);
   console.log(`  Ordini assegnati: ${orderCounts.uscita} pubblicazione, ${orderCounts.cronologico} cronologico`);
   console.log(`  Copertine presenti: ${covers}`);
+  console.log(`  Disegni del diario: ${doodles.disegni}`);
+  console.log(`  Pagine del diario: ${journal.pagine || 0} (${journal.visti || 0} visti)`);
 }
 
 main();

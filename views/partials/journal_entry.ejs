@@ -1,0 +1,41 @@
+<article class="journal-entry">
+  <div class="journal-entry-doodle" aria-hidden="true"><%- entry.doodle || doodleVuoto %></div>
+
+  <h2 class="journal-entry-title"><%= entry.titolo %></h2>
+  <p class="journal-entry-meta"><%= entry.fase_nome %> · <%= entry.tipo === 'serie' ? 'Serie TV' : 'Film' %></p>
+
+  <div class="journal-entry-details">
+    <span class="journal-entry-date">
+      <span class="journal-label">Visto il</span>
+      <strong><%= entry.data_formattata %></strong>
+    </span>
+    <span class="journal-entry-rating" aria-label="Voto: <%= entry.voto ? entry.voto + ' su 5' : 'non assegnato' %>">
+      <% if (entry.voto) { %>
+        <% for (let stella = 1; stella <= 5; stella++) { %>
+          <span class="<%= entry.voto >= stella ? 'is-on' : '' %>" aria-hidden="true">★</span>
+        <% } %>
+      <% } else { %>
+        <em>Nessun voto</em>
+      <% } %>
+    </span>
+  </div>
+
+  <span class="journal-status <%= entry.visto ? 'is-seen' : '' %>"><%= entry.visto ? 'Visto' : 'Da vedere' %></span>
+
+  <div class="journal-notes">
+    <% if (entry.note) { %>
+      <p><%= entry.note %></p>
+    <% } else { %>
+      <p class="journal-notes-empty">Nessun appunto: la pagina aspetta ancora i tuoi pensieri.</p>
+    <% } %>
+  </div>
+
+  <div class="journal-entry-actions">
+    <a class="journal-edit" href="/journal?aperto=1&modifica=<%= entry.id %>&pagina=<%= page %>">Modifica</a>
+    <form method="post" action="/journal/elimina" data-confirm-delete>
+      <input type="hidden" name="entry_id" value="<%= entry.id %>">
+      <input type="hidden" name="pagina" value="<%= page %>">
+      <button class="journal-delete" type="submit">Elimina</button>
+    </form>
+  </div>
+</article>

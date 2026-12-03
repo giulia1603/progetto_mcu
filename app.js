@@ -14,6 +14,9 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/copertine', express.static(path.join(__dirname, 'copertine')));
 
+// Corpo dei form
+app.use(express.urlencoded({ extended: false }));
+
 // Rotte
 app.use(filmsRouter);
 

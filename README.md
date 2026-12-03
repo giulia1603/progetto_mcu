@@ -4,7 +4,7 @@
 
 Web application per l'esame di **Basi di Dati**: catalogo dei 61 titoli del Marvel Cinematic Universe
 (40 film e 21 serie TV), suddivisi nelle 6 Fasi ufficiali, con schede di dettaglio, date di uscita,
-registi o creatori e sintesi.
+registi o creatori, sintesi e un diario personale interattivo per segnare le visioni.
 
 ---
 
@@ -46,7 +46,7 @@ Per fermare il server: `Ctrl + C`.
 | Comando | Descrizione |
 |---|---|
 | `npm install` | Installa le dipendenze (Express, EJS, better-sqlite3) |
-| `npm run init-db` | Ricrea `db/mcu.db` e lo popola leggendo `seed_data.json` |
+| `npm run init-db` | Crea o aggiorna `db/mcu.db`, inserisce i titoli mancanti e conserva film e pagine del diario già esistenti |
 | `npm start` | Avvia il sito su `http://localhost:3000` |
 | `npm run dev` | Avvia il sito con riavvio automatico a ogni modifica |
 
@@ -70,19 +70,23 @@ progetto_mcu/
 ├── db/
 │   ├── database.js         # connessione SQLite condivisa
 │   ├── init_db.js          # creazione tabelle, validazione e seed
+│   ├── migrate_journal.js  # migrazione idempotente del diario personale
+│   ├── doodles.js          # schizzi SVG colorati per i titoli
 │   └── mcu.db              # database generato (non modificare a mano)
 ├── routes/
 │   └── films.js            # query SQL e logica delle pagine
 ├── views/
 │   ├── home.ejs            # home: prossime uscite + catalogo completo diviso per fase
 │   ├── film.ejs            # pagina di dettaglio
+│   ├── journal.ejs         # scrivania e taccuino della watchlist
 │   ├── 404.ejs             # pagina di errore
 │   └── partials/
 │       ├── header.ejs
 │       ├── footer.ejs
 │       └── card.ejs        # scheda film riutilizzabile
 ├── public/
-│   └── css/style.css
+│   ├── css/style.css
+│   └── js/journal.js       # apertura 3D, stelle, sfoglio e conferme
 ├── copertine/              # immagini delle copertine (cartella statica /copertine)
 └── titoli/                 # documento fornito con l'elenco di film e serie TV
 ```
@@ -115,11 +119,31 @@ Il database viene creato da `db/init_db.js` leggendo `seed_data.json`.
 | `stato` | TEXT | NOT NULL, CHECK (`uscito`, `prossima_uscita`) |
 | `nome_file_copertina` | TEXT | es. `iron-man.jpg` |
 | `fase_id` | INTEGER | FOREIGN KEY → `fasi(id)` |
+| `doodle_svg` | TEXT | schizzo SVG colorato (stile bullet journal) del titolo |
 
 La home usa una `JOIN` tra `film` e `fasi` per raggruppare i titoli per Fase e ordinare il risultato
 con `fasi.ordine` e `film.data_uscita`.
 
 Stato attuale del catalogo: **61 titoli** (40 film, 21 serie TV; 59 usciti, 2 in arrivo), **6 fasi**.
+
+### Tabella `journal`
+
+Rappresenta le pagine del diario personale. Ogni titolo può comparire una sola volta.
+
+| Colonna | Tipo | Vincoli |
+|---|---|---|
+| `id` | INTEGER | PRIMARY KEY AUTOINCREMENT |
+| `film_id` | INTEGER | UNIQUE, FOREIGN KEY → `film(id)` ON DELETE CASCADE |
+| `visto` | INTEGER | NOT NULL DEFAULT 1, CHECK (`0`, `1`) |
+| `voto` | INTEGER | CHECK (`1`–`5`) |
+| `note` | TEXT | appunti o recensione personale |
+| `data_visione` | TEXT | formato `AAAA-MM-GG` |
+| `doodle_svg` | TEXT | copia dello schizzo del titolo, riallineata dalla migrazione |
+
+La migrazione in `db/migrate_journal.js` è **idempotente**: aggiunge la colonna `film.doodle_svg`
+e la tabella `journal` solo se mancano, riallinea gli schizzi colorati dei film e delle pagine già
+salvate, quindi `npm run init-db` può essere rieseguito senza cancellare film, copertine o pagine
+già scritte.
 
 ---
 
@@ -129,7 +153,38 @@ Stato attuale del catalogo: **61 titoli** (40 film, 21 serie TV; 59 usciti, 2 in
   (**Tutti i titoli**, usciti e in arrivo) raggruppato per Fase.
 - `/prossime-uscite` — Pagina dedicata ai soli titoli ancora in arrivo.
 - `/film/:id` — Dettaglio del titolo: copertina, titolo, tipo, Fase, stato, data di uscita, regia o creazione e sintesi.
+  Include il pulsante **“Aggiungi a La mia watchlist”** che apre il diario con il titolo già selezionato.
+- `/journal` — **MCU Journal**, la terza sezione interattiva: scrivania in legno, taccuino 3D apribile,
+  barra di avanzamento e pagine scritte a mano con voto, data, appunti e doodle SVG.
 - Pagina 404 personalizzata per titoli o URL inesistenti.
+
+### Diario personale
+
+La pagina `/journal` usa un modulo sulla pagina sinistra della **prima coppia** per aggiungere o
+modificare una visione (`INSERT` / `UPDATE` su `journal`), mentre la pagina destra mostra il primo
+film visto. Dalla seconda coppia in poi il modulo non resta fisso: ogni apertura mostra **due film
+affiancati** (coppia 2 = voci 2 e 3, coppia 3 = voci 4 e 5, e così via). Se il numero di voci è
+dispari, l'ultima pagina destra resta un foglio puntinato pronto per i prossimi appunti.
+Le voci sono ordinate per data di visione crescente (`ORDER BY data_visione ASC, id ASC`, le voci
+senza data in fondo). I pulsanti **“← Pagina precedente”** e **“Pagina successiva →”** sfogliano le
+coppie via JavaScript: il server fornisce solo le due facciate successive, la pagina non viene
+ricaricata e la posizione di scroll resta ferma sul taccuino durante l'animazione della mano.
+Il campo data è sempre valorizzato con il formato `AAAA-MM-GG` (oggi per una nuova pagina) e può
+essere modificato per segnare visioni passate. L'avanzamento in alto a destra conta i titoli con
+`visto = 1` sul totale del catalogo e si aggiorna a ogni salvataggio.
+
+Il taccuino mantiene proporzioni rigide: fino a 768px restano sempre visibili le due pagine
+affiancate, che si rimpiccioliscono con il rapporto `980 / 660`; sotto i 768px si passa a una sola
+facciata per volta (rapporto `490 / 660`) con sfoglio orizzontale tra pagina sinistra e destra.
+Anche la copertina chiusa conserva lo stesso rapporto. Le facciate hanno uno scroll interno solo
+quando il contenuto lo richiede e lo scroll della pagina resta sempre libero sopra il diario.
+
+Rotte POST usate dal diario:
+
+| Rotta | Funzione |
+|---|---|
+| `POST /journal/salva` | Inserisce o aggiorna una pagina (upsert su `film_id`) |
+| `POST /journal/elimina` | Elimina una pagina dal diario |
 
 Se nella cartella `copertine` manca l'immagine attesa, la scheda mostra automaticamente un
 placeholder grafico con il titolo: non vengono mai mostrate immagini rotte.
