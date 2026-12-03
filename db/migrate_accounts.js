@@ -10,16 +10,15 @@ function ensureAccountsSchema(db) {
       password_hash TEXT NOT NULL,
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
-
     CREATE TABLE IF NOT EXISTS sessions (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       user_id INTEGER NOT NULL,
       token_hash TEXT NOT NULL UNIQUE,
+      csrf_token TEXT NOT NULL,
       expires_at TEXT NOT NULL,
-      created_at TEXT NOT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
     );
-
     CREATE TABLE IF NOT EXISTS watchlist (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       user_id INTEGER NOT NULL,
@@ -33,14 +32,14 @@ function ensureAccountsSchema(db) {
       FOREIGN KEY (film_id) REFERENCES film(id) ON DELETE CASCADE,
       UNIQUE (user_id, film_id)
     );
-
     CREATE INDEX IF NOT EXISTS idx_watchlist_user ON watchlist(user_id);
     CREATE INDEX IF NOT EXISTS idx_watchlist_film ON watchlist(film_id);
     CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
     CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
   `);
 
-  // Pulizia pigra delle sessioni scadute.
+  const columns = new Set(db.prepare('PRAGMA table_info(sessions)').all().map((column) => column.name));
+  if (!columns.has('csrf_token')) db.exec("ALTER TABLE sessions ADD COLUMN csrf_token TEXT NOT NULL DEFAULT ''");
   db.prepare('DELETE FROM sessions WHERE expires_at < ?').run(new Date().toISOString());
 }
 
@@ -53,12 +52,11 @@ function hashPassword(password) {
 function verifyPassword(password, stored) {
   if (typeof stored !== 'string') return false;
   const parts = stored.split('$');
-  if (parts.length !== 3 || parts[0] !== 'scrypt') return false;
+  if (parts.length !== 3 || parts[0] !== 'scrypt' || !/^[a-f0-9]{32}$/i.test(parts[1]) || !/^[a-f0-9]{128}$/i.test(parts[2])) return false;
   try {
-    const salt = Buffer.from(parts[1], 'hex');
     const expected = Buffer.from(parts[2], 'hex');
-    const actual = crypto.scryptSync(password, salt, 64);
-    return expected.length === actual.length && crypto.timingSafeEqual(expected, actual);
+    const actual = crypto.scryptSync(password, Buffer.from(parts[1], 'hex'), 64);
+    return crypto.timingSafeEqual(expected, actual);
   } catch (_) {
     return false;
   }
