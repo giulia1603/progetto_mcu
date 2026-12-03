@@ -12,6 +12,24 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/copertine', express.static(path.join(__dirname, 'copertine')));
 app.use(express.urlencoded({ extended: false, limit: '16kb' }));
+// Post/Redirect/Get: successful form submissions must not be replayed on refresh.
+app.use((req, res, next) => {
+  const redirect = res.redirect;
+  res.redirect = function postRedirect(status, destination) {
+    if (req.method === 'POST') {
+      if (typeof status === 'number') {
+        if (status === 302) status = 303;
+      } else {
+        destination = status;
+        status = 303;
+      }
+    }
+    return typeof destination === 'undefined'
+      ? redirect.call(this, status)
+      : redirect.call(this, status, destination);
+  };
+  next();
+});
 app.use(sessionMiddleware);
 app.use(accountsRouter);
 // Le route personali precedono il catalogo e vincolano tutte le query all'utente autenticato.

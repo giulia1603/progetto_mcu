@@ -97,7 +97,7 @@ test('watchlist e consigli privati, isolati tra account e non accessibili dopo l
 
   response = await fetch(`${baseUrl}/consigliati`, { headers: { Cookie: cookieHeader(first.cookies) } });
   assert.equal(response.status, 200); html = await response.text();
-  assert.match(html, /Potrebbe piacerti|Completa il tuo percorso/);
+  assert.match(html, /Affinità/);
   assert.doesNotMatch(html, new RegExp(`<h2[^>]*>${film.titolo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h2>`));
   assert.doesNotMatch(html, /nota privata test/);
 
@@ -108,9 +108,16 @@ test('watchlist e consigli privati, isolati tra account e non accessibili dopo l
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM personal_watchlist WHERE user_id = ?').get(secondUserId).n, 0);
 
   response = await submit('/logout', { csrf_token: first.cookies.mcu_csrf }, first.cookies);
-  const loggedOutCookies = parseCookies(response, first.cookies);
-  response = await fetch(`${baseUrl}/journal`, { headers: { Cookie: cookieHeader(loggedOutCookies) }, redirect: 'manual' });
-  assert.equal(response.status, 302); assert.equal(response.headers.get('location'), '/login');
+  assert.equal(response.status, 303);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sessions WHERE user_id = ?').get(firstUserId).n, 0, 'logout invalida la sessione lato server');
+  const clearedCookies = parseCookies(response, first.cookies);
+  for (const pathname of ['/journal', '/consigliati']) {
+    response = await fetch(`${baseUrl}${pathname}`, { headers: { Cookie: cookieHeader(clearedCookies) }, redirect: 'manual' });
+    assert.equal(response.status, 302); assert.equal(response.headers.get('location'), '/login');
+    // Anche il token precedente resta revocato se il browser non applica subito Set-Cookie.
+    response = await fetch(`${baseUrl}${pathname}`, { headers: { Cookie: cookieHeader(first.cookies) }, redirect: 'manual' });
+    assert.equal(response.status, 302); assert.equal(response.headers.get('location'), '/login');
+  }
 });
 
 test('le richieste POST senza token CSRF vengono rifiutate', async () => {
