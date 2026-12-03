@@ -1,0 +1,40 @@
+<%- include('partials/header', { pagina: 'Consigliati per te' }) %>
+<section class="section"><div class="container recommendations-page">
+  <p class="eyebrow">Il tuo prossimo rewatch</p>
+  <h1 class="page-title">Consigliati per te</h1>
+  <p class="page-desc">Suggerimenti calcolati dai temi, dai personaggi e dal tono dei titoli che hai segnato come visti.</p>
+  <% if (aggiunto) { %><p class="recommendation-notice" role="status">Titolo aggiunto alla tua watchlist.</p><% } %>
+  <% if (!hasSeenTitles) { %>
+    <p class="empty-state recommendations-empty">Segna almeno un titolo come visto nel tuo My MCU Journal per ricevere suggerimenti personalizzati.</p>
+  <% } else if (recommendations.length === 0) { %>
+    <p class="empty-state recommendations-empty">Non abbiamo trovato altri titoli usciti con caratteristiche in comune. Aggiungi nuove visioni per aggiornare il tuo profilo.</p>
+  <% } else { %>
+    <div class="recommendation-grid">
+      <% recommendations.forEach((film) => { %>
+        <article class="recommendation-card">
+          <%- include('partials/card', { film, pagina: 'Consigliati per te' }) %>
+          <div class="recommendation-details">
+            <div class="recommendation-score">
+              <div class="recommendation-affinity" aria-label="Affinità <%= film.affinity %> per cento"><span>Affinità</span><strong><%= film.affinity %>%</strong></div>
+              <div class="recommendation-progress" role="progressbar" aria-label="Affinità con i tuoi gusti" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<%= film.affinity %>"><span style="width:<%= film.affinity %>%"></span></div>
+            </div>
+            <p class="recommendation-reason">
+              <% if (film.sharedFeatures && film.sharedFeatures.length) { %>
+                Se ti sono piaciuti i titoli che hai visto per <%= film.sharedFeatures.join(', ') %>, questo potrebbe fare al caso tuo.
+              <% } else { %>
+                Un nuovo titolo del MCU scelto in base alle affinità con le tue visioni.
+              <% } %>
+            </p>
+            <form class="recommendation-add" method="post" action="/journal/salva">
+              <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+              <input type="hidden" name="source" value="recommendation">
+              <input type="hidden" name="film_id" value="<%= film.id %>">
+              <button type="submit">Aggiungi alla watchlist <span aria-hidden="true">＋</span></button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</div></section>
+<%- include('partials/footer') %>
