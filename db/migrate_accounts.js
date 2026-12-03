@@ -1,6 +1,6 @@
 const crypto = require('crypto');
 
-/** Migrazione idempotente: crea solo le tabelle necessarie agli account. */
+/** Migrazione idempotente per account e dati personali collegati agli account. */
 function ensureAccountsSchema(db) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
@@ -21,6 +21,25 @@ function ensureAccountsSchema(db) {
     );
     CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
     CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
+
+    -- I vecchi record della tabella journal non avevano un proprietario e non
+    -- vengono attribuiti arbitrariamente a un account né mostrati agli utenti.
+    CREATE TABLE IF NOT EXISTS personal_watchlist (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      film_id INTEGER NOT NULL,
+      visto INTEGER NOT NULL DEFAULT 0 CHECK (visto IN (0, 1)),
+      voto INTEGER CHECK (voto IS NULL OR voto BETWEEN 1 AND 5),
+      note TEXT,
+      data_visione TEXT,
+      doodle_svg TEXT,
+      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+      FOREIGN KEY (film_id) REFERENCES film(id) ON DELETE CASCADE,
+      UNIQUE (user_id, film_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_personal_watchlist_user ON personal_watchlist(user_id);
+    CREATE INDEX IF NOT EXISTS idx_personal_watchlist_film ON personal_watchlist(film_id);
   `);
 
   const columns = new Set(db.prepare('PRAGMA table_info(sessions)').all().map((column) => column.name));

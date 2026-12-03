@@ -1,0 +1,21 @@
+<%- include('partials/header', { pagina: 'Consigliati per te' }) %>
+<section class="section"><div class="container">
+  <p class="eyebrow">Il tuo prossimo rewatch</p>
+  <h1 class="page-title">Consigliati per te</h1>
+  <p class="page-desc">Suggerimenti basati sui titoli che hai segnato come visti: temi, personaggi, tono e umorismo.</p>
+  <% if (!hasSeenTitles) { %>
+    <p class="empty-state" style="margin-top:28px">Segna almeno un titolo come visto nel tuo My MCU Journal per ricevere consigli personalizzati.</p>
+  <% } else if (recommendations.length === 0) { %>
+    <p class="empty-state" style="margin-top:28px">Non ci sono altri titoli disponibili da suggerire.</p>
+  <% } else { %>
+    <div class="film-grid" style="margin-top:28px">
+      <% recommendations.forEach((film) => { %>
+        <article class="recommendation-card">
+          <%- include('partials/card', { film, pagina: 'Consigliati per te' }) %>
+          <p class="recommendation-reason"><%= film.motivo %></p>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</div></section>
+<%- include('partials/footer') %>

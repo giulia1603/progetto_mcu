@@ -11,28 +11,19 @@
 </head>
 <body class="<%= typeof bodyClass !== 'undefined' && bodyClass ? bodyClass : '' %>">
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="/" aria-label="MCU Hub — torna alla home">
-        <span class="brand-mark" aria-hidden="true">MCU</span>
-        <span class="brand-text"><span class="brand-title">MCU Hub</span><span class="brand-sub">Tutto sul Marvel Cinematic Universe</span></span>
-      </a>
-      <nav class="site-nav" aria-label="Navigazione principale">
-        <a href="/" class="<%= pagina === 'Tutti i titoli' ? 'is-active' : '' %>">Tutti i titoli</a>
-        <a href="/prossime-uscite" class="<%= pagina === 'Prossime uscite' ? 'is-active' : '' %>">Prossime uscite</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="/" aria-label="MCU Hub — torna alla home"><span class="brand-mark" aria-hidden="true">MCU</span><span class="brand-text"><span class="brand-title">MCU Hub</span><span class="brand-sub">Tutto sul Marvel Cinematic Universe</span></span></a>
+    <nav class="site-nav" aria-label="Navigazione principale">
+      <a href="/" class="<%= pagina === 'Tutti i titoli' ? 'is-active' : '' %>">Tutti i titoli</a>
+      <a href="/prossime-uscite" class="<%= pagina === 'Prossime uscite' ? 'is-active' : '' %>">Prossime uscite</a>
+      <% if (currentUser) { %>
         <a href="/journal" class="<%= pagina === 'La mia watchlist' ? 'is-active' : '' %>">La mia watchlist</a>
-        <% if (currentUser) { %>
-          <span class="account-nav-user">Ciao, <%= currentUser.username %></span>
-          <form class="account-nav-form" action="/logout" method="post">
-            <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
-            <button type="submit">Esci</button>
-          </form>
-        <% } else { %>
-          <a href="/login">Accedi</a>
-          <a href="/register">Registrati</a>
-        <% } %>
-      </nav>
-    </div>
-  </header>
-
+        <a href="/consigliati" class="<%= pagina === 'Consigliati per te' ? 'is-active' : '' %>">Consigliati per te</a>
+        <span class="account-nav-user">Ciao, <%= currentUser.username %></span>
+        <form class="account-nav-form" action="/logout" method="post"><input type="hidden" name="csrf_token" value="<%= csrfToken %>"><button type="submit">Esci</button></form>
+      <% } else { %>
+        <a href="/login">Accedi</a><a href="/register">Registrati</a>
+      <% } %>
+    </nav>
+  </div></header>
   <main id="contenuto">
