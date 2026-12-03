@@ -1,3 +1,176 @@
+/* Componenti account: palette e tipografia ereditate dal tema MCU Hub. */
+.account-section {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(78vh, 880px);
+  padding: clamp(36px, 7vw, 76px) 20px;
+  overflow: hidden;
+}
+.account-section::before {
+  position: absolute;
+  inset: 5% 10%;
+  content: "";
+  background: radial-gradient(ellipse at center, rgba(230, 36, 41, .15), transparent 68%);
+  pointer-events: none;
+}
+.account-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 470px);
+  padding: clamp(26px, 6vw, 46px);
+  border: 1px solid rgba(255, 145, 150, .2);
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(29, 21, 28, .98), rgba(15, 10, 14, .98));
+  box-shadow: 0 28px 75px rgba(0, 0, 0, .56), 0 0 42px rgba(230, 36, 41, .08), inset 0 1px 0 rgba(255, 255, 255, .045);
+}
+.account-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: fit-content;
+  margin: 0 auto 30px;
+  color: var(--text);
+  text-decoration: none;
+}
+.account-logo-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(140deg, #ff3b41, var(--accent) 48%, var(--accent-dark));
+  box-shadow: 0 8px 22px rgba(230, 36, 41, .36), inset 0 1px 0 rgba(255, 255, 255, .22);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: -.03em;
+}
+.account-logo-name { font-size: 1.06rem; font-weight: 750; letter-spacing: .12em; }
+.account-logo-name strong { color: #ff9a9d; }
+.account-card > .eyebrow { text-align: center; }
+.account-card h1 {
+  margin-top: 8px;
+  font-size: clamp(2rem, 6vw, 2.7rem);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  text-align: center;
+}
+.account-intro {
+  max-width: 360px;
+  margin: 12px auto 0;
+  color: var(--muted);
+  font-size: .94rem;
+  text-align: center;
+}
+.account-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 100, 105, .42);
+  border-radius: 10px;
+  background: rgba(230, 36, 41, .13);
+  color: #ffd0d1;
+  font-size: .88rem;
+  line-height: 1.45;
+}
+.account-error > span {
+  display: grid;
+  flex: 0 0 20px;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 800;
+}
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 28px;
+}
+.account-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.account-field label { color: var(--text-soft); font-size: .84rem; font-weight: 700; letter-spacing: .015em; }
+.account-field input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 145, 150, .2);
+  border-radius: 9px;
+  background: rgba(8, 6, 9, .8);
+  color: var(--text);
+  font: inherit;
+  font-size: .93rem;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.account-field input::placeholder { color: #777078; }
+.account-field input:hover { border-color: rgba(255, 145, 150, .38); }
+.account-field input:focus { border-color: var(--accent); outline: none; background: rgba(8, 6, 9, .96); box-shadow: 0 0 0 3px rgba(230, 36, 41, .16); }
+.account-field small { color: var(--muted); font-size: .76rem; line-height: 1.45; }
+.account-password-wrap { position: relative; }
+.account-password-wrap input { padding-right: 82px; }
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  min-height: 34px;
+  padding: 5px 9px;
+  transform: translateY(-50%);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #ffb3b5;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.password-toggle:hover { border-color: var(--border-strong); background: rgba(255,255,255,.05); color: #fff; }
+.account-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 49px;
+  margin-top: 2px;
+  padding: 11px 18px;
+  border: 1px solid rgba(255, 150, 153, .22);
+  border-radius: 9px;
+  background: linear-gradient(110deg, #f13238, #c8181e 58%, #9f1117);
+  box-shadow: 0 9px 22px rgba(180, 20, 25, .25), inset 0 1px 0 rgba(255,255,255,.14);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: filter .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.account-submit:hover { filter: brightness(1.12); transform: translateY(-1px); box-shadow: 0 12px 26px rgba(180,20,25,.32), inset 0 1px 0 rgba(255,255,255,.16); }
+.account-submit:active { transform: translateY(0); }
+.account-submit span:last-child { font-size: 1.15rem; }
+.account-switch { margin-top: 24px; color: var(--muted); font-size: .88rem; text-align: center; }
+.account-switch a { margin-left: 3px; color: #ffb3b5; font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.account-switch a:hover { color: #fff; }
+.page-account .site-nav { flex-wrap: wrap; justify-content: flex-end; }
+.page-account .site-footer { margin-top: 0; }
+@media (max-width: 600px) {
+  .account-section { min-height: auto; padding: 36px 16px 48px; }
+  .account-card { padding: 26px 22px; border-radius: 16px; }
+  .account-logo { margin-bottom: 24px; }
+  .account-form { gap: 16px; margin-top: 24px; }
+  .account-field input { min-height: 46px; }
+}
+@media (max-width: 380px) {
+  .account-section { padding-inline: 12px; }
+  .account-card { padding: 23px 18px; }
+}
 /* Solo il componente della sezione consigliati, senza alterare il diario esistente. */
 .recommendation-card { min-width: 0; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.025); }
 .recommendation-reason { margin: 12px 2px 2px; color: var(--text-soft); font-size: .84rem; line-height: 1.5; }

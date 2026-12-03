@@ -6,6 +6,7 @@
   <title><%= pagina %> · MCU Hub</title>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/accounts.css">
+  <script src="/js/account-forms.js" defer></script>
 </head>
 <body class="page-account">
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -22,21 +23,32 @@
     </div>
   </header>
   <main id="contenuto">
-    <section class="account-section">
+    <section class="account-section" aria-labelledby="account-title">
       <div class="account-card">
+        <a class="account-logo" href="/" aria-label="MCU Hub, torna alla home">
+          <span class="account-logo-mark" aria-hidden="true">MCU</span>
+          <span class="account-logo-name">MCU <strong>HUB</strong></span>
+        </a>
         <p class="eyebrow">Bentornato su MCU Hub</p>
-        <h1>Accedi</h1>
-        <p class="account-intro">Entra con le credenziali del tuo account.</p>
-        <% if (errore) { %><p class="account-error" role="alert"><%= errore %></p><% } %>
+        <h1 id="account-title">Accedi</h1>
+        <p class="account-intro">Entra con le credenziali del tuo account e riprendi il tuo viaggio nell’universo Marvel.</p>
+        <% if (errore) { %><p class="account-error" role="alert"><span aria-hidden="true">!</span><%= errore %></p><% } %>
         <form class="account-form" action="/login" method="post">
           <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" maxlength="254" autocomplete="email" value="<%= email %>" required>
-          <label for="password">Password</label>
-          <input id="password" name="password" type="password" autocomplete="current-password" required>
-          <button class="account-submit" type="submit">Accedi</button>
+          <div class="account-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" maxlength="254" autocomplete="email" value="<%= email %>" placeholder="nome@esempio.it" required>
+          </div>
+          <div class="account-field">
+            <label for="password">Password</label>
+            <div class="account-password-wrap">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="La tua password" required>
+              <button class="password-toggle" type="button" data-password-toggle aria-controls="password" aria-pressed="false">Mostra</button>
+            </div>
+          </div>
+          <button class="account-submit" type="submit"><span>Accedi</span><span aria-hidden="true">→</span></button>
         </form>
-        <p class="account-switch">Non hai ancora un account? <a href="/register">Registrati</a></p>
+        <p class="account-switch">Non hai ancora un account? <a href="/register">Registrati <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
   </main>

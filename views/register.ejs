@@ -6,6 +6,7 @@
   <title><%= pagina %> · MCU Hub</title>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/accounts.css">
+  <script src="/js/account-forms.js" defer></script>
 </head>
 <body class="page-account">
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -22,25 +23,38 @@
     </div>
   </header>
   <main id="contenuto">
-    <section class="account-section">
+    <section class="account-section" aria-labelledby="account-title">
       <div class="account-card">
+        <a class="account-logo" href="/" aria-label="MCU Hub, torna alla home">
+          <span class="account-logo-mark" aria-hidden="true">MCU</span>
+          <span class="account-logo-name">MCU <strong>HUB</strong></span>
+        </a>
         <p class="eyebrow">Entra nell’universo MCU</p>
-        <h1>Crea il tuo account</h1>
-        <p class="account-intro">Registrati per accedere alle funzionalità personali di MCU Hub.</p>
-        <% if (errore) { %><p class="account-error" role="alert"><%= errore %></p><% } %>
+        <h1 id="account-title">Crea il tuo account</h1>
+        <p class="account-intro">Un solo account per tenere traccia delle tue visioni e scoprire nuovi titoli Marvel.</p>
+        <% if (errore) { %><p class="account-error" role="alert"><span aria-hidden="true">!</span><%= errore %></p><% } %>
         <form class="account-form" action="/register" method="post">
           <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
-          <label for="username">Username</label>
-          <input id="username" name="username" type="text" minlength="3" maxlength="30" pattern="[A-Za-z0-9_-]{3,30}" autocomplete="username" value="<%= username %>" required>
-          <small>3–30 caratteri: lettere, numeri, trattino o underscore.</small>
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" maxlength="254" autocomplete="email" value="<%= email %>" required>
-          <label for="password">Password</label>
-          <input id="password" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
-          <small>Usa almeno 10 caratteri. La password non viene salvata in chiaro.</small>
-          <button class="account-submit" type="submit">Crea account</button>
+          <div class="account-field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" minlength="3" maxlength="30" pattern="[A-Za-z0-9_-]{3,30}" autocomplete="username" value="<%= username %>" placeholder="Il tuo nome utente" required>
+            <small>3–30 caratteri: lettere, numeri, trattino o underscore.</small>
+          </div>
+          <div class="account-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" maxlength="254" autocomplete="email" value="<%= email %>" placeholder="nome@esempio.it" required>
+          </div>
+          <div class="account-field">
+            <label for="password">Password</label>
+            <div class="account-password-wrap">
+              <input id="password" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" placeholder="Scegli una password" required>
+              <button class="password-toggle" type="button" data-password-toggle aria-controls="password" aria-pressed="false">Mostra</button>
+            </div>
+            <small>Almeno 10 caratteri. La password viene archiviata in forma protetta.</small>
+          </div>
+          <button class="account-submit" type="submit"><span>Crea account</span><span aria-hidden="true">→</span></button>
         </form>
-        <p class="account-switch">Hai già un account? <a href="/login">Accedi</a></p>
+        <p class="account-switch">Hai già un account? <a href="/login">Accedi <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
   </main>
