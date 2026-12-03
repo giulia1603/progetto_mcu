@@ -14,8 +14,17 @@
         <article class="recommendation-card">
           <%- include('partials/card', { film, pagina: 'Consigliati per te' }) %>
           <div class="recommendation-details">
-            <div class="recommendation-affinity" aria-label="Affinità <%= film.affinity %> per cento"><span>Affinità</span><strong><%= film.affinity %>%</strong></div>
-            <p class="recommendation-reason"><%= film.motivo %></p>
+            <div class="recommendation-score">
+              <div class="recommendation-affinity" aria-label="Affinità <%= film.affinity %> per cento"><span>Affinità</span><strong><%= film.affinity %>%</strong></div>
+              <div class="recommendation-progress" role="progressbar" aria-label="Affinità con i tuoi gusti" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<%= film.affinity %>"><span style="width:<%= film.affinity %>%"></span></div>
+            </div>
+            <p class="recommendation-reason">
+              <% if (film.sharedFeatures && film.sharedFeatures.length) { %>
+                Se ti sono piaciuti i titoli che hai visto per <%= film.sharedFeatures.join(', ') %>, questo potrebbe fare al caso tuo.
+              <% } else { %>
+                Un nuovo titolo del MCU scelto in base alle affinità con le tue visioni.
+              <% } %>
+            </p>
             <form class="recommendation-add" method="post" action="/journal/salva">
               <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
               <input type="hidden" name="source" value="recommendation">
