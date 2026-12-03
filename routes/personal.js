@@ -1,4 +1,6 @@
 const express = require('express');
+const fs = require('fs');
+const path = require('path');
 const db = require('../db/database');
 const { DOODLES, doodleForTitle } = require('../db/doodles');
 const { validCsrf } = require('../middleware/account_session');
@@ -15,17 +17,21 @@ const SELECT_ENTRIES = `
 `;
 const getEntries = db.prepare(`${SELECT_ENTRIES} WHERE w.user_id = ? ORDER BY (w.data_visione IS NULL OR w.data_visione = '') ASC, w.data_visione ASC, w.id ASC`);
 const getEntry = db.prepare(`${SELECT_ENTRIES} WHERE w.user_id = ? AND w.id = ?`);
-const getByFilm = db.prepare(`${SELECT_ENTRIES} WHERE w.user_id = ? AND w.film_id = ?`);
 const getFilm = db.prepare('SELECT id, titolo, tipo, stato, doodle_svg FROM film WHERE id = ?');
 const getFilmOptions = db.prepare(`SELECT f.id, f.titolo, f.tipo, f.stato, p.nome AS fase_nome FROM film f JOIN fasi p ON p.id = f.fase_id ORDER BY p.ordine, (f.ordine_uscita IS NULL), f.ordine_uscita, f.titolo`);
-const saveEntry = db.prepare(`INSERT INTO personal_watchlist (user_id, film_id, visto, voto, note, data_visione, doodle_svg, updated_at) VALUES (@user_id, @film_id, @visto, @voto, @note, @data_visione, @doodle_svg, CURRENT_TIMESTAMP) ON CONFLICT(user_id, film_id) DO UPDATE SET visto = excluded.visto, voto = excluded.voto, note = excluded.note, data_visione = excluded.data_visione, doodle_svg = excluded.doodle_svg, updated_at = CURRENT_TIMESTAMP`);
+const insertEntry = db.prepare(`INSERT INTO personal_watchlist (user_id, film_id, visto, voto, note, data_visione, doodle_svg, updated_at) VALUES (@user_id, @film_id, @visto, @voto, @note, @data_visione, @doodle_svg, CURRENT_TIMESTAMP)`);
 const updateEntry = db.prepare(`UPDATE personal_watchlist SET film_id = @film_id, visto = @visto, voto = @voto, note = @note, data_visione = @data_visione, doodle_svg = @doodle_svg, updated_at = CURRENT_TIMESTAMP WHERE user_id = @user_id AND id = @id`);
+const updateEntryForFilm = db.prepare(`UPDATE personal_watchlist SET visto = @visto, voto = @voto, note = @note, data_visione = @data_visione, doodle_svg = @doodle_svg, updated_at = CURRENT_TIMESTAMP WHERE user_id = @user_id AND film_id = @film_id`);
+const findEntryForFilm = db.prepare('SELECT id FROM personal_watchlist WHERE user_id = ? AND film_id = ? ORDER BY id LIMIT 1');
 const deleteEntry = db.prepare('DELETE FROM personal_watchlist WHERE user_id = ? AND id = ?');
-const getProgress = db.prepare('SELECT COUNT(*) AS totale, SUM(CASE WHEN visto = 1 THEN 1 ELSE 0 END) AS visti FROM film');
+const getProgress = db.prepare(`SELECT (SELECT COUNT(*) FROM film) AS totale, (SELECT COUNT(*) FROM personal_watchlist WHERE user_id = ? AND visto = 1) AS visti`);
 const getSeen = db.prepare(`${SELECT_ENTRIES} WHERE w.user_id = ? AND w.visto = 1`);
-const getCandidateFilms = db.prepare(`${SELECT_ENTRIES.replace(/w\.id, w\.film_id, w\.visto, w\.voto, w\.note, w\.data_visione,\s*COALESCE\(NULLIF\(w\.doodle_svg, ''\), f\.doodle_svg\) AS doodle,\s*/, '')} WHERE w.user_id = ? AND w.visto = 0`);
 const getAllFilms = db.prepare(`SELECT f.id, f.titolo, f.tipo, f.stato, f.anno_uscita, f.data_uscita, f.sintesi, f.regista, f.nome_file_copertina, f.fase_id, f.ordine_uscita, f.ordine_cronologico, p.nome AS fase_nome, p.ordine AS fase_ordine FROM film f JOIN fasi p ON p.id = f.fase_id`);
-const upsertPersonalEntry = db.prepare(`INSERT INTO personal_watchlist (user_id, film_id, visto, voto, note, data_visione, doodle_svg, updated_at) VALUES (@user_id, @film_id, @visto, @voto, @note, @data_visione, @doodle_svg, CURRENT_TIMESTAMP) ON CONFLICT(user_id, film_id) DO UPDATE SET visto = excluded.visto, voto = excluded.voto, note = excluded.note, data_visione = excluded.data_visione, doodle_svg = excluded.doodle_svg, updated_at = CURRENT_TIMESTAMP`);
+const saveNewEntry = db.transaction((data) => {
+  const existing = findEntryForFilm.get(data.user_id, data.film_id);
+  if (existing) updateEntryForFilm.run(data);
+  else insertEntry.run(data);
+});
 const MESSAGGI = { salvato: 'Pagina salvata nel diario.', eliminato: 'Pagina eliminata dal diario.' };
 const ERRORI = { titolo: 'Seleziona un titolo valido dal catalogo.', voto: 'Il voto deve essere compreso tra 1 e 5.', generico: 'Non è stato possibile completare l’operazione. Riprova.' };
 const THEMES = {
@@ -79,7 +85,7 @@ function renderJournal(req, res) {
   const rightIndex = showForm ? 0 : page * 2 - 2;
   const entryLeft = leftIndex >= 0 ? entries[leftIndex] || null : null;
   const entryRight = editing ? { ...editing, data_formattata: formattaData(editing.data_visione) } : entries[rightIndex] || null;
-  const { totale, visti } = getProgress.get();
+  const { totale, visti } = getProgress.get(userId);
   const aperto = req.query.aperto === '1' || req.query.film !== undefined || Boolean(editing) || req.query.stato !== undefined || req.query.errore !== undefined;
   res.render('journal', {
     pagina: 'La mia watchlist', bodyClass: 'page-journal', entries, entryLeft, entryRight,
@@ -125,10 +131,9 @@ router.post('/journal/salva', richiediLogin, (req, res) => {
       if (!getEntry.get(userId, entryId)) return res.redirect(`${back}&errore=generico`);
       updateEntry.run(data);
     } else {
-      upsertPersonalEntry.run(data);
+      saveNewEntry(data);
     }
   } catch (error) {
-    if (error && error.code === 'SQLITE_CONSTRAINT_UNIQUE') return res.redirect(`${back}&errore=generico`);
     console.error(error);
     return res.redirect(`${back}&errore=generico`);
   }
@@ -158,17 +163,15 @@ function buildRecommendations(userId) {
     .filter((film) => film.stato === 'uscito' && !seenIds.has(film.id))
     .map((film) => {
       const shared = features(film).filter((feature) => seenFeatures.has(feature));
-      return { ...film, copertina: false, motivo: shared.length ? recommendationReason(shared) : 'Completa il tuo percorso MCU con un titolo che non hai ancora segnato come visto.', score: shared.length };
+      return { ...film, copertina: Boolean(film.nome_file_copertina && fs.existsSync(path.join(__dirname, '..', 'copertine', film.nome_file_copertina))), motivo: shared.length ? recommendationReason(shared) : 'Completa il tuo percorso MCU con un titolo che non hai ancora segnato come visto.', score: shared.length };
     })
     .sort((a, b) => b.score - a.score || a.titolo.localeCompare(b.titolo, 'it'))
     .slice(0, 12);
 }
 router.get('/consigliati', richiediLogin, (req, res) => {
-  const recommendations = buildRecommendations(req.currentUser.id).map((film) => ({
-    ...film,
-    copertina: Boolean(film.nome_file_copertina && require('fs').existsSync(require('path').join(__dirname, '..', 'copertine', film.nome_file_copertina)))
-  }));
-  res.render('recommendations', { pagina: 'Consigliati per te', recommendations, hasSeenTitles: getSeen.all(req.currentUser.id).length > 0 });
+  const seenEntries = getSeen.all(req.currentUser.id);
+  const recommendations = buildRecommendations(req.currentUser.id);
+  res.render('recommendations', { pagina: 'Consigliati per te', recommendations, hasSeenTitles: seenEntries.length > 0 });
 });
 
 module.exports = router;

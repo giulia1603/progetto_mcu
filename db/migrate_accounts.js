@@ -22,8 +22,8 @@ function ensureAccountsSchema(db) {
     CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
     CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
 
-    -- I vecchi record della tabella journal non avevano un proprietario e non
-    -- vengono attribuiti arbitrariamente a un account né mostrati agli utenti.
+    -- I record journal precedenti non avevano un proprietario: vengono conservati
+    -- nella tabella legacy, senza attribuirli o renderli visibili agli account.
     CREATE TABLE IF NOT EXISTS personal_watchlist (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       user_id INTEGER NOT NULL,
@@ -38,12 +38,32 @@ function ensureAccountsSchema(db) {
       FOREIGN KEY (film_id) REFERENCES film(id) ON DELETE CASCADE,
       UNIQUE (user_id, film_id)
     );
+  `);
+
+  // Completa in-place eventuali versioni iniziali della tabella personale.
+  // Le colonne aggiunte hanno valori compatibili con le righe già presenti.
+  const watchlistColumns = new Set(db.prepare('PRAGMA table_info(personal_watchlist)').all().map((column) => column.name));
+  const missingWatchlistColumns = [
+    ['user_id', 'INTEGER REFERENCES users(id) ON DELETE CASCADE'],
+    ['film_id', 'INTEGER REFERENCES film(id) ON DELETE CASCADE'],
+    ['visto', 'INTEGER NOT NULL DEFAULT 0 CHECK (visto IN (0, 1))'],
+    ['voto', 'INTEGER'],
+    ['note', 'TEXT'],
+    ['data_visione', 'TEXT'],
+    ['doodle_svg', 'TEXT'],
+    ['updated_at', 'TEXT']
+  ];
+  for (const [name, definition] of missingWatchlistColumns) {
+    if (!watchlistColumns.has(name)) db.exec(`ALTER TABLE personal_watchlist ADD COLUMN ${name} ${definition}`);
+  }
+  db.exec("UPDATE personal_watchlist SET updated_at = CURRENT_TIMESTAMP WHERE updated_at IS NULL OR updated_at = ''");
+  db.exec(`
     CREATE INDEX IF NOT EXISTS idx_personal_watchlist_user ON personal_watchlist(user_id);
     CREATE INDEX IF NOT EXISTS idx_personal_watchlist_film ON personal_watchlist(film_id);
   `);
 
-  const columns = new Set(db.prepare('PRAGMA table_info(sessions)').all().map((column) => column.name));
-  if (!columns.has('csrf_token')) {
+  const sessionColumns = new Set(db.prepare('PRAGMA table_info(sessions)').all().map((column) => column.name));
+  if (!sessionColumns.has('csrf_token')) {
     db.exec("ALTER TABLE sessions ADD COLUMN csrf_token TEXT NOT NULL DEFAULT ''");
   }
   db.prepare('DELETE FROM sessions WHERE expires_at < ?').run(new Date().toISOString());

@@ -10,18 +10,10 @@
     "init-db": "node db/init_db.js",
     "test": "node --test"
   },
-  "keywords": [
-    "marvel",
-    "mcu",
-    "express",
-    "sqlite",
-    "ejs"
-  ],
+  "keywords": ["marvel", "mcu", "express", "sqlite", "ejs"],
   "author": "",
   "license": "ISC",
-  "engines": {
-    "node": ">=22"
-  },
+  "engines": { "node": ">=22" },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
     "ejs": "^7.0.2",
