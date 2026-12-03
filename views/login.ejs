@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= pagina %> · MCU Hub</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/accounts.css">
+</head>
+<body class="page-account">
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="MCU Hub — torna alla home">
+        <span class="brand-mark" aria-hidden="true">MCU</span>
+        <span class="brand-text"><span class="brand-title">MCU Hub</span><span class="brand-sub">Tutto sul Marvel Cinematic Universe</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Navigazione principale">
+        <a href="/">Tutti i titoli</a>
+        <a href="/register">Crea account</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenuto">
+    <section class="account-section">
+      <div class="account-card">
+        <p class="eyebrow">Bentornato su MCU Hub</p>
+        <h1>Accedi</h1>
+        <p class="account-intro">Entra con le credenziali del tuo account.</p>
+        <% if (errore) { %><p class="account-error" role="alert"><%= errore %></p><% } %>
+        <form class="account-form" action="/login" method="post">
+          <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" maxlength="254" autocomplete="email" value="<%= email %>" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button class="account-submit" type="submit">Accedi</button>
+        </form>
+        <p class="account-switch">Non hai ancora un account? <a href="/register">Registrati</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><p class="footer-title">MCU Hub</p><p class="footer-sub">Tutto sul Marvel Cinematic Universe</p></div><p class="footer-note">Progetto didattico per l'esame di Basi di Dati. Sito non ufficiale: tutti i personaggi e le opere citate appartengono alla Marvel.</p></div></footer>
+</body>
+</html>

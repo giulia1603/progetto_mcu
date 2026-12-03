@@ -2,6 +2,8 @@ const express = require('express');
 const path = require('path');
 
 const filmsRouter = require('./routes/films');
+const accountsRouter = require('./routes/accounts');
+const { sessionMiddleware } = require('./middleware/account_session');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -14,10 +16,12 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/copertine', express.static(path.join(__dirname, 'copertine')));
 
-// Corpo dei form
-app.use(express.urlencoded({ extended: false }));
+// Corpo dei form e sessione account
+app.use(express.urlencoded({ extended: false, limit: '16kb' }));
+app.use(sessionMiddleware);
 
 // Rotte
+app.use(accountsRouter);
 app.use(filmsRouter);
 
 // 404
@@ -37,6 +41,10 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`\nMCU Hub è online su http://localhost:${PORT}\n`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`\nMCU Hub è online su http://localhost:${PORT}\n`);
+  });
+}
+
+module.exports = app;

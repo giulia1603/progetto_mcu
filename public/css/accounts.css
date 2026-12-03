@@ -1,0 +1,26 @@
+/* Stili circoscritti alle pagine e ai controlli account. */
+.site-nav { flex-wrap: wrap; justify-content: flex-end; }
+.account-nav-user { color: #ffd0d1; font-size: .82rem; font-weight: 700; white-space: nowrap; }
+.account-nav-form { display: inline-flex; margin: 0; }
+.account-nav-form button { padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: 999px; background: transparent; color: var(--text-soft); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.account-nav-form button:hover { color: #fff; background: rgba(255,255,255,.07); }
+.account-section { display: grid; place-items: center; min-height: min(72vh, 760px); padding: 56px 24px; }
+.account-card { width: min(100%, 480px); padding: clamp(24px, 5vw, 42px); border: 1px solid var(--border-strong); border-radius: 18px; background: linear-gradient(155deg, rgba(255,255,255,.055), rgba(255,255,255,.015)); box-shadow: var(--shadow); }
+.account-card h1 { margin-top: 8px; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.05; letter-spacing: -.035em; }
+.account-intro { margin-top: 12px; color: var(--muted); }
+.account-error { margin-top: 20px; padding: 12px 14px; border: 1px solid rgba(230,36,41,.55); border-radius: 10px; background: var(--accent-soft); color: #ffd0d1; }
+.account-form { display: flex; flex-direction: column; gap: 9px; margin-top: 24px; }
+.account-form label { margin-top: 7px; color: var(--text-soft); font-size: .86rem; font-weight: 700; }
+.account-form input { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 9px; background: rgba(10,6,9,.72); color: var(--text); font: inherit; }
+.account-form input:focus { border-color: var(--accent); outline: 2px solid rgba(230,36,41,.22); }
+.account-form small { color: var(--muted); font-size: .78rem; }
+.account-submit { min-height: 46px; margin-top: 12px; border: 0; border-radius: 9px; background: linear-gradient(110deg, #ff3b41, var(--accent-dark)); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.account-submit:hover { filter: brightness(1.12); }
+.account-switch { margin-top: 22px; color: var(--muted); font-size: .9rem; text-align: center; }
+.account-switch a { color: #ffb3b5; font-weight: 700; }
+@media (max-width: 760px) {
+  .header-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .site-nav { justify-content: flex-start; width: 100%; }
+  .site-nav a, .account-nav-form button { padding: 7px 10px; font-size: .78rem; }
+  .account-nav-user { padding: 7px 0; }
+}

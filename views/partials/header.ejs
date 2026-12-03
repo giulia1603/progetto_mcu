@@ -5,26 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= pagina ? pagina + ' · MCU Hub' : 'MCU Hub' %></title>
   <meta name="description" content="MCU Hub: tutti i titoli del Marvel Cinematic Universe, divisi per fase, con date di uscita, registi e sintesi.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23e62429'/%3E%3Ctext x='50' y='70' font-family='Arial,sans-serif' font-size='42' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23e62429'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle' fill='white' font-family='Arial' font-weight='900'%3EM%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/accounts.css">
 </head>
 <body class="<%= typeof bodyClass !== 'undefined' && bodyClass ? bodyClass : '' %>">
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
-
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="/" aria-label="MCU Hub — torna alla home">
         <span class="brand-mark" aria-hidden="true">MCU</span>
-        <span class="brand-text">
-          <span class="brand-title">MCU Hub</span>
-          <span class="brand-sub">Tutto sul Marvel Cinematic Universe</span>
-        </span>
+        <span class="brand-text"><span class="brand-title">MCU Hub</span><span class="brand-sub">Tutto sul Marvel Cinematic Universe</span></span>
       </a>
-
       <nav class="site-nav" aria-label="Navigazione principale">
         <a href="/" class="<%= pagina === 'Tutti i titoli' ? 'is-active' : '' %>">Tutti i titoli</a>
         <a href="/prossime-uscite" class="<%= pagina === 'Prossime uscite' ? 'is-active' : '' %>">Prossime uscite</a>
         <a href="/journal" class="<%= pagina === 'La mia watchlist' ? 'is-active' : '' %>">La mia watchlist</a>
+        <% if (currentUser) { %>
+          <span class="account-nav-user">Ciao, <%= currentUser.username %></span>
+          <form class="account-nav-form" action="/logout" method="post">
+            <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+            <button type="submit">Esci</button>
+          </form>
+        <% } else { %>
+          <a href="/login">Accedi</a>
+          <a href="/register">Registrati</a>
+        <% } %>
       </nav>
     </div>
   </header>

@@ -1,6 +1,6 @@
 const crypto = require('crypto');
 
-/** Migrazione idempotente per account, sessioni e watchlist personali. */
+/** Migrazione idempotente: crea solo le tabelle necessarie agli account. */
 function ensureAccountsSchema(db) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
@@ -19,27 +19,14 @@ function ensureAccountsSchema(db) {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
     );
-    CREATE TABLE IF NOT EXISTS watchlist (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      user_id INTEGER NOT NULL,
-      film_id INTEGER NOT NULL,
-      visto INTEGER NOT NULL DEFAULT 0 CHECK (visto IN (0, 1)),
-      voto INTEGER CHECK (voto IS NULL OR voto BETWEEN 1 AND 5),
-      note TEXT,
-      data_visione TEXT,
-      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-      FOREIGN KEY (film_id) REFERENCES film(id) ON DELETE CASCADE,
-      UNIQUE (user_id, film_id)
-    );
-    CREATE INDEX IF NOT EXISTS idx_watchlist_user ON watchlist(user_id);
-    CREATE INDEX IF NOT EXISTS idx_watchlist_film ON watchlist(film_id);
     CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
     CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
   `);
 
   const columns = new Set(db.prepare('PRAGMA table_info(sessions)').all().map((column) => column.name));
-  if (!columns.has('csrf_token')) db.exec("ALTER TABLE sessions ADD COLUMN csrf_token TEXT NOT NULL DEFAULT ''");
+  if (!columns.has('csrf_token')) {
+    db.exec("ALTER TABLE sessions ADD COLUMN csrf_token TEXT NOT NULL DEFAULT ''");
+  }
   db.prepare('DELETE FROM sessions WHERE expires_at < ?').run(new Date().toISOString());
 }
 

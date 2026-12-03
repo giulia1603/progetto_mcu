@@ -3,6 +3,7 @@ const path = require('path');
 const Database = require('better-sqlite3');
 const applyTitleOrders = require('./apply_title_orders');
 const ensureJournalSchema = require('./migrate_journal');
+const { ensureAccountsSchema } = require('./migrate_accounts');
 const { doodleForTitle } = require('./doodles');
 
 const ROOT = path.join(__dirname, '..');
@@ -50,6 +51,7 @@ function main() {
   if (!columns.has('ordine_uscita')) db.exec('ALTER TABLE film ADD COLUMN ordine_uscita INTEGER');
   if (!columns.has('ordine_cronologico')) db.exec('ALTER TABLE film ADD COLUMN ordine_cronologico INTEGER');
   ensureJournalSchema(db);
+  ensureAccountsSchema(db);
 
   const insertFase = db.prepare('INSERT OR IGNORE INTO fasi (id, nome, ordine) VALUES (@id, @nome, @ordine)');
   const insertFilmIfMissing = db.prepare(`
@@ -84,13 +86,11 @@ function main() {
       SUM(CASE WHEN tipo = 'serie' THEN 1 ELSE 0 END) AS serie
     FROM film
   `).get();
-  const orderCounts = db.prepare(`
-    SELECT COUNT(ordine_uscita) AS uscita, COUNT(ordine_cronologico) AS cronologico FROM film
-  `).get();
+  const orderCounts = db.prepare('SELECT COUNT(ordine_uscita) AS uscita, COUNT(ordine_cronologico) AS cronologico FROM film').get();
   const covers = db.prepare('SELECT nome_file_copertina FROM film').all().filter((film) =>
     film.nome_file_copertina && fs.existsSync(path.join(COPERTINE_DIR, film.nome_file_copertina))
   ).length;
-  const doodles = db.prepare("SELECT COUNT(doodle_svg) AS disegni FROM film").get();
+  const doodles = db.prepare('SELECT COUNT(doodle_svg) AS disegni FROM film').get();
   const journal = db.prepare('SELECT COUNT(*) AS pagine, SUM(CASE WHEN visto = 1 THEN 1 ELSE 0 END) AS visti FROM journal').get();
   db.close();
 
