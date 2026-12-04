@@ -1,7 +1,7 @@
 /**
- * Amici & Serata MCU
+ * Avengers Tower (rotta /amici)
  * - Party Shuffle: chiede al server i titoli compatibili con i gusti del gruppo,
- *   anima una roulette di locandine e rivela il Film della Serata.
+ *   anima una roulette di locandine e rivela il Titolo della Serata.
  * - Mjolnir: dispone i partecipanti lungo l'arena, fa ruotare il martello con
  *   cubic-bezier e lo ferma esattamente sul partecipante estratto.
  *
@@ -29,7 +29,6 @@
   const shuffleStatus = document.getElementById('shuffle-status');
   const shuffleSlot = document.getElementById('shuffle-slot');
   const shuffleResult = document.getElementById('shuffle-result');
-  const candidatesList = document.getElementById('shuffle-candidates');
 
   const mjolnirBtn = document.getElementById('mjolnir-btn');
   const mjolnirArena = document.getElementById('mjolnir-arena');
@@ -139,41 +138,9 @@
     }
     shuffleSlot.append(poster);
     if (revealed) {
-      shuffleSlot.setAttribute('aria-label', `Film della Serata: ${candidate.titolo}`);
+      shuffleSlot.setAttribute('aria-label', `Titolo della serata: ${candidate.titolo}`);
     } else {
       shuffleSlot.setAttribute('aria-label', 'Mescolamento dei titoli in corso');
-    }
-  }
-
-  function renderCandidates() {
-    if (!candidatesList) return;
-    candidatesList.replaceChildren();
-    if (!candidates.length) {
-      const empty = document.createElement('li');
-      empty.className = 'party-candidates-empty';
-      empty.textContent = 'Nessun titolo disponibile per la selezione attuale.';
-      candidatesList.append(empty);
-      return;
-    }
-    for (const candidate of candidates) {
-      const item = document.createElement('li');
-      item.className = 'party-candidate';
-      if (candidate.motivo) item.title = candidate.motivo;
-
-      const poster = document.createElement('div');
-      poster.className = 'party-candidate-poster';
-      poster.append(posterContent(candidate));
-
-      const title = document.createElement('span');
-      title.className = 'party-candidate-title';
-      title.textContent = candidate.titolo;
-
-      const score = document.createElement('span');
-      score.className = 'party-candidate-score';
-      score.textContent = `Affinità ${candidate.score}%`;
-
-      item.append(poster, title, score);
-      candidatesList.append(item);
     }
   }
 
@@ -196,9 +163,8 @@
     candidates = [];
     candidatesLoaded = false;
     resetShuffleDisplay();
-    renderCandidates();
     updateControls();
-    if (shuffleStatus) shuffleStatus.textContent = 'Calcolo dei titoli compatibili...';
+    if (shuffleStatus) shuffleStatus.textContent = 'Preparo i titoli della serata...';
 
     try {
       const response = await fetch('/amici/party-shuffle', {
@@ -215,27 +181,24 @@
 
       candidates = Array.isArray(payload.candidati) ? payload.candidati : [];
       candidatesLoaded = true;
-      renderCandidates();
 
       if (shuffleStatus) {
         if (!candidates.length) {
           shuffleStatus.textContent = payload.totale > 0
-            ? 'I titoli compatibili sono già stati visti da qualcuno del gruppo. Prova a cambiare i partecipanti.'
+            ? 'I titoli disponibili sono già stati visti da qualcuno del gruppo. Prova a cambiare i partecipanti.'
             : 'Nessun titolo uscito resta da vedere per questo gruppo.';
         } else {
-          const base = `${candidates.length} titoli compatibili su ${payload.totale} disponibili per il gruppo.`;
           shuffleStatus.textContent = payload.preferenze
-            ? base
-            : `${base} Nessun voto registrato: mescolanza libera.`;
+            ? 'Titoli pronti: lancia Party Shuffle!'
+            : 'Nessun voto registrato: mescolanza libera.';
         }
       }
     } catch (_) {
       if (sequence !== fetchSequence) return;
       candidates = [];
       candidatesLoaded = false;
-      renderCandidates();
       if (shuffleStatus) {
-        shuffleStatus.textContent = 'Non riesco a calcolare i titoli compatibili. Riprova tra poco.';
+        shuffleStatus.textContent = 'Non riesco a preparare i titoli della serata. Riprova tra poco.';
       }
     }
     updateControls();
@@ -317,7 +280,7 @@
     if (shuffleResult) {
       shuffleResult.replaceChildren();
       const title = document.createElement('strong');
-      title.textContent = `Film della Serata: ${candidate.titolo}`;
+      title.textContent = `Titolo della serata: ${candidate.titolo}`;
 
       const meta = document.createElement('span');
       const parts = [];
@@ -335,7 +298,7 @@
       shuffleResult.hidden = false;
     }
 
-    if (shuffleStatus) shuffleStatus.textContent = 'Il gruppo ha il suo film: buona serata MCU!';
+    if (shuffleStatus) shuffleStatus.textContent = 'Il gruppo ha il suo titolo: buona serata MCU!';
     shuffleBusy = false;
     setParticipantsLocked(false);
     updateControls();
@@ -354,7 +317,7 @@
     if (count < 2) {
       mjolnirHelp.textContent = 'Seleziona almeno due partecipanti per far girare Mjolnir.';
     } else {
-      mjolnirHelp.textContent = `${count} partecipanti nell'arena: Mjolnir sceglierà chi deciderà il film.`;
+      mjolnirHelp.textContent = `${count} partecipanti nell'arena: Mjolnir sceglierà chi deciderà il titolo.`;
     }
   }
 
@@ -362,7 +325,7 @@
     hammerRotation = 0;
     if (mjolnirHammer) {
       mjolnirHammer.style.transition = 'none';
-      mjolnirHammer.style.transform = 'translate(-100%, -50%) rotate(0deg)';
+      mjolnirHammer.style.transform = 'translate(-25%, -50%) rotate(0deg)';
       // Forza il ricalcolo prima di riabilitare le transizioni.
       void mjolnirHammer.offsetWidth;
     }
@@ -423,7 +386,7 @@
       const strong = document.createElement('strong');
       strong.textContent = `${name} è degno!`;
       const span = document.createElement('span');
-      span.textContent = 'Sarà questa persona a scegliere il film della serata.';
+      span.textContent = 'Sarà questa persona a scegliere il titolo della serata.';
       text.append(strong, span);
       mjolnirResult.append(text);
       mjolnirResult.hidden = false;
@@ -449,9 +412,16 @@
     if (mjolnirHelp) mjolnirHelp.textContent = 'Mjolnir sta valutando chi è degno...';
 
     const winner = players[Math.floor(Math.random() * players.length)];
-    const angle = Number(winner.dataset.angle) || 0;
-    // A rotazione 0 la testa del martello punta a sinistra (180°).
-    const target = angle - 180;
+    // Il perno è il centro della testa del martello, quindi il manico punta
+    // esattamente verso l'avatar del vincitore estratto.
+    const arenaRect = mjolnirArena.getBoundingClientRect();
+    const targetNode = winner.querySelector('.avatar') || winner;
+    const targetRect = targetNode.getBoundingClientRect();
+    const angle = Math.atan2(
+      targetRect.top + targetRect.height / 2 - (arenaRect.top + arenaRect.height / 2),
+      targetRect.left + targetRect.width / 2 - (arenaRect.left + arenaRect.width / 2)
+    ) * 180 / Math.PI;
+    const target = angle;
     const normalized = ((hammerRotation % 360) + 360) % 360;
     const delta = ((target - normalized) % 360 + 360) % 360;
     const turns = 5 + Math.floor(Math.random() * 4);
@@ -461,7 +431,7 @@
     mjolnirHammer.style.transition = `transform ${duration}ms cubic-bezier(0.12, 0.72, 0.08, 1)`;
     // Assicura che la transizione parta dal valore attuale (anche dopo un reset).
     void mjolnirHammer.offsetWidth;
-    mjolnirHammer.style.transform = `translate(-100%, -50%) rotate(${hammerRotation}deg)`;
+    mjolnirHammer.style.transform = `translate(-25%, -50%) rotate(${hammerRotation}deg)`;
 
     let settled = false;
     const settle = () => {
@@ -489,7 +459,6 @@
       candidates = [];
       candidatesLoaded = false;
       resetShuffleDisplay();
-      renderCandidates();
       updateControls();
       buildPlayers();
       scheduleFetch();
@@ -498,6 +467,5 @@
 
   // Avvio
   buildPlayers();
-  renderCandidates();
   fetchCandidates();
 })();

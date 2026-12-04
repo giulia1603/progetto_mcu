@@ -1,8 +1,8 @@
 /* =========================================================
-   MCU Hub — Profili, avatar e Amici & Serata MCU
+   MCU Hub — Profili, avatar e Avengers Tower
    ========================================================= */
 
-/* Avatar inline (12 SVG nel partial views/partials/avatar.ejs) */
+/* Avatar reali: 12 JPEG in public/avatar, resi circolari via maschera CSS. */
 
 .avatar {
   --avatar-size: 42px;
@@ -13,20 +13,46 @@
   overflow: hidden;
   border-radius: 50%;
   background: #0b0b0f;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 3px 10px rgba(0, 0, 0, 0.45);
   vertical-align: middle;
 }
 
-.avatar svg {
+.avatar img {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  user-select: none;
 }
 
 .avatar--nav { --avatar-size: 30px; }
 .avatar--chip { --avatar-size: 30px; }
 .avatar--card { --avatar-size: 58px; }
 .avatar--xl { --avatar-size: 108px; }
+
+/* Voce navbar Avengers Tower: icona community SVG in rosso Marvel. */
+
+.site-nav .nav-tower {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nav-tower-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  fill: #e23636;
+  transition: fill 0.2s ease, filter 0.2s ease;
+}
+
+.nav-tower.is-active .nav-tower-icon,
+.nav-tower:hover .nav-tower-icon {
+  fill: #ff5f5f;
+  filter: drop-shadow(0 0 4px rgba(226, 54, 54, 0.55));
+}
 
 /* Nome utente nella navbar: ora è un link al profilo con mini-avatar. */
 
@@ -69,6 +95,93 @@
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
+}
+
+/* Intestazione pagina + mini-card "Aggiungi un amico" ------------ */
+
+.social-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.social-page-intro {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.friend-search-card {
+  flex: 0 0 320px;
+  width: 100%;
+  max-width: 320px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse 90% 70% at 100% 0%, rgba(230, 36, 41, 0.1), transparent 70%),
+    linear-gradient(160deg, rgba(29, 21, 28, 0.92), rgba(13, 9, 13, 0.94));
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.friend-search-card .social-kicker {
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+}
+
+.friend-search-card h2 {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.friend-search-card .social-search {
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.friend-search-card .social-input {
+  flex: 1 1 140px;
+  min-height: 36px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+}
+
+.friend-search-card .social-btn {
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+}
+
+.friend-search-card .registered-hint {
+  margin-top: 8px;
+  font-size: 0.74rem;
+}
+
+.friend-search-card .user-results {
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.friend-search-card .user-result {
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 9px;
+}
+
+.friend-search-card .user-result-name { font-size: 0.78rem; }
+
+.friend-search-card .social-btn--small {
+  min-height: 30px;
+  padding: 5px 9px;
+  font-size: 0.7rem;
 }
 
 .social-notice {
@@ -416,23 +529,6 @@
   list-style: none;
 }
 
-.registered-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
-}
-
-.registered-head h3 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-
 .registered-hint {
   margin: 8px 0 0;
   color: var(--muted);
@@ -448,8 +544,6 @@
 }
 
 .registered-hint a:hover { color: #fff; }
-
-.registered-empty { margin-top: 12px; }
 
 .user-result {
   display: flex;
@@ -562,6 +656,30 @@
 }
 
 .profile-links .social-btn { width: 100%; }
+
+.profile-link--tower {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.profile-link-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-link--tower:hover .nav-tower-icon { fill: #ff5f5f; }
+
+.profile-link-sub {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
 
 .profile-form {
   min-width: 0;
@@ -743,12 +861,6 @@
 .party-participant:has(input:checked) .party-check::after,
 .party-participant.is-selected .party-check::after { content: "✓"; }
 
-.party-hint {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
 .party-games {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -781,18 +893,6 @@
   gap: 11px;
 }
 
-.party-icon {
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--border-strong);
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.04);
-  font-size: 1.1rem;
-}
-
 .party-panel-head h3 {
   margin: 0;
   font-size: 1.06rem;
@@ -819,6 +919,7 @@
 .shuffle-stage {
   position: relative;
   display: flex;
+  flex: 1 1 auto;
   align-items: center;
   justify-content: center;
   min-height: clamp(210px, 26vw, 290px);
@@ -916,86 +1017,6 @@
 .shuffle-result strong { color: #ffe2a6; font-size: 0.98rem; }
 .shuffle-result span { color: var(--muted); font-size: 0.78rem; }
 
-.party-candidates-wrap { margin-top: 18px; }
-
-.party-subtitle {
-  margin: 0 0 10px;
-  color: var(--text-soft);
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.party-candidates {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.party-candidates-empty {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding: 12px;
-  border: 1px dashed var(--border-strong);
-  border-radius: 10px;
-  color: var(--muted);
-  font-size: 0.78rem;
-  text-align: center;
-}
-
-.party-candidate {
-  min-width: 0;
-}
-
-.party-candidate-poster {
-  position: relative;
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
-  background: linear-gradient(165deg, #32111a, #140a10);
-}
-
-.party-candidate-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-.party-candidate-poster span {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  padding: 7px;
-  color: #ffd9c4;
-  font-size: 0.62rem;
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
-}
-
-.party-candidate-title {
-  display: block;
-  margin-top: 6px;
-  color: var(--text-soft);
-  font-size: 0.68rem;
-  font-weight: 700;
-  line-height: 1.2;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-.party-candidate-score {
-  display: block;
-  margin-top: 2px;
-  color: #ffb3b5;
-  font-size: 0.62rem;
-  font-weight: 800;
-}
-
 /* Mjolnir ------------------------------------------------------ */
 
 .mjolnir-arena {
@@ -1055,9 +1076,9 @@
   top: 50%;
   left: 50%;
   z-index: 4;
-  width: 50%;
-  transform: translate(-100%, -50%) rotate(0deg);
-  transform-origin: 100% 50%;
+  width: 54.6%;
+  transform: translate(-25%, -50%) rotate(0deg);
+  transform-origin: 25% 50%;
   filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
   will-change: transform;
 }
@@ -1146,6 +1167,23 @@
 
 /* Responsive --------------------------------------------------- */
 
+@media (max-width: 767px) {
+  .social-page-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+
+  .social-page-intro,
+  .friend-search-card {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .friend-search-card { overflow-x: hidden; }
+}
+
 @media (max-width: 980px) {
   .profile-layout { grid-template-columns: 1fr; }
   .profile-summary { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; text-align: left; }
@@ -1179,7 +1217,6 @@
   .mjolnir-player { width: 66px; }
   .mjolnir-player .avatar { --avatar-size: 34px; }
   .mjolnir-player-name { max-width: 66px; font-size: 0.62rem; }
-  .party-candidates { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); }
 }
 
 @media (max-width: 400px) {

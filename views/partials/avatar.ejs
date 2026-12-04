@@ -1,144 +1,22 @@
 <%
   const avatarKey = typeof avatar !== 'undefined' && avatar ? avatar : 'ironman';
   const avatarExtraClass = typeof avatarClass !== 'undefined' && avatarClass ? ` ${avatarClass}` : '';
+  const avatarFiles = {
+    ironman: 'ironman_avatar.jpeg',
+    cap: 'captain_avatar.jpeg',
+    thor: 'thor_avatar.jpeg',
+    spiderman: 'spiderman_avatar.jpeg',
+    wanda: 'wanda_avatar.jpeg',
+    hulk: 'hulk_avatar.jpeg',
+    panther: 'blackpanther_avatar.jpeg',
+    loki: 'loki_avatar.jpeg',
+    starlord: 'starlord_avatar.jpeg',
+    groot: 'groot_avatar.png',
+    blackwidow: 'blackwidow_avatar.jpeg',
+    hawkeye: 'hawkeye_avatar.jpeg'
+  };
+  const avatarFile = avatarFiles[avatarKey] || avatarFiles.ironman;
 %>
 <span class="avatar<%= avatarExtraClass %>" aria-hidden="true">
-<% if (avatarKey === 'cap') { %>
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
-    <rect width="64" height="64" fill="#0c2a55"/>
-    <circle cx="32" cy="32" r="25" fill="#174a8b" stroke="#0a203f" stroke-width="2"/>
-    <circle cx="32" cy="32" r="20" fill="#f2f4f8"/>
-    <circle cx="32" cy="32" r="16" fill="#d2232a"/>
-    <path d="M32 16l4.6 9.6 10.6 1-7.8 7.2 2.2 10.4L32 39.2l-9.6 5 2.2-10.4-7.8-7.2 10.6-1z" fill="#f7f8fb"/>
-    <circle cx="32" cy="32" r="25" fill="none" stroke="#7fb2e8" stroke-width="1" opacity=".55"/>
-  </svg>
-<% } else if (avatarKey === 'thor') { %>
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
-    <rect width="64" height="64" fill="#081a33"/>
-    <path d="M6 15l10 7-6 5 13 6-7 4 12 7" fill="none" stroke="#45b6ff" stroke-width="2" stroke-linejoin="round" opacity=".8"/>
-    <path d="M58 8l-9 8 6 4-10 6 7 5" fill="none" stroke="#7ad1ff" stroke-width="2" stroke-linejoin="round" opacity=".7"/>
-    <rect x="12" y="26" width="27" height="20" rx="3" fill="#9aa8b6" stroke="#5b6672" stroke-width="1.5"/>
-    <rect x="16" y="29" width="19" height="14" rx="2" fill="#c4d0db" opacity=".55"/>
-    <rect x="12" y="31" width="27" height="4" fill="#6f7c88" opacity=".75"/>
-    <rect x="12" y="37" width="27" height="4" fill="#6f7c88" opacity=".75"/>
-    <rect x="37" y="33" width="6" height="6" fill="#5b6672"/>
-    <rect x="41" y="34" width="15" height="5" rx="2.5" fill="#6e4728"/>
-    <rect x="46" y="34" width="2" height="5" fill="#4d2f18" opacity=".8"/>
-    <rect x="52" y="34" width="2" height="5" fill="#4d2f18" opacity=".8"/>
-    <rect x="55" y="33" width="5" height="7" rx="2" fill="#3f2614"/>
-    <path d="M14 24l8-6M50 24l-7-6" stroke="#45b6ff" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
-  </svg>
-<% } else if (avatarKey === 'spiderman') { %>
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
-    <rect width="64" height="64" fill="#8f0f14"/>
-    <circle cx="32" cy="32" r="24" fill="#d5232b"/>
-    <g fill="none" stroke="#70080c" stroke-width="1.1" opacity=".85">
-      <circle cx="32" cy="32" r="9"/><circle cx="32" cy="32" r="17"/>
-      <path d="M32 8v48M8 32h48M15 15l34 34M49 15L15 49"/>
-    </g>
-    <path d="M16 27c5-6 11-8 15-5-1 6-5 12-11 14-3-2-4-5-4-9z" fill="#f5f7fb" stroke="#101014" stroke-width="2"/>
-    <path d="M48 27c-5-6-11-8-15-5 1 6 5 12 11 14 3-2 4-5 4-9z" fill="#f5f7fb" stroke="#101014" stroke-width="2"/>
-    <path d="M27 44c3 1.5 7 1.5 10 0" fill="none" stroke="#70080c" stroke-width="1.2"/>
-  </svg>
-<% } else if (avatarKey === 'wanda') { %>
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
-    <rect width="64" height="64" fill="#25060f"/>
-    <circle cx="32" cy="34" r="21" fill="none" stroke="#e11d48" stroke-width="1.6" opacity=".45"/>
-    <circle cx="32" cy="34" r="15" fill="none" stroke="#ff4d6d" stroke-width="1.4" opacity=".65"/>
-    <path d="M14 28l5-11 6 7 7-13 7 13 6-7 5 11v4H14z" fill="#d21f3c" stroke="#ff8095" stroke-width="1.2" stroke-linejoin="round"/>
-    <circle cx="25" cy="25" r="1.6" fill="#ffd7de"/><circle cx="39" cy="25" r="1.6" fill="#ffd7de"/><circle cx="32" cy="20" r="1.6" fill="#ffd7de"/>
-    <circle cx="32" cy="39" r="7" fill="#ff3b5c" opacity=".9"/>
-    <circle cx="32" cy="39" r="3.4" fill="#ffd7de" opacity=".95"/>
-    <path d="M12 44c6 1 8-4 12-3M52 40c-6 1-8 6-12 5M19 51c4-2 7 1 10-2M45 52c-4-2-7 1-10-2" fill="none" stroke="#ff6b85" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
-  </svg>
-<% } else if (avatarKey === 'hulk') { %>
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
-    <rect width="64" height="64" fill="#101b0f"/>
-    <circle cx="32" cy="32" r="26" fill="#1d3d1c"/>
-    <path d="M18 48c-2-10 0-18 2-24 3-8 9-12 14-12s11 4 14 12c2 6 4 14 2 24z" fill="#4faa4b"/>
-    <rect x="18" y="28" width="9" height="16" rx="4" fill="#3f8f3c"/>
-    <rect x="27" y="22" width="7" height="18" rx="3.5" fill="#63c25c"/>
-    <rect x="34" y="21" width="7" height="19" rx="3.5" fill="#57b352"/>
-    <rect x="41" y="24" width="6" height="16" rx="3" fill="#4aa346"/>
-    <path d="M15 51h34l-2 6H17z" fill="#4b2a72"/>
-    <path d="M24 14c3-3 13-3 16 0" fill="none" stroke="#7ddb73" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
-    <path d="M34 29c3 2 5 5 5 9M30 47c4-1 8-1 12 0" fill="none" stroke="#2c6b2a" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
-  </svg>
-<% } else if (avatarKey === 'panther') { %>
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
-    <rect width="64" height="64" fill="#07070b"/>
-    <circle cx="32" cy="32" r="25" fill="#15151f" stroke="#5b21b6" stroke-width="1.5"/>
-    <path d="M32 13l5 7h8l4 11c0 11-8 20-17 20s-17-9-17-20l4-11h8z" fill="#0b0b12" stroke="#6d28d9" stroke-width="1.6"/>
-    <path d="M22 30l7-2 2 4-7 2zM42 30l-7-2-2 4 7 2z" fill="#a855f7"/>
-    <path d="M32 30v8M27 40c3 2 7 2 10 0" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linecap="round"/>
-    <path d="M18 35l-5 3M46 35l5 3M20 44l-5 2M44 44l5 2" stroke="#8b5cf6" stroke-width="1.4" stroke-linecap="round"/>
-  </svg>
-<% } else if (avatarKey === 'loki') { %>
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
-    <rect width="64" height="64" fill="#0a1d15"/>
-    <path d="M18 30C9 20 7 9 12 6c6-3 10 7 13 16l3 8z" fill="#c9a227" stroke="#f3d675" stroke-width="1.3"/>
-    <path d="M46 30c9-10 11-21 6-24-6-3-10 7-13 16l-3 8z" fill="#c9a227" stroke="#f3d675" stroke-width="1.3"/>
-    <path d="M19 31c1-9 6-15 13-15s12 6 13 15z" fill="#d4af37" stroke="#f6e3a1" stroke-width="1.4"/>
-    <path d="M23 44c2 6 5 9 9 9s7-3 9-9z" fill="#c9a227"/>
-    <path d="M25 31h5v4h-5zM34 31h5v4h-5z" fill="#062e22"/>
-    <path d="M27 41c3 2 7 2 10 0" fill="none" stroke="#6b5412" stroke-width="1.3" stroke-linecap="round"/>
-    <circle cx="32" cy="53" r="2" fill="#4ade80" opacity=".9"/>
-  </svg>
-<% } else if (avatarKey === 'starlord') { %>
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
-    <rect width="64" height="64" fill="#1a1026"/>
-    <path d="M18 18c-5 3-7 9-7 15" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-    <path d="M46 18c5 3 7 9 7 15" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
-    <rect x="9" y="28" width="8" height="12" rx="3" fill="#64748b"/>
-    <rect x="47" y="28" width="8" height="12" rx="3" fill="#64748b"/>
-    <path d="M32 12c12 0 18 8 18 19v6c0 9-8 16-18 16s-18-7-18-16v-6c0-11 6-19 18-19z" fill="#8b98a8" stroke="#4b5563" stroke-width="1.5"/>
-    <path d="M16 36c2 8 8 13 16 13s14-5 16-13z" fill="#5b6674"/>
-    <path d="M21 31c3-2 7-2 9 0-1 3-3 4-5 4s-4-1-4-4z" fill="#ff3b3b"/>
-    <path d="M43 31c-3-2-7-2-9 0 1 3 3 4 5 4s4-1 4-4z" fill="#ff3b3b"/>
-    <path d="M27 44h10M28 47h8" stroke="#2f3742" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M32 14v6" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
-  </svg>
-<% } else if (avatarKey === 'groot') { %>
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
-    <rect width="64" height="64" fill="#10200d"/>
-    <path d="M32 6c2 5 6 7 9 5-2 4-1 7 2 9-5 0-8 2-9 5-2-4-6-6-10-4 3-4 3-7 1-10 4 2 7 0 7-5z" fill="#5fbf45"/>
-    <path d="M22 18c7-4 15-4 21 0 4 3 6 8 6 14v10c0 10-7 17-16 17s-17-7-17-17V32c0-6 2-11 6-14z" fill="#8a5a33"/>
-    <path d="M24 26c2-2 5-2 7 0M35 26c2-2 5-2 7 0" fill="none" stroke="#4a2d16" stroke-width="1.6" stroke-linecap="round"/>
-    <circle cx="28" cy="29" r="2.4" fill="#16240f"/><circle cx="38" cy="29" r="2.4" fill="#16240f"/>
-    <circle cx="28.8" cy="28.3" r=".8" fill="#d8f7c8"/><circle cx="38.8" cy="28.3" r=".8" fill="#d8f7c8"/>
-    <path d="M29 41c2 1.5 5 1.5 7 0" fill="none" stroke="#4a2d16" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M20 34c-1 6 0 10 2 14M44 34c1 6 0 10-2 14M31 15v6" fill="none" stroke="#6c4324" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
-  </svg>
-<% } else if (avatarKey === 'blackwidow') { %>
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
-    <rect width="64" height="64" fill="#0a0a0c"/>
-    <circle cx="32" cy="32" r="24" fill="#17171b" stroke="#3f3f46" stroke-width="1.5"/>
-    <path d="M20 14h24l-9 14v8l9 14H20l9-14v-8z" fill="#e11d48" stroke="#ff5c7a" stroke-width="1.2" stroke-linejoin="round"/>
-    <path d="M24 18h16l-5 8H29zM24 46h16l-5-8H29z" fill="#111114" opacity=".55"/>
-    <circle cx="32" cy="32" r="27" fill="none" stroke="#e11d48" stroke-width="1" opacity=".35"/>
-  </svg>
-<% } else if (avatarKey === 'hawkeye') { %>
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
-    <rect width="64" height="64" fill="#160c26"/>
-    <path d="M18 8c13 8 13 40 0 48" fill="none" stroke="#8b5cf6" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M18 8v48" stroke="#d8cfe8" stroke-width="1.3"/>
-    <path d="M18 32h33" stroke="#a855f7" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M52 32l8 3-8 3z" fill="#c084fc"/>
-    <path d="M10 32h8M12 29l-5 3 5 3" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="32" cy="32" r="3" fill="#a855f7" opacity=".7"/>
-    <path d="M20 12l6 4M20 52l6-4" stroke="#c084fc" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
-  </svg>
-<% } else { %>
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
-    <rect width="64" height="64" fill="#4a0c10"/>
-    <circle cx="32" cy="32" r="25" fill="#8f1116"/>
-    <path d="M32 12c11 0 19 7 19 17v8c0 9-8 17-19 17S13 46 13 37v-8c0-10 8-17 19-17z" fill="#d7232b" stroke="#6d090c" stroke-width="1.6"/>
-    <path d="M15 20h34M17 14h30" stroke="#f05a5f" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-    <path d="M18 30h28v10c0 9-6 15-14 15s-14-6-14-15z" fill="#e6b84e" stroke="#9c7421" stroke-width="1.4"/>
-    <path d="M23 29h7l-2 7-5-2zM41 29h-7l2 7 5-2z" fill="#fff6cf"/>
-    <path d="M23 44h18" stroke="#9c7421" stroke-width="1.6" stroke-linecap="round"/>
-    <rect x="28" y="49" width="8" height="2.4" rx="1.2" fill="#8a651b"/>
-    <circle cx="32" cy="33" r="3" fill="#b32a2f" opacity=".55"/>
-  </svg>
-<% } %>
+  <img src="/avatar/<%= avatarFile %>" alt="" width="96" height="96" draggable="false">
 </span>

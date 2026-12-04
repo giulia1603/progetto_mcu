@@ -46,13 +46,18 @@
         <% } else { %>
           <span class="badge badge--upcoming">Prossima uscita</span>
         <% } %>
-        <% if (!journalEntry) { %>
+        <% if (currentUser && !voceDiario) { %>
           <a class="badge badge--watchlist" href="/journal?film=<%= film.id %>">Aggiungi alla mia watchlist</a>
         <% } %>
       </div>
-      <% if (journalEntry) { %>
+      <% if (currentUser && voceDiario) { %>
         <p class="watchlist-hint">
-          Già nel tuo diario<%= journalEntry.visto ? ' · segnato come visto' : '' %>.
+          Già nel tuo diario<%= visto ? ' · segnato come visto' : '' %><% if (visto && votoUtente) { %> · voto <%= votoUtente %>/5<% } %>.
+          <a class="watchlist-hint-link" href="/journal?aperto=1&evidenzia=<%= film.id %>">Apri nel diario</a>
+        </p>
+      <% } else if (!currentUser) { %>
+        <p class="watchlist-hint watchlist-hint--guest">
+          <a href="/login">Accedi</a> o <a href="/register">registrati</a> per segnare questo film come visto nel tuo diario.
         </p>
       <% } %>
 

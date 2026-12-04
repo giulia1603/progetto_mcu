@@ -89,7 +89,13 @@ const queryJournalEntries = db.prepare(`
     j.data_visione ASC, j.id ASC
 `);
 const queryJournalEntryById = db.prepare(`${SELECT_JOURNAL} WHERE j.id = ?`);
-const queryJournalByFilm = db.prepare('SELECT * FROM journal WHERE film_id = ?');
+const queryWatchlistByFilm = db.prepare(`
+  SELECT id, film_id, visto, voto, note, data_visione
+  FROM personal_watchlist
+  WHERE user_id = ? AND film_id = ?
+  ORDER BY id
+  LIMIT 1
+`);
 const queryFilmOptions = db.prepare(`
   SELECT f.id, f.titolo, f.tipo, f.stato, p.nome AS fase_nome
   FROM film f
@@ -350,6 +356,13 @@ router.get('/film/:id', (req, res) => {
     };
   });
 
+  // Dati personali solo per l'utente autenticato: nessuna riga condivisa o
+  // residuo della vecchia tabella journal può finire nella scheda pubblica.
+  const voceDiario = req.currentUser
+    ? queryWatchlistByFilm.get(req.currentUser.id, id) || null
+    : null;
+  const visto = Boolean(voceDiario && voceDiario.visto === 1);
+
   res.render('film', {
     pagina: riga.titolo,
     film: {
@@ -362,7 +375,10 @@ router.get('/film/:id', (req, res) => {
     },
     saga: sagaPerFase(riga.fase_ordine),
     formattaPrezzo,
-    journalEntry: queryJournalByFilm.get(id) || null
+    voceDiario,
+    visto,
+    votoUtente: voceDiario ? voceDiario.voto : null,
+    recensioneUtente: voceDiario ? voceDiario.note : null
   });
 });
 

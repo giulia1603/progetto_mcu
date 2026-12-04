@@ -20,6 +20,15 @@
   </a>
   <script>
     (() => {
+      // Al logout non deve restare memoria locale di avanzamento o watchlist.
+      const logoutForm = document.querySelector('form[action="/logout"]');
+      if (logoutForm) {
+        logoutForm.addEventListener('submit', () => {
+          try { window.sessionStorage.removeItem('mcuJournalProgress'); } catch (error) {}
+          try { window.localStorage.removeItem('mcuJournalProgress'); } catch (error) {}
+        });
+      }
+
       const button = document.querySelector('.back-to-top');
       if (!button) return;
 

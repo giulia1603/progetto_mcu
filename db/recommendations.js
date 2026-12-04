@@ -72,6 +72,10 @@ function featureLabels() {
   ]);
 }
 
+function capitalizza(label) {
+  return label ? label.charAt(0).toLocaleUpperCase('it') + label.slice(1) : label;
+}
+
 /** Crea e aggiorna in-place i profili dei titoli dal catalogo locale. */
 function ensureRecommendationSchema(db) {
   db.exec(`
@@ -92,12 +96,17 @@ function ensureRecommendationSchema(db) {
 
 function buildRecommendations(db, userId, limit = 6) {
   const labels = featureLabels();
-  const seen = db.prepare(`SELECT f.id, ff.features_json FROM personal_watchlist w JOIN film f ON f.id = w.film_id JOIN film_features ff ON ff.film_id = f.id WHERE w.user_id = ? AND w.visto = 1`).all(userId);
+  const seen = db.prepare(`SELECT f.id, f.titolo, ff.features_json FROM personal_watchlist w JOIN film f ON f.id = w.film_id JOIN film_features ff ON ff.film_id = f.id WHERE w.user_id = ? AND w.visto = 1`).all(userId);
   if (!seen.length) return [];
   const seenIds = new Set(seen.map((row) => row.id));
+  const seenProfiles = seen.map((row) => ({
+    id: row.id,
+    titolo: row.titolo,
+    profile: JSON.parse(row.features_json)
+  }));
   const preference = new Map();
-  for (const row of seen) {
-    for (const [key, value] of Object.entries(JSON.parse(row.features_json))) {
+  for (const row of seenProfiles) {
+    for (const [key, value] of Object.entries(row.profile)) {
       preference.set(key, (preference.get(key) || 0) + value);
     }
   }
@@ -115,15 +124,44 @@ function buildRecommendations(db, userId, limit = 6) {
     if (!affinity) continue;
     const shared = Object.keys(profile)
       .filter((key) => preference.has(key) && !key.startsWith('formato:'))
-      .sort((a, b) => profile[b] * preference.get(b) - profile[a] * preference.get(a))
-      .slice(0, 3);
-    const motive = shared.map((key) => labels[key] || key).join(', ');
+      .sort((a, b) => profile[b] * preference.get(b) - profile[a] * preference.get(a));
+
+    // Dividiamo le affinità in personaggi e generi/temi, senza duplicati.
+    const personaggiComuni = [];
+    const generiComuni = [];
+    for (const key of shared) {
+      if (key.startsWith('personaggio:')) {
+        const nome = (labels[key] || key).replace(/^personaggio:\s*/i, '');
+        if (nome && !personaggiComuni.includes(nome)) personaggiComuni.push(nome);
+      } else {
+        const genere = capitalizza(labels[key] || key);
+        if (genere && !generiComuni.includes(genere)) generiComuni.push(genere);
+      }
+    }
+
+    // Titoli già visti che hanno realmente contribuito al consiglio: ordinati
+    // per sovrapposizione di personaggi/generi con il candidato.
+    const titoliCorrelati = seenProfiles
+      .map((entry) => ({
+        titolo: entry.titolo,
+        overlap: shared.reduce((sum, key) => sum + (entry.profile[key] || 0) * (profile[key] || 0), 0)
+      }))
+      .filter((entry) => entry.overlap > 0)
+      .sort((a, b) => b.overlap - a.overlap)
+      .slice(0, 3)
+      .map((entry) => entry.titolo);
+
+    const sharedTop = shared.slice(0, 3);
+    const motive = sharedTop.map((key) => labels[key] || key).join(', ');
     scored.push({
       ...film,
       features_json: undefined,
       copertina: Boolean(film.nome_file_copertina && require('fs').existsSync(require('path').join(__dirname, '..', 'copertine', film.nome_file_copertina))),
       affinity,
-      sharedFeatures: shared.map((key) => labels[key] || key),
+      sharedFeatures: sharedTop.map((key) => labels[key] || key),
+      titoliCorrelati,
+      personaggiComuni: personaggiComuni.slice(0, 3),
+      generiComuni: generiComuni.slice(0, 3),
       motivo: motive ? `Affinità ${affinity}%: condivide ${motive} con i titoli che hai visto.` : `Affinità ${affinity}% con il tuo profilo di visione.`
     });
   }

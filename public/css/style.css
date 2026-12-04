@@ -1399,6 +1399,26 @@ dd {
   letter-spacing: 0.03em;
 }
 
+.watchlist-hint a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.watchlist-hint a:hover {
+  color: #fff;
+}
+
+.watchlist-hint--guest {
+  color: var(--text-soft);
+  font-weight: 500;
+}
+
+.watchlist-hint-link {
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
 .journal-view {
   --paper: #f5ecd7;
   --paper-deep: #e7d7b4;

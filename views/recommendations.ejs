@@ -18,13 +18,21 @@
               <div class="recommendation-affinity" aria-label="Affinità <%= film.affinity %> per cento"><span>Affinità</span><strong><%= film.affinity %>%</strong></div>
               <div class="recommendation-progress" role="progressbar" aria-label="Affinità con i tuoi gusti" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<%= film.affinity %>"><span style="width:<%= film.affinity %>%"></span></div>
             </div>
-            <p class="recommendation-reason">
-              <% if (film.sharedFeatures && film.sharedFeatures.length) { %>
-                Se ti sono piaciuti i titoli che hai visto per <%= film.sharedFeatures.join(', ') %>, questo potrebbe fare al caso tuo.
-              <% } else { %>
-                Un nuovo titolo del MCU scelto in base alle affinità con le tue visioni.
-              <% } %>
-            </p>
+            <div class="recommendation-reason">
+              <p class="recommendation-reason-lead">Se ti è piaciuto…</p>
+              <ul class="recommendation-reason-list">
+                <% if (film.titoliCorrelati && film.titoliCorrelati.length) { %>
+                  <li><span class="recommendation-reason-label">Titoli:</span> <%= film.titoliCorrelati.join(', ') %></li>
+                <% } %>
+                <% if (film.personaggiComuni && film.personaggiComuni.length) { %>
+                  <li><span class="recommendation-reason-label">Personaggi:</span> <%= film.personaggiComuni.join(', ') %></li>
+                <% } %>
+                <% if (film.generiComuni && film.generiComuni.length) { %>
+                  <li><span class="recommendation-reason-label">Generi:</span> <%= film.generiComuni.join(', ') %></li>
+                <% } %>
+              </ul>
+              <p class="recommendation-reason-tail">questo potrebbe fare al caso tuo.</p>
+            </div>
             <form class="recommendation-add" method="post" action="/journal/salva">
               <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
               <input type="hidden" name="source" value="recommendation">

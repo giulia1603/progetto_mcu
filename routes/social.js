@@ -29,7 +29,7 @@ const countOtherUsers = db.prepare('SELECT COUNT(*) AS n FROM users WHERE id <> 
 const updateAvatar = db.prepare('UPDATE users SET avatar = ? WHERE id = ?');
 
 // Tabella reale: users - colonne reali: id, username, email, avatar.
-// La lista "Utenti registrati" esclude sempre l'utente corrente e chi è già amico.
+// La ricerca esclude sempre l'utente corrente e chi è già amico.
 const listAvailableUsers = db.prepare(`
   SELECT u.id, u.username, u.avatar
   FROM users u
@@ -139,7 +139,7 @@ router.post('/profilo/avatar', richiediLogin, (req, res) => {
   return res.redirect('/profilo?stato=profilo');
 });
 
-/* Amici --------------------------------------------------------- */
+/* Avengers Tower (rotta /amici) ------------------------------- */
 
 router.get('/amici', richiediLogin, (req, res) => {
   const friends = listFriends.all(req.currentUser.id);
@@ -148,7 +148,7 @@ router.get('/amici', richiediLogin, (req, res) => {
   const disponibili = listAvailableUsers.all(req.currentUser.id, req.currentUser.id);
   const risultati = cerca ? searchUsers(req.currentUser.id, cerca) : disponibili;
   res.render('amici', {
-    pagina: 'Amici & Serata MCU',
+    pagina: 'Avengers Tower',
     bodyClass: 'page-social',
     people,
     risultati,

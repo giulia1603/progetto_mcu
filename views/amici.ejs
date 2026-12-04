@@ -1,9 +1,46 @@
-<%- include('partials/header', { pagina: 'Amici & Serata MCU' }) %>
+<%- include('partials/header', { pagina: 'Avengers Tower' }) %>
 <section class="section page-friends">
   <div class="container social-page">
-    <p class="eyebrow">Il tuo gruppo, la tua serata</p>
-    <h1 class="page-title">Amici &amp; Serata MCU</h1>
-    <p class="page-desc">Confronta l'avanzamento con i tuoi amici, scopri chi è il più avanti e organizza la prossima maratona Marvel con Party Shuffle e il Martello di Thor.</p>
+    <div class="social-page-head">
+      <div class="social-page-intro">
+        <p class="eyebrow">La base operativa degli Avengers</p>
+        <h1 class="page-title">Avengers Tower</h1>
+        <p class="page-desc">La base operativa della tua squadra: confrontate i progressi e scegliete il prossimo titolo per le vostre serate MCU.</p>
+      </div>
+
+      <aside class="friend-search-card" aria-labelledby="cerca-title">
+        <p class="social-kicker">Allarga la cerchia</p>
+        <h2 id="cerca-title">Aggiungi un amico</h2>
+        <form class="social-search social-search--compact" method="get" action="/amici" role="search">
+          <label class="visually-hidden" for="cerca">Cerca un utente per nome</label>
+          <input class="social-input" id="cerca" name="cerca" type="search" maxlength="40" value="<%= cerca %>" placeholder="Cerca per username...">
+          <button class="social-btn social-btn--primary social-btn--small" type="submit">Cerca</button>
+          <% if (cerca) { %><a class="social-btn social-btn--ghost social-btn--small" href="/amici">Azzera</a><% } %>
+        </form>
+
+        <% if (cerca) { %>
+          <% if (ricercaSenzaEsiti) { %>
+            <p class="registered-hint" role="status">Nessun account corrisponde a “<%= cerca %>”.</p>
+          <% } else { %>
+            <p class="registered-hint"><%= risultati.length %> <%= risultati.length === 1 ? 'account trovato' : 'account trovati' %> per “<%= cerca %>”.</p>
+            <ul class="user-results" aria-label="Risultati della ricerca">
+              <% risultati.forEach((utente) => { %>
+                <li class="user-result">
+                  <%- include('partials/avatar', { avatar: utente.avatar, avatarClass: 'avatar--chip' }) %>
+                  <span class="user-result-name"><%= utente.username %></span>
+                  <form method="post" action="/amici/aggiungi">
+                    <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+                    <input type="hidden" name="amico_id" value="<%= utente.id %>">
+                    <input type="hidden" name="cerca" value="<%= cerca %>">
+                    <button class="social-btn social-btn--small" type="submit">+ Aggiungi</button>
+                  </form>
+                </li>
+              <% }) %>
+            </ul>
+          <% } %>
+        <% } %>
+      </aside>
+    </div>
 
     <% if (stato) { %><p class="social-notice social-notice--ok" role="status"><%= stato %></p><% } %>
     <% if (errore) { %><p class="social-notice social-notice--error" role="alert"><%= errore %></p><% } %>
@@ -50,62 +87,12 @@
       </div>
     </section>
 
-    <section class="social-block" aria-labelledby="cerca-title">
-      <div class="social-block-head">
-        <div>
-          <p class="social-kicker">Allarga la cerchia</p>
-          <h2 id="cerca-title">Aggiungi un amico</h2>
-          <p class="social-block-desc">Cerca gli altri utenti registrati su MCU Hub e aggiungili con un clic.</p>
-        </div>
-      </div>
-      <form class="social-search" method="get" action="/amici" role="search">
-        <label class="visually-hidden" for="cerca">Cerca un utente per nome</label>
-        <input class="social-input" id="cerca" name="cerca" type="search" maxlength="40" value="<%= cerca %>" placeholder="Cerca per username...">
-        <button class="social-btn social-btn--primary" type="submit">Cerca</button>
-        <% if (cerca) { %><a class="social-btn social-btn--ghost" href="/amici">Azzera</a><% } %>
-      </form>
-
-      <div class="registered-head">
-        <h3 id="registrati-title">Utenti registrati</h3>
-        <% if (altriAccount > 0) { %><span class="social-count"><%= utentiDisponibili %> disponibili</span><% } %>
-      </div>
-
-      <% if (altriAccount === 0) { %>
-        <p class="social-empty registered-empty" role="status">Nessun altro account registrato su questo database locale.</p>
-      <% } else if (utentiDisponibili === 0) { %>
-        <p class="social-empty registered-empty" role="status">Hai già aggiunto tutti gli altri account registrati.</p>
-      <% } else { %>
-        <% if (ricercaSenzaEsiti) { %>
-          <p class="registered-hint">Nessun account corrisponde a “<%= cerca %>”. Ecco tutti gli utenti registrati disponibili.</p>
-        <% } else if (cerca) { %>
-          <p class="registered-hint"><%= risultati.length %> <%= risultati.length === 1 ? 'account trovato' : 'account trovati' %> per “<%= cerca %>”. <a href="/amici">Mostra tutti gli utenti registrati</a></p>
-        <% } else { %>
-          <p class="registered-hint">Questi sono gli altri account reali presenti nel database locale. Aggiungili con un clic.</p>
-        <% } %>
-
-        <ul class="user-results" aria-labelledby="registrati-title">
-          <% (risultati.length ? risultati : disponibili).forEach((utente) => { %>
-            <li class="user-result">
-              <%- include('partials/avatar', { avatar: utente.avatar, avatarClass: 'avatar--chip' }) %>
-              <span class="user-result-name"><%= utente.username %></span>
-              <form method="post" action="/amici/aggiungi">
-                <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
-                <input type="hidden" name="amico_id" value="<%= utente.id %>">
-                <input type="hidden" name="cerca" value="<%= cerca %>">
-                <button class="social-btn social-btn--small" type="submit">+ Aggiungi</button>
-              </form>
-            </li>
-          <% }) %>
-        </ul>
-      <% } %>
-    </section>
-
     <section class="social-block party-block" id="serata" aria-labelledby="serata-title">
       <div class="social-block-head">
         <div>
-          <p class="social-kicker">Stasera si guarda</p>
+          <p class="social-kicker">Cosa si guarda stasera?</p>
           <h2 id="serata-title">Organizza la Serata MCU</h2>
-          <p class="social-block-desc">Scegli i partecipanti, lascia che Party Shuffle trovi il titolo perfetto per tutto il gruppo oppure affida la scelta al Martello di Thor.</p>
+          <p class="social-block-desc">Lascia che Party Shuffle trovi il titolo perfetto per tutto il gruppo oppure affida il destino del gruppo al Mjolnir.</p>
         </div>
       </div>
 
@@ -119,12 +106,10 @@
           </label>
         <% }) %>
       </div>
-      <p class="party-hint">La selezione vale per entrambi i giochi. Tu sei sempre incluso.</p>
 
       <div class="party-games">
         <article class="party-panel party-panel--shuffle" aria-labelledby="shuffle-title">
           <header class="party-panel-head">
-            <span class="party-icon" aria-hidden="true">🎲</span>
             <div>
               <h3 id="shuffle-title">Party Shuffle</h3>
               <p>Incrocia i diari del gruppo e trova ciò che nessuno ha ancora visto.</p>
@@ -140,21 +125,15 @@
           <div class="shuffle-actions">
             <button class="social-btn social-btn--primary" id="shuffle-btn" type="button" disabled>Lancia Party Shuffle</button>
           </div>
-          <p class="party-status" id="shuffle-status" role="status">Calcolo dei titoli compatibili...</p>
+          <p class="party-status" id="shuffle-status" role="status">Preparo i titoli della serata...</p>
           <div class="shuffle-result" id="shuffle-result" hidden></div>
-
-          <div class="party-candidates-wrap">
-            <h4 class="party-subtitle">Titoli compatibili</h4>
-            <ul class="party-candidates" id="shuffle-candidates"></ul>
-          </div>
         </article>
 
         <article class="party-panel party-panel--mjolnir" aria-labelledby="mjolnir-title">
           <header class="party-panel-head">
-            <span class="party-icon" aria-hidden="true">⚡</span>
             <div>
-              <h3 id="mjolnir-title">Il Martello di Thor</h3>
-              <p>Chi sarà degno di scegliere il film di stasera?</p>
+              <h3 id="mjolnir-title">Spin the Mjolnir</h3>
+              <p>Chi sarà degno di scegliere il titolo di stasera?</p>
             </div>
           </header>
 
