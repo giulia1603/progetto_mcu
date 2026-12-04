@@ -1,6 +1,7 @@
 const express = require('express');
 const db = require('../db/database');
 const { hashPassword, verifyPassword } = require('../db/migrate_accounts');
+const { AVATARS, DEFAULT_AVATAR, isAvatarKey } = require('../db/avatars');
 const {
   clearSessionCookies,
   createSession,
@@ -8,9 +9,9 @@ const {
 } = require('../middleware/account_session');
 
 const router = express.Router();
-const findUserByEmail = db.prepare('SELECT id, username, email, password_hash FROM users WHERE email = ? COLLATE NOCASE');
+const findUserByEmail = db.prepare('SELECT id, username, email, password_hash, avatar FROM users WHERE email = ? COLLATE NOCASE');
 const findUserByUsername = db.prepare('SELECT id FROM users WHERE username = ? COLLATE NOCASE');
-const createUser = db.prepare('INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)');
+const createUser = db.prepare('INSERT INTO users (username, email, password_hash, avatar) VALUES (?, ?, ?, ?)');
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function redirectIfSignedIn(req, res, next) {
@@ -23,7 +24,9 @@ function renderForm(res, page, options = {}) {
     pagina: options.title,
     errore: options.error || null,
     username: options.username || '',
-    email: options.email || ''
+    email: options.email || '',
+    avatars: AVATARS,
+    avatarSelezionato: isAvatarKey(options.avatar) ? options.avatar : DEFAULT_AVATAR
   });
 }
 
@@ -39,7 +42,8 @@ router.post('/register', redirectIfSignedIn, (req, res) => {
   const username = typeof req.body.username === 'string' ? req.body.username.trim() : '';
   const email = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
   const password = typeof req.body.password === 'string' ? req.body.password : '';
-  const formValues = { username, email };
+  const avatar = isAvatarKey(req.body.avatar) ? req.body.avatar : DEFAULT_AVATAR;
+  const formValues = { username, email, avatar };
 
   if (!/^[A-Za-z0-9_-]{3,30}$/.test(username)) {
     return renderForm(res, 'register', { ...formValues, title: 'Crea un account', status: 400, error: 'Lo username deve contenere 3–30 caratteri: lettere, numeri, trattini o underscore.' });
@@ -58,7 +62,7 @@ router.post('/register', redirectIfSignedIn, (req, res) => {
   }
 
   try {
-    const result = createUser.run(username, email, hashPassword(password));
+    const result = createUser.run(username, email, hashPassword(password), avatar);
     createSession(result.lastInsertRowid, res);
     return res.redirect(303, '/');
   } catch (error) {

@@ -1,0 +1,51 @@
+<%- include('partials/header', { pagina: 'Il tuo profilo' }) %>
+<section class="section page-profile">
+  <div class="container social-page">
+    <p class="eyebrow">La tua identità nell'MCU</p>
+    <h1 class="page-title">Il tuo profilo</h1>
+    <p class="page-desc">Scegli l'eroe che ti rappresenta: il nuovo avatar apparirà subito accanto al tuo nome nella barra di navigazione.</p>
+
+    <% if (stato) { %><p class="social-notice social-notice--ok" role="status"><%= stato %></p><% } %>
+    <% if (errore) { %><p class="social-notice social-notice--error" role="alert"><%= errore %></p><% } %>
+
+    <div class="profile-layout">
+      <aside class="profile-summary" aria-label="Riepilogo profilo">
+        <%- include('partials/avatar', { avatar: avatarSelezionato, avatarClass: 'avatar--xl' }) %>
+        <h2 class="profile-name"><%= currentUser.username %></h2>
+        <p class="profile-email"><%= currentUser.email %></p>
+        <div class="profile-stat">
+          <span>Avanzamento MCU</span>
+          <strong><%= visti %> / <%= totale %></strong>
+        </div>
+        <div class="profile-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<%= percentuale %>" aria-label="Avanzamento MCU">
+          <span style="width: <%= percentuale %>%"></span>
+        </div>
+        <p class="profile-pct"><%= percentuale %>% completato</p>
+        <div class="profile-links">
+          <a class="social-btn social-btn--ghost" href="/journal">Il mio diario</a>
+          <a class="social-btn social-btn--ghost" href="/amici">Amici &amp; Serata MCU</a>
+        </div>
+      </aside>
+
+      <form class="profile-form" method="post" action="/profilo/avatar">
+        <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+        <fieldset class="profile-avatar-fieldset">
+          <legend>Il tuo avatar Marvel</legend>
+          <div class="avatar-picker" role="radiogroup" aria-label="Scegli il tuo avatar">
+            <% avatars.forEach((voce) => { %>
+              <label class="avatar-choice">
+                <input type="radio" name="avatar" value="<%= voce.key %>" <%= avatarSelezionato === voce.key ? 'checked' : '' %>>
+                <span class="avatar-choice-inner">
+                  <%- include('partials/avatar', { avatar: voce.key }) %>
+                  <span class="avatar-choice-name"><%= voce.label %></span>
+                </span>
+              </label>
+            <% }) %>
+          </div>
+        </fieldset>
+        <button class="social-btn social-btn--primary profile-save" type="submit">Salva avatar</button>
+      </form>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

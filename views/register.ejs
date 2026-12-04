@@ -6,6 +6,7 @@
   <title><%= pagina %> · MCU Hub</title>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/accounts.css?v=20261203-2">
+  <link rel="stylesheet" href="/css/social.css">
   <script src="/js/account-forms.js" defer></script>
 </head>
 <body class="page-account">
@@ -47,6 +48,21 @@
               <button class="password-toggle" type="button" data-password-toggle aria-controls="password" aria-pressed="false">Mostra</button>
             </div>
             <small>Almeno 10 caratteri. La password viene archiviata in forma protetta.</small>
+          </div>
+          <div class="account-field avatar-field">
+            <span class="avatar-field-label">Scegli il tuo avatar Marvel</span>
+            <div class="avatar-picker avatar-picker--compact" role="radiogroup" aria-label="Scegli il tuo avatar">
+              <% avatars.forEach((voce) => { %>
+                <label class="avatar-choice">
+                  <input type="radio" name="avatar" value="<%= voce.key %>" <%= avatarSelezionato === voce.key ? 'checked' : '' %>>
+                  <span class="avatar-choice-inner">
+                    <%- include('partials/avatar', { avatar: voce.key }) %>
+                    <span class="avatar-choice-name"><%= voce.label %></span>
+                  </span>
+                </label>
+              <% }) %>
+            </div>
+            <small>Potrai cambiarlo quando vuoi dal tuo profilo.</small>
           </div>
           <button class="account-submit" type="submit"><span>Crea account</span><span aria-hidden="true">→</span></button>
         </form>

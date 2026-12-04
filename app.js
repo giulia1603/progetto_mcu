@@ -2,6 +2,7 @@ const express = require('express');
 const path = require('path');
 const filmsRouter = require('./routes/films');
 const accountsRouter = require('./routes/accounts');
+const socialRouter = require('./routes/social');
 const personalRouter = require('./routes/personal');
 const { sessionMiddleware } = require('./middleware/account_session');
 
@@ -32,6 +33,7 @@ app.use((req, res, next) => {
 });
 app.use(sessionMiddleware);
 app.use(accountsRouter);
+app.use(socialRouter);
 // Le route personali precedono il catalogo e vincolano tutte le query all'utente autenticato.
 app.use(personalRouter);
 app.use(filmsRouter);

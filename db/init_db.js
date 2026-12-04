@@ -4,6 +4,7 @@ const Database = require('better-sqlite3');
 const applyTitleOrders = require('./apply_title_orders');
 const ensureJournalSchema = require('./migrate_journal');
 const { ensureAccountsSchema } = require('./migrate_accounts');
+const { ensureSocialSchema } = require('./migrate_social');
 const { ensureRecommendationSchema } = require('./recommendations');
 const { doodleForTitle } = require('./doodles');
 
@@ -25,6 +26,7 @@ function main() {
   if (!columns.has('ordine_cronologico')) db.exec('ALTER TABLE film ADD COLUMN ordine_cronologico INTEGER');
   ensureJournalSchema(db);
   ensureAccountsSchema(db);
+  ensureSocialSchema(db);
   const insertFase = db.prepare('INSERT OR IGNORE INTO fasi (id, nome, ordine) VALUES (@id, @nome, @ordine)');
   const insertFilmIfMissing = db.prepare(`INSERT INTO film (titolo, tipo, anno_uscita, data_uscita, sintesi, regista, stato, nome_file_copertina, fase_id, doodle_svg) SELECT @titolo, @tipo, @anno_uscita, @data_uscita, @sintesi, @regista, @stato, @nome_file_copertina, @fase_id, @doodle_svg WHERE NOT EXISTS (SELECT 1 FROM film WHERE titolo = @titolo COLLATE NOCASE)`);
   db.transaction((data) => {

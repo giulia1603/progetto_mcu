@@ -9,7 +9,7 @@ const isProduction = process.env.NODE_ENV === 'production';
 
 const selectSession = db.prepare(`
   SELECT sessions.id AS session_id, sessions.user_id, sessions.csrf_token,
-    users.username, users.email
+    users.username, users.email, users.avatar
   FROM sessions JOIN users ON users.id = sessions.user_id
   WHERE sessions.token_hash = ? AND sessions.expires_at > ?
 `);
@@ -82,7 +82,9 @@ function sessionMiddleware(req, res, next) {
       : null;
 
     req.accountSession = session || null;
-    req.currentUser = session ? { id: session.user_id, username: session.username, email: session.email } : null;
+    req.currentUser = session
+      ? { id: session.user_id, username: session.username, email: session.email, avatar: session.avatar || 'ironman' }
+      : null;
 
     if (session) {
       req.csrfToken = session.csrf_token;

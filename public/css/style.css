@@ -35,11 +35,15 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  max-width: 100%;
+  overflow-x: hidden;
   font-family: var(--font);
   color: var(--text);
   background-color: var(--bg);
@@ -127,6 +131,7 @@ dd {
   margin: 0 auto;
   padding: 14px 24px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
@@ -177,8 +182,12 @@ dd {
 
 .site-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .site-nav a {
@@ -199,6 +208,15 @@ dd {
 .site-nav a.is-active {
   color: #ffd0d1;
   background: rgba(230, 36, 41, 0.16);
+}
+
+.account-nav-user {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 /* Hero --------------------------------------------------------- */
@@ -1143,6 +1161,15 @@ dd {
 /* Responsive --------------------------------------------------- */
 
 @media (max-width: 900px) {
+  .header-inner {
+    align-items: center;
+  }
+
+  .site-nav {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
   .detail-grid {
     grid-template-columns: 1fr;
     gap: 34px;
@@ -1193,11 +1220,21 @@ dd {
   }
 
   .site-nav {
-    gap: 2px;
+    gap: 6px 8px;
   }
 
   .site-nav a {
     padding: 6px 8px;
+    font-size: 0.72rem;
+  }
+
+  .account-nav-user {
+    font-size: 0.72rem;
+  }
+
+  .account-nav-form button {
+    min-height: 32px;
+    padding: 6px 11px;
     font-size: 0.72rem;
   }
 
@@ -1280,8 +1317,22 @@ dd {
     font-size: 1rem;
   }
 
+  .site-nav {
+    gap: 4px;
+  }
+
   .site-nav a {
     padding: 6px;
+    font-size: 0.68rem;
+  }
+
+  .account-nav-user {
+    font-size: 0.68rem;
+  }
+
+  .account-nav-form button {
+    min-height: 30px;
+    padding: 5px 9px;
     font-size: 0.68rem;
   }
 }
@@ -1355,6 +1406,8 @@ dd {
   --ink-soft: #5f513c;
   --journal-gold: #c9a24a;
   position: relative;
+  max-width: 100%;
+  overflow-x: clip;
   color: var(--ink);
   font-family: var(--font-note);
 }
@@ -1484,6 +1537,8 @@ dd {
   justify-self: end;
   align-self: start;
   width: min(330px, 100%);
+  min-width: 0;
+  max-width: 100%;
   padding: 17px 19px 16px;
   border: 1px solid rgba(237, 29, 36, 0.62);
   border-top: 2px solid #ed1d24;
@@ -1572,8 +1627,9 @@ dd {
   position: relative;
   z-index: 2;
   display: flex;
+  flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
   width: 100%;
   min-height: 0;
   margin-top: 10px;
@@ -1584,6 +1640,8 @@ dd {
   position: relative;
   width: min(980px, 100%);
   width: min(980px, 100%, calc((100svh - 190px) * 1.4848));
+  max-width: 100%;
+  min-width: 0;
   aspect-ratio: 980 / 660;
   min-height: 180px;
   contain: layout;
@@ -2240,6 +2298,8 @@ dd {
   left: 0;
   z-index: 8;
   width: 50%;
+  max-width: 100%;
+  min-width: 0;
   height: 100%;
   transform-origin: left center;
   transform: translateX(50%) rotateY(0deg);
@@ -2266,6 +2326,8 @@ dd {
 .journal-cover-back {
   position: absolute;
   inset: 0;
+  max-width: 100%;
+  min-width: 0;
   border-radius: 9px 13px 13px 9px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -2279,6 +2341,7 @@ dd {
   justify-content: center;
   gap: 15px;
   padding: 34px;
+  container-type: inline-size;
   border: 1px solid rgba(0, 0, 0, 0.55);
   background:
     radial-gradient(ellipse 120% 82% at 18% 0%, rgba(255, 126, 112, 0.2), transparent 55%),
@@ -2322,8 +2385,8 @@ dd {
 .journal-cover-elastic {
   position: absolute;
   top: -7px;
-  right: 55px;
-  z-index: 3;
+  right: clamp(10px, 3.5%, 18px);
+  z-index: 1;
   width: 12px;
   height: calc(100% + 14px);
   border-radius: 3px;
@@ -2361,6 +2424,9 @@ dd {
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding-inline: clamp(12px, 7%, 30px);
   gap: 13px;
   text-align: center;
 }
@@ -2434,9 +2500,13 @@ dd {
 }
 
 .journal-cover-title {
+  max-width: 100%;
+  padding-inline: 0.08em;
   color: #f4e4c8;
   font-family: var(--font-hand);
   font-size: 2.55rem;
+  font-size: clamp(1.15rem, 5.2vw, 2.55rem);
+  font-size: clamp(1.15rem, 10.5cqw, 2.55rem);
   font-weight: 600;
   line-height: 1;
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), 0 0 22px rgba(255, 210, 160, 0.14);
@@ -2603,8 +2673,9 @@ dd {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
-  margin-top: 6px;
+  gap: 16px;
+  width: 100%;
+  margin-top: 24px;
 }
 
 .journal-btn {
@@ -2767,13 +2838,13 @@ dd {
   }
 
   .journal-book {
-    width: min(720px, 100%);
-    width: min(720px, 100%, calc((100svh - 190px) * 1.4848));
+    width: 100%;
+    width: min(100%, calc((100svh - 190px) * 1.4848));
     transform-style: preserve-3d;
   }
 
   .journal-cover-title {
-    font-size: 2.2rem;
+    font-size: clamp(1.15rem, 10.5cqw, 2.2rem);
   }
 
   .journal-cover-logo-text {
@@ -2809,7 +2880,7 @@ dd {
   }
 
   .journal-progress {
-    max-width: none;
+    max-width: 100%;
     padding: 14px 15px;
   }
 
@@ -2823,8 +2894,8 @@ dd {
   }
 
   .journal-book {
-    width: min(100%, 440px);
-    width: min(100%, 440px, calc((100svh - 150px) * 0.7424));
+    width: 100%;
+    width: min(100%, calc((100svh - 150px) * 0.7424));
     aspect-ratio: 490 / 660;
     min-height: 180px;
     contain: layout;
@@ -2913,7 +2984,7 @@ dd {
   }
 
   .journal-cover-title {
-    font-size: clamp(1.8rem, 7vw, 2.2rem);
+    font-size: clamp(1.15rem, 10.5cqw, 2.2rem);
   }
 
   .journal-cover-logo {
@@ -2922,10 +2993,6 @@ dd {
 
   .journal-cover-logo-text {
     font-size: clamp(1.5rem, 7vw, 1.9rem);
-  }
-
-  .journal-cover-elastic {
-    right: 38px;
   }
 
   .journal-inline {

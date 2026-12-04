@@ -1,0 +1,221 @@
+<%- include('partials/header', { pagina: 'Amici & Serata MCU' }) %>
+<section class="section page-friends">
+  <div class="container social-page">
+    <p class="eyebrow">Il tuo gruppo, la tua serata</p>
+    <h1 class="page-title">Amici &amp; Serata MCU</h1>
+    <p class="page-desc">Confronta l'avanzamento con i tuoi amici, scopri chi è il più avanti e organizza la prossima maratona Marvel con Party Shuffle e il Martello di Thor.</p>
+
+    <% if (stato) { %><p class="social-notice social-notice--ok" role="status"><%= stato %></p><% } %>
+    <% if (errore) { %><p class="social-notice social-notice--error" role="alert"><%= errore %></p><% } %>
+
+    <section class="social-block" aria-labelledby="gruppo-title">
+      <div class="social-block-head">
+        <div>
+          <p class="social-kicker">La tua cerchia</p>
+          <h2 id="gruppo-title">Confronto avanzamento</h2>
+          <p class="social-block-desc">Una stella dorata indica chi ha la percentuale più alta di titoli visti nel gruppo.</p>
+        </div>
+        <span class="social-count"><%= people.length %> <%= people.length === 1 ? 'membro' : 'membri' %></span>
+      </div>
+
+      <div class="friends-grid">
+        <% people.forEach((person) => { %>
+          <article class="friend-card<%= person.isMe ? ' friend-card--me' : '' %><%= person.leader ? ' friend-card--leader' : '' %>">
+            <% if (person.leader) { %>
+              <span class="friend-leader-star" title="Leader avanzamento MCU" aria-label="Leader avanzamento MCU">★</span>
+            <% } %>
+            <div class="friend-card-head">
+              <%- include('partials/avatar', { avatar: person.avatar, avatarClass: 'avatar--card' }) %>
+              <div class="friend-card-identity">
+                <h3 class="friend-name"><%= person.username %><% if (person.isMe) { %> <span class="friend-me-tag">Tu</span><% } %></h3>
+                <p class="friend-count"><strong><%= person.visti %></strong> / <%= person.totale %> titoli visti</p>
+              </div>
+            </div>
+            <div class="friend-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<%= person.percentuale %>" aria-label="Avanzamento di <%= person.username %>">
+              <span style="width: <%= person.percentuale %>%"></span>
+            </div>
+            <div class="friend-card-foot">
+              <span class="friend-pct"><%= person.percentuale %>%</span>
+              <% if (person.leader) { %><span class="friend-leader-label">Leader ★</span><% } %>
+              <% if (!person.isMe) { %>
+                <form class="friend-remove" method="post" action="/amici/rimuovi">
+                  <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+                  <input type="hidden" name="amico_id" value="<%= person.id %>">
+                  <button type="submit" aria-label="Rimuovi <%= person.username %> dagli amici">Rimuovi</button>
+                </form>
+              <% } %>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </section>
+
+    <section class="social-block" aria-labelledby="cerca-title">
+      <div class="social-block-head">
+        <div>
+          <p class="social-kicker">Allarga la cerchia</p>
+          <h2 id="cerca-title">Aggiungi un amico</h2>
+          <p class="social-block-desc">Cerca gli altri utenti registrati su MCU Hub e aggiungili con un clic.</p>
+        </div>
+      </div>
+      <form class="social-search" method="get" action="/amici" role="search">
+        <label class="visually-hidden" for="cerca">Cerca un utente per nome</label>
+        <input class="social-input" id="cerca" name="cerca" type="search" maxlength="40" value="<%= cerca %>" placeholder="Cerca per username...">
+        <button class="social-btn social-btn--primary" type="submit">Cerca</button>
+        <% if (cerca) { %><a class="social-btn social-btn--ghost" href="/amici">Azzera</a><% } %>
+      </form>
+
+      <div class="registered-head">
+        <h3 id="registrati-title">Utenti registrati</h3>
+        <% if (altriAccount > 0) { %><span class="social-count"><%= utentiDisponibili %> disponibili</span><% } %>
+      </div>
+
+      <% if (altriAccount === 0) { %>
+        <p class="social-empty registered-empty" role="status">Nessun altro account registrato su questo database locale.</p>
+      <% } else if (utentiDisponibili === 0) { %>
+        <p class="social-empty registered-empty" role="status">Hai già aggiunto tutti gli altri account registrati.</p>
+      <% } else { %>
+        <% if (ricercaSenzaEsiti) { %>
+          <p class="registered-hint">Nessun account corrisponde a “<%= cerca %>”. Ecco tutti gli utenti registrati disponibili.</p>
+        <% } else if (cerca) { %>
+          <p class="registered-hint"><%= risultati.length %> <%= risultati.length === 1 ? 'account trovato' : 'account trovati' %> per “<%= cerca %>”. <a href="/amici">Mostra tutti gli utenti registrati</a></p>
+        <% } else { %>
+          <p class="registered-hint">Questi sono gli altri account reali presenti nel database locale. Aggiungili con un clic.</p>
+        <% } %>
+
+        <ul class="user-results" aria-labelledby="registrati-title">
+          <% (risultati.length ? risultati : disponibili).forEach((utente) => { %>
+            <li class="user-result">
+              <%- include('partials/avatar', { avatar: utente.avatar, avatarClass: 'avatar--chip' }) %>
+              <span class="user-result-name"><%= utente.username %></span>
+              <form method="post" action="/amici/aggiungi">
+                <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+                <input type="hidden" name="amico_id" value="<%= utente.id %>">
+                <input type="hidden" name="cerca" value="<%= cerca %>">
+                <button class="social-btn social-btn--small" type="submit">+ Aggiungi</button>
+              </form>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </section>
+
+    <section class="social-block party-block" id="serata" aria-labelledby="serata-title">
+      <div class="social-block-head">
+        <div>
+          <p class="social-kicker">Stasera si guarda</p>
+          <h2 id="serata-title">Organizza la Serata MCU</h2>
+          <p class="social-block-desc">Scegli i partecipanti, lascia che Party Shuffle trovi il titolo perfetto per tutto il gruppo oppure affida la scelta al Martello di Thor.</p>
+        </div>
+      </div>
+
+      <div class="party-participants" role="group" aria-label="Partecipanti alla serata">
+        <% people.forEach((person) => { %>
+          <label class="party-participant<%= person.isMe ? ' party-participant--me' : '' %>">
+            <input type="checkbox" value="<%= person.id %>" data-name="<%= person.username %>" <%= person.isMe ? 'checked disabled' : '' %>>
+            <%- include('partials/avatar', { avatar: person.avatar, avatarClass: 'avatar--chip' }) %>
+            <span class="party-participant-name"><%= person.username %><% if (person.isMe) { %> <em>(tu)</em><% } %></span>
+            <span class="party-check" aria-hidden="true"></span>
+          </label>
+        <% }) %>
+      </div>
+      <p class="party-hint">La selezione vale per entrambi i giochi. Tu sei sempre incluso.</p>
+
+      <div class="party-games">
+        <article class="party-panel party-panel--shuffle" aria-labelledby="shuffle-title">
+          <header class="party-panel-head">
+            <span class="party-icon" aria-hidden="true">🎲</span>
+            <div>
+              <h3 id="shuffle-title">Party Shuffle</h3>
+              <p>Incrocia i diari del gruppo e trova ciò che nessuno ha ancora visto.</p>
+            </div>
+          </header>
+
+          <div class="shuffle-stage" id="shuffle-stage" aria-live="polite">
+            <div class="shuffle-slot" id="shuffle-slot">
+              <span class="shuffle-placeholder">Pronto a mescolare?</span>
+            </div>
+          </div>
+
+          <div class="shuffle-actions">
+            <button class="social-btn social-btn--primary" id="shuffle-btn" type="button" disabled>Lancia Party Shuffle</button>
+          </div>
+          <p class="party-status" id="shuffle-status" role="status">Calcolo dei titoli compatibili...</p>
+          <div class="shuffle-result" id="shuffle-result" hidden></div>
+
+          <div class="party-candidates-wrap">
+            <h4 class="party-subtitle">Titoli compatibili</h4>
+            <ul class="party-candidates" id="shuffle-candidates"></ul>
+          </div>
+        </article>
+
+        <article class="party-panel party-panel--mjolnir" aria-labelledby="mjolnir-title">
+          <header class="party-panel-head">
+            <span class="party-icon" aria-hidden="true">⚡</span>
+            <div>
+              <h3 id="mjolnir-title">Il Martello di Thor</h3>
+              <p>Chi sarà degno di scegliere il film di stasera?</p>
+            </div>
+          </header>
+
+          <div class="mjolnir-arena" id="mjolnir-arena">
+            <svg class="mjolnir-lightning" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+              <circle cx="200" cy="200" r="186" fill="none" stroke="#38bdf8" stroke-width="1" opacity=".18"/>
+              <path class="mjolnir-bolt" d="M196 44l-24 72 30-8-26 78 60-92-34 6z" fill="none" stroke="#67e8f9" stroke-width="3" stroke-linejoin="round"/>
+              <path class="mjolnir-bolt" d="M62 150l50 18-20 22 56 8-40 54" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"/>
+              <path class="mjolnir-bolt" d="M342 142l-46 24 18 22-52 14 36 48" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-linejoin="round"/>
+              <path class="mjolnir-bolt" d="M122 330l28-54-26 6 30-58" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linejoin="round"/>
+              <path class="mjolnir-bolt" d="M292 326l-26-52 24 8-28-56" fill="none" stroke="#67e8f9" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+            <div class="mjolnir-ring" aria-hidden="true"></div>
+            <div class="mjolnir-hammer" id="mjolnir-hammer">
+              <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
+                <defs>
+                  <linearGradient id="mjolnirMetal" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#e5e7eb"/>
+                    <stop offset="0.28" stop-color="#9ca3af"/>
+                    <stop offset="0.55" stop-color="#6b7280"/>
+                    <stop offset="0.82" stop-color="#9ca3af"/>
+                    <stop offset="1" stop-color="#4b5563"/>
+                  </linearGradient>
+                  <linearGradient id="mjolnirHandle" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#8b5a2b"/>
+                    <stop offset="0.5" stop-color="#5c3a1a"/>
+                    <stop offset="1" stop-color="#3b2410"/>
+                  </linearGradient>
+                  <linearGradient id="mjolnirGold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f7e08a"/>
+                    <stop offset="0.5" stop-color="#c9a227"/>
+                    <stop offset="1" stop-color="#8a6a12"/>
+                  </linearGradient>
+                </defs>
+                <rect x="10" y="14" width="90" height="92" rx="13" fill="url(#mjolnirMetal)" stroke="#2f3742" stroke-width="3"/>
+                <rect x="18" y="22" width="74" height="76" rx="9" fill="none" stroke="#f8fafc" stroke-width="1.5" opacity=".35"/>
+                <rect x="10" y="30" width="90" height="9" fill="#4b5563" opacity=".6"/>
+                <rect x="10" y="81" width="90" height="9" fill="#4b5563" opacity=".6"/>
+                <path d="M26 46h58M26 61h58M26 76h58" stroke="#64748b" stroke-width="3" opacity=".55"/>
+                <path d="M32 42l7 9M47 42l-7 9M62 42v9M75 42l-7 9" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+                <rect x="94" y="50" width="14" height="20" rx="4" fill="url(#mjolnirGold)" stroke="#6b5210" stroke-width="1.5"/>
+                <rect x="106" y="52" width="94" height="16" rx="8" fill="url(#mjolnirHandle)" stroke="#2e1a0d" stroke-width="2"/>
+                <g stroke="#2e1a0d" stroke-width="2" opacity=".75">
+                  <path d="M122 54v12M134 54v12M146 54v12M158 54v12M170 54v12M182 54v12"/>
+                </g>
+                <rect x="194" y="48" width="16" height="24" rx="6" fill="#6b4423" stroke="#2e1a0d" stroke-width="2"/>
+                <path d="M202 53l4 5-4 5" fill="none" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round"/>
+                <ellipse cx="55" cy="110" rx="46" ry="5" fill="#000" opacity=".35"/>
+              </svg>
+            </div>
+            <div class="mjolnir-players" id="mjolnir-players"></div>
+          </div>
+
+          <p class="party-status" id="mjolnir-help" role="status">Seleziona almeno due partecipanti per far girare Mjolnir.</p>
+          <button class="social-btn social-btn--primary social-btn--thor" id="mjolnir-btn" type="button" disabled>Fai girare Mjolnir</button>
+          <div class="mjolnir-result" id="mjolnir-result" hidden></div>
+        </article>
+      </div>
+    </section>
+  </div>
+</section>
+<script type="application/json" id="social-data"><%- JSON.stringify({ csrfToken, currentUserId: currentUser.id }).replace(/</g, '\\u003c') %></script>
+<script src="/js/amici.js" defer></script>
+<%- include('partials/footer') %>

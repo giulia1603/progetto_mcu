@@ -130,4 +130,4 @@ function buildRecommendations(db, userId, limit = 6) {
   return scored.sort((a, b) => b.affinity - a.affinity || b.sharedFeatures.length - a.sharedFeatures.length || (a.data_uscita || '').localeCompare(b.data_uscita || '') || a.id - b.id).slice(0, Math.max(0, Math.min(6, limit)));
 }
 
-module.exports = { FEATURE_DEFINITIONS, CHARACTER_ALIASES, extractFeatures, ensureRecommendationSchema, buildRecommendations };
+module.exports = { FEATURE_DEFINITIONS, CHARACTER_ALIASES, extractFeatures, featureLabels, ensureRecommendationSchema, buildRecommendations };
