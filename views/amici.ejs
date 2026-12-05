@@ -8,38 +8,75 @@
         <p class="page-desc">La base operativa della tua squadra: confrontate i progressi e scegliete il prossimo titolo per le vostre serate MCU.</p>
       </div>
 
-      <aside class="friend-search-card" aria-labelledby="cerca-title">
-        <p class="social-kicker">Allarga la cerchia</p>
-        <h2 id="cerca-title">Aggiungi un amico</h2>
-        <form class="social-search social-search--compact" method="get" action="/amici" role="search">
-          <label class="visually-hidden" for="cerca">Cerca un utente per nome</label>
-          <input class="social-input" id="cerca" name="cerca" type="search" maxlength="40" value="<%= cerca %>" placeholder="Cerca per username...">
-          <button class="social-btn social-btn--primary social-btn--small" type="submit">Cerca</button>
-          <% if (cerca) { %><a class="social-btn social-btn--ghost social-btn--small" href="/amici">Azzera</a><% } %>
-        </form>
+      <div class="social-page-aside">
+        <aside class="friend-search-card" aria-labelledby="cerca-title">
+          <p class="social-kicker">Allarga la cerchia</p>
+          <h2 id="cerca-title">Aggiungi un amico</h2>
+          <form class="social-search social-search--compact" method="get" action="/amici" role="search">
+            <label class="visually-hidden" for="cerca">Cerca un utente per nome</label>
+            <input class="social-input" id="cerca" name="cerca" type="search" maxlength="40" value="<%= cerca %>" placeholder="Cerca per username...">
+            <button class="social-btn social-btn--primary social-btn--small" type="submit">Cerca</button>
+            <% if (cerca) { %><a class="social-btn social-btn--ghost social-btn--small" href="/amici">Azzera</a><% } %>
+          </form>
 
-        <% if (cerca) { %>
-          <% if (ricercaSenzaEsiti) { %>
-            <p class="registered-hint" role="status">Nessun account corrisponde a “<%= cerca %>”.</p>
-          <% } else { %>
-            <p class="registered-hint"><%= risultati.length %> <%= risultati.length === 1 ? 'account trovato' : 'account trovati' %> per “<%= cerca %>”.</p>
-            <ul class="user-results" aria-label="Risultati della ricerca">
-              <% risultati.forEach((utente) => { %>
-                <li class="user-result">
-                  <%- include('partials/avatar', { avatar: utente.avatar, avatarClass: 'avatar--chip' }) %>
-                  <span class="user-result-name"><%= utente.username %></span>
-                  <form method="post" action="/amici/aggiungi">
-                    <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
-                    <input type="hidden" name="amico_id" value="<%= utente.id %>">
-                    <input type="hidden" name="cerca" value="<%= cerca %>">
-                    <button class="social-btn social-btn--small" type="submit">+ Aggiungi</button>
-                  </form>
+          <% if (cerca) { %>
+            <% const inviateIds = new Set(richiesteInviate.map((utente) => utente.id)); %>
+            <% const ricevuteIds = new Set(richiesteRicevute.map((utente) => utente.id)); %>
+            <% if (ricercaSenzaEsiti) { %>
+              <p class="registered-hint" role="status">Nessun account corrisponde a “<%= cerca %>”.</p>
+            <% } else { %>
+              <p class="registered-hint"><%= risultati.length %> <%= risultati.length === 1 ? 'account trovato' : 'account trovati' %> per “<%= cerca %>”.</p>
+              <ul class="user-results" aria-label="Risultati della ricerca">
+                <% risultati.forEach((utente) => { %>
+                  <li class="user-result">
+                    <%- include('partials/avatar', { avatar: utente.avatar, avatarClass: 'avatar--chip' }) %>
+                    <span class="user-result-name"><%= utente.username %></span>
+                    <% if (inviateIds.has(utente.id)) { %>
+                      <span class="user-result-status">In attesa di risposta</span>
+                    <% } else if (ricevuteIds.has(utente.id)) { %>
+                      <span class="user-result-status user-result-status--received">Richiesta ricevuta</span>
+                    <% } else { %>
+                      <form method="post" action="/amici/aggiungi">
+                        <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+                        <input type="hidden" name="amico_id" value="<%= utente.id %>">
+                        <input type="hidden" name="cerca" value="<%= cerca %>">
+                        <button class="social-btn social-btn--small" type="submit">+ Aggiungi</button>
+                      </form>
+                    <% } %>
+                  </li>
+                <% }) %>
+              </ul>
+            <% } %>
+          <% } %>
+        </aside>
+
+        <% if (richiesteRicevute.length) { %>
+          <aside class="friend-requests-card" aria-labelledby="richieste-title">
+            <p class="social-kicker">Richieste ricevute</p>
+            <h2 id="richieste-title">In attesa di risposta</h2>
+            <ul class="friend-requests">
+              <% richiesteRicevute.forEach((richiesta) => { %>
+                <li class="friend-request">
+                  <%- include('partials/avatar', { avatar: richiesta.avatar, avatarClass: 'avatar--chip' }) %>
+                  <span class="friend-request-name"><%= richiesta.username %></span>
+                  <div class="friend-request-actions">
+                    <form method="post" action="/amici/accetta">
+                      <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+                      <input type="hidden" name="amico_id" value="<%= richiesta.id %>">
+                      <button class="social-btn social-btn--primary social-btn--small" type="submit">Accetta</button>
+                    </form>
+                    <form method="post" action="/amici/rifiuta">
+                      <input type="hidden" name="csrf_token" value="<%= csrfToken %>">
+                      <input type="hidden" name="amico_id" value="<%= richiesta.id %>">
+                      <button class="social-btn social-btn--ghost social-btn--small" type="submit">Rifiuta</button>
+                    </form>
+                  </div>
                 </li>
               <% }) %>
             </ul>
-          <% } %>
+          </aside>
         <% } %>
-      </aside>
+      </div>
     </div>
 
     <% if (stato) { %><p class="social-notice social-notice--ok" role="status"><%= stato %></p><% } %>

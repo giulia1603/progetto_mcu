@@ -111,10 +111,21 @@
   min-width: 0;
 }
 
-.friend-search-card {
+.social-page-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   flex: 0 0 320px;
   width: 100%;
   max-width: 320px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.friend-search-card {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
   padding: 14px 16px;
@@ -183,6 +194,88 @@
   padding: 5px 9px;
   font-size: 0.7rem;
 }
+
+/* Richieste di amicizia ricevute -------------------------------- */
+
+.friend-requests-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(231, 183, 95, 0.28);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse 90% 70% at 100% 0%, rgba(231, 183, 95, 0.12), transparent 70%),
+    linear-gradient(160deg, rgba(29, 23, 20, 0.94), rgba(13, 10, 9, 0.96));
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.friend-requests-card .social-kicker {
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+}
+
+.friend-requests-card h2 {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.friend-requests {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.friend-request {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.friend-request-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.friend-request-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.friend-request-actions form { margin: 0; }
+
+.friend-request-actions .social-btn {
+  min-height: 28px;
+  padding: 4px 9px;
+  font-size: 0.7rem;
+}
+
+.user-result-status {
+  flex: 0 0 auto;
+  color: #ffb3b5;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.user-result-status--received { color: var(--muted); }
 
 .social-notice {
   margin: 22px 0 0;
@@ -1175,13 +1268,15 @@
   }
 
   .social-page-intro,
-  .friend-search-card {
+  .social-page-aside {
     flex: 1 1 auto;
     width: 100%;
     max-width: 100%;
   }
 
-  .friend-search-card { overflow-x: hidden; }
+  .social-page-aside,
+  .friend-search-card,
+  .friend-requests-card { overflow-x: hidden; }
 }
 
 @media (max-width: 980px) {
